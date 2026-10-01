@@ -92,7 +92,7 @@
         </div>
       </div>
 
-      <!-- DISCORD SERVERS -->
+      <!-- DISCORD SERVER (auto-synced) -->
       <a class="discord-widget" id="discord-widget" href="#" target="_blank" rel="noreferrer">
         <img id="server-icon" src="" alt="" />
         <div class="discord-meta">
@@ -253,9 +253,9 @@ const CONFIG = {
   status: "online",
   contactUrl: "https://discord.com/users/1039160061689352294",
   discordInvite: "https://discord.gg/GHYsrwvaN7",
-  discordServerName: "Nocturne Designs",
-  discordServerMembers: "161", // fallback — live count overrides this
-  discordServerId: "1367766174414405713", // ⚠️ REPLACE with the actual server ID from Discord
+  discordServerId: "1367766174414405713", // your server ID — used to filter Lanyard guilds
+  discordServerName: "Nocturne Designs",  // fallback if APIs fail
+  discordServerMembers: "161",            // fallback if APIs fail
   discordServerIcon: "assets/server-icon.png",
   tracks: [
     { title: "Aku Dah Lupa", artist: "MikkyZia",
@@ -264,63 +264,23 @@ const CONFIG = {
       cover: "assets/music/Kasih_Aba_Aba.jpg", src: "https://files.catbox.moe/c4o9qu.mp3" }
   ],
   work: [
-    {
-      id: "graphics",
-      title: "Graphics Design",
-      cover: "assets/Graphics1.png",
-      images: [
-        "assets/Graphics1.png",
-        "assets/Graphics2.png",
-        "assets/Graphics3.png",
-        "assets/Graphics4.png",
-        "assets/Graphics5.png",
-        "assets/Graphics6.png"
-      ]
-    },
-    {
-      id: "clothing",
-      title: "Clothing Design",
-      cover: "assets/Clothings1.png",
-      images: [
-        "assets/Clothings1.png",
-        "assets/Clothings2.png",
-        "assets/Clothings3.png",
-        "assets/Clothings4.png",
-        "assets/Clothings5.png",
-        "assets/Clothings6.png"
-      ]
-    },
-    {
-      id: "development",
-      title: "Development",
-      cover: "assets/Discord1.png",
-      images: [
-        "assets/Discord1.png",
-        "assets/Discord2.png",
-        "assets/Discord3.png",
-        "assets/Discord4.png",
-        "assets/Discord5.png",
-        "assets/Discord6.png"
-      ]
-    },
-    {
-      id: "modeling",
-      title: "3D Modeling",
-      cover: "assets/Modeling1.png",
-      images: [
-        "assets/Modeling1.png",
-        "assets/Modeling2.png",
-        "assets/Modeling3.png",
-        "assets/Modeling4.png",
-        "assets/Modeling5.png",
-        "assets/Modeling6.png"
-      ]
-    }
+    { id: "graphics", title: "Graphics Design", cover: "assets/Graphics1.png",
+      images: ["assets/Graphics1.png","assets/Graphics2.png","assets/Graphics3.png",
+               "assets/Graphics4.png","assets/Graphics5.png","assets/Graphics6.png"] },
+    { id: "clothing", title: "Clothing Design", cover: "assets/Clothings1.png",
+      images: ["assets/Clothings1.png","assets/Clothings2.png","assets/Clothings3.png",
+               "assets/Clothings4.png","assets/Clothings5.png","assets/Clothings6.png"] },
+    { id: "development", title: "Development", cover: "assets/Discord1.png",
+      images: ["assets/Discord1.png","assets/Discord2.png","assets/Discord3.png",
+               "assets/Discord4.png","assets/Discord5.png","assets/Discord6.png"] },
+    { id: "modeling", title: "3D Modeling", cover: "assets/Modeling1.png",
+      images: ["assets/Modeling1.png","assets/Modeling2.png","assets/Modeling3.png",
+               "assets/Modeling4.png","assets/Modeling5.png","assets/Modeling6.png"] }
   ]
 };
 
 /* =========================================================
-   APPLY CONFIG
+   APPLY CONFIG (initial values)
    ========================================================= */
 document.getElementById("banner-img").src = CONFIG.banner;
 document.getElementById("avatar-img").src = CONFIG.avatar;
@@ -384,29 +344,105 @@ document.getElementById("progress-seek").addEventListener("click", e => {
 loadTrack(0);
 
 /* =========================================================
-   LIVE DISCORD MEMBER COUNT
+   DISCORD SERVER SYNC
+   - Tries the invite API for accurate member count
+   - Uses Lanyard's guild info if you're in voice
    ========================================================= */
-async function syncServerMembers() {
-  const el = document.getElementById("server-members");
-  if (!el) return;
+async function syncServerCard() {
+  const iconEl = document.getElementById("server-icon");
+  const nameEl = document.getElementById("server-name");
+  const membersEl = document.getElementById("server-members");
+
+  // 1) Invite API — always works, gives accurate member count
   try {
-    // Discord's public invite endpoint with with_counts=true returns approximate_member_count
+    const inviteCode = CONFIG.discordInvite.split("/").pop();
     const res = await fetch(
-      `https://discord.com/api/v10/invites/${CONFIG.discordInvite.split("/").pop()}?with_counts=true`,
+      `https://discord.com/api/v10/invites/${inviteCode}?with_counts=true`,
       { cache: "no-store" }
     );
-    if (!res.ok) throw new Error("Invite fetch failed");
-    const data = await res.json();
-    if (data.approximate_member_count != null) {
-      el.textContent = data.approximate_member_count.toLocaleString() + " members";
+    if (res.ok) {
+      const data = await res.json();
+      if (data.approximate_member_count != null) {
+        membersEl.textContent = data.approximate_member_count.toLocaleString() + " members";
+      }
+      if (data.guild) {
+        if (data.guild.name) nameEl.textContent = data.guild.name;
+        if (data.guild.icon) {
+          const ext = data.guild.icon.startsWith("a_") ? "gif" : "png";
+          iconEl.src = `https://cdn.discordapp.com/icons/${data.guild.id}/${data.guild.icon}.${ext}?size=128`;
+        }
+      }
     }
   } catch (err) {
-    // Silently keep the fallback count
-    console.warn("Live member count unavailable:", err);
+    console.warn("Invite API failed:", err);
   }
 }
-syncServerMembers();
-setInterval(syncServerMembers, 60_000); // refresh every 60 seconds
+
+/* =========================================================
+   LANYARD SYNC (profile + guild info)
+   ========================================================= */
+const DISCORD_USER_ID = "1039160061689352294";
+
+async function syncWithDiscord() {
+  try {
+    const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`, { cache: "no-store" });
+    const data = await res.json();
+    if (!data.success || !data.data) return;
+
+    const user = data.data.discord_user;
+    const status = data.data.discord_status;
+
+    // --- Avatar ---
+    const avatarImg = document.getElementById("avatar-img");
+    if (user.avatar) {
+      const ext = user.avatar.startsWith("a_") ? "gif" : "png";
+      avatarImg.src = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${user.avatar}.${ext}?size=256`;
+    }
+
+    // --- Display name ---
+    const heroName = document.getElementById("hero-name");
+    if (user.global_name || user.username) {
+      heroName.textContent = user.global_name || user.username;
+      document.title = (user.global_name || user.username) + " — Portfolio";
+    }
+
+    // --- Status dot ---
+    const statusDot = document.getElementById("status-dot");
+    statusDot.classList.remove("online", "idle", "dnd", "offline");
+    let statusClass = "offline";
+    if (status === "online") statusClass = "online";
+    else if (status === "idle") statusClass = "idle";
+    else if (status === "dnd") statusClass = "dnd";
+    statusDot.classList.add(statusClass);
+    statusDot.title = statusClass.charAt(0).toUpperCase() + statusClass.slice(1);
+
+    // --- Custom status ---
+    const custom = data.data.activities?.find(a => a.type === 4);
+    if (custom && custom.state) {
+      document.getElementById("hero-subtitle").textContent = custom.state;
+    }
+
+    // --- Guild info from Lanyard (only available if you're in voice) ---
+    const guild = data.data.guilds?.find(g => g.id === CONFIG.discordServerId);
+    if (guild) {
+      const iconEl = document.getElementById("server-icon");
+      const nameEl = document.getElementById("server-name");
+      if (guild.name) nameEl.textContent = guild.name;
+      if (guild.icon) {
+        const ext = guild.icon.startsWith("a_") ? "gif" : "png";
+        iconEl.src = `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.${ext}?size=128`;
+      }
+    }
+  } catch (err) {
+    console.warn("Lanyard sync failed:", err);
+  }
+}
+syncWithDiscord();
+setInterval(syncWithDiscord, 30_000);
+
+/* Server card sync — runs on load and refreshes member count every minute */
+syncServerCard();
+setInterval(syncServerCard, 60_000);
 
 /* =========================================================
    WORK GRID
@@ -628,52 +664,6 @@ async function refreshSession() {
   } catch { sessionUser = null; }
 }
 refreshSession();
-
-/* =========================================================
-   LANYARD SYNC
-   ========================================================= */
-const DISCORD_USER_ID = "1039160061689352294";
-
-async function syncWithDiscord() {
-  try {
-    const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`, { cache: "no-store" });
-    const data = await res.json();
-    if (!data.success || !data.data) return;
-
-    const user = data.data.discord_user;
-    const status = data.data.discord_status;
-
-    const avatarImg = document.getElementById("avatar-img");
-    if (user.avatar) {
-      const ext = user.avatar.startsWith("a_") ? "gif" : "png";
-      avatarImg.src = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${user.avatar}.${ext}?size=256`;
-    }
-
-    const heroName = document.getElementById("hero-name");
-    if (user.global_name || user.username) {
-      heroName.textContent = user.global_name || user.username;
-      document.title = (user.global_name || user.username) + " — Portfolio";
-    }
-
-    const statusDot = document.getElementById("status-dot");
-    statusDot.classList.remove("online", "idle", "dnd", "offline");
-    let statusClass = "offline";
-    if (status === "online") statusClass = "online";
-    else if (status === "idle") statusClass = "idle";
-    else if (status === "dnd") statusClass = "dnd";
-    statusDot.classList.add(statusClass);
-    statusDot.title = statusClass.charAt(0).toUpperCase() + statusClass.slice(1);
-
-    const custom = data.data.activities?.find(a => a.type === 4);
-    if (custom && custom.state) {
-      document.getElementById("hero-subtitle").textContent = custom.state;
-    }
-  } catch (err) {
-    console.warn("Lanyard sync failed:", err);
-  }
-}
-syncWithDiscord();
-setInterval(syncWithDiscord, 30_000);
 
 /* =========================================================
    SCROLL REVEAL
