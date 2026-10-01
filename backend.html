@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Backend — Reviews</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#e8e8e8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh;padding:2rem 1.25rem}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:1.5rem;margin-bottom:.35rem;font-weight:700}
+.sub{color:#777;font-size:.9rem;margin-bottom:2rem}
+.card{background:#141414;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.25rem 1.4rem;margin-bottom:1rem}
+.login{max-width:420px}
+label{display:block;font-size:.75rem;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+input{width:100%;background:#0c0c0c;border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;padding:.7rem .9rem;font-size:.95rem;margin-bottom:1rem}
+input:focus{outline:1px solid rgba(255,255,255,.3)}
+button{background:#fff;color:#000;border:0;padding:.6rem 1.15rem;border-radius:9px;font-weight:700;font-size:.85rem;cursor:pointer;transition:.15s}
+button:hover{background:#d4d4d4}
+button.danger{background:#ed4245;color:#fff}
+button.danger:hover{background:#c03538}
+button.ghost{background:#1a1a1a;color:#e8e8e8;border:1px solid rgba(255,255,255,.1)}
+button.ghost:hover{background:#232323}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;gap:.75rem;flex-wrap:wrap}
+.stats{display:flex;gap:1.5rem;color:#999;font-size:.85rem}
+.stats b{color:#fff}
+.review{background:#141414;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.15rem 1.3rem;margin-bottom:.85rem;display:flex;justify-content:space-between;gap:1.25rem;align-items:flex-start}
+.review-main{flex:1;min-width:0}
+.review-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
+.review-head img{width:36px;height:36px;border-radius:50%;background:#1a1a1a}
+.review-head h3{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.badge{font-size:.65rem;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:.15rem .5rem;border-radius:99px;color:#c4c4c4}
+.stars{color:#e8e8e8;letter-spacing:.1em;font-size:.9rem;margin-bottom:.35rem}
+.text{color:#c9c9c9;font-size:.88rem;line-height:1.55;margin-bottom:.5rem;word-break:break-word}
+.meta{font-size:.7rem;color:#666;letter-spacing:.06em;text-transform:uppercase}
+.actions{display:flex;flex-direction:column;gap:.4rem;flex-shrink:0}
+.actions button{font-size:.75rem;padding:.4rem .75rem}
+.edit-area{width:100%;background:#0c0c0c;border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;padding:.6rem .8rem;font-size:.9rem;font-family:inherit;resize:vertical;min-height:70px;margin-bottom:.6rem}
+.row{display:flex;gap:.5rem;align-items:center}
+.row select{background:#0c0c0c;border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;padding:.5rem;font-size:.85rem}
+.error{color:#ed4245;font-size:.85rem;margin-top:.5rem;min-height:1.2em}
+@media(max-width:640px){
+  .review{flex-direction:column}
+  .actions{flex-direction:row;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Login -->
+  <div id="login-view" class="card login">
+    <h1>Backend</h1>
+    <p class="sub">Admin panel for managing reviews.</p>
+    <label for="token">Admin token</label>
+    <input type="password" id="token" placeholder="Paste your admin token" autocomplete="off" />
+    <button id="login-btn">Enter</button>
+    <p class="error" id="login-error"></p>
+  </div>
+
+  <!-- Main -->
+  <div id="main-view" style="display:none">
+    <div class="toolbar">
+      <div>
+        <h1>Reviews</h1>
+        <div class="stats">
+          <span>Total: <b id="stat-total">0</b></span>
+          <span>Average: <b id="stat-avg">0.0</b></span>
+        </div>
+      </div>
+      <div style="display:flex;gap:.5rem">
+        <button class="ghost" id="refresh-btn">Refresh</button>
+        <button class="ghost" id="logout-btn">Log out</button>
+      </div>
+    </div>
+    <div id="reviews-list"></div>
+  </div>
+
+</div>
+
+<script>
+const API = "/api/admin/reviews";
+let token = sessionStorage.getItem("adminToken") || "";
+
+const loginView = document.getElementById("login-view");
+const mainView = document.getElementById("main-view");
+const tokenInput = document.getElementById("token");
+const loginError = document.getElementById("login-error");
+const reviewsList = document.getElementById("reviews-list");
+
+function showLogin() {
+  loginView.style.display = "";
+  mainView.style.display = "none";
+}
+function showMain() {
+  loginView.style.display = "none";
+  mainView.style.display = "";
+}
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function avatarUrl(r) {
+  if (!r.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png";
+  return "https://cdn.discordapp.com/avatars/" + r.userId + "/" + r.avatar + ".png?size=64";
+}
+function starsStr(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
+
+async function fetchReviews() {
+  const r = await fetch(API, { headers: { "X-Admin-Token": token } });
+  if (r.status === 401) throw new Error("Unauthorized");
+  const d = await r.json();
+  return d.reviews || [];
+}
+
+function renderReviews(list) {
+  list.sort((a, b) => new Date(b.date) - new Date(a.date));
+  document.getElementById("stat-total").textContent = list.length;
+  const avg = list.length ? (list.reduce((a, v) => a + v.stars, 0) / list.length).toFixed(1) : "0.0";
+  document.getElementById("stat-avg").textContent = avg;
+
+  if (!list.length) {
+    reviewsList.innerHTML = '<div class="card" style="text-align:center;color:#777">No reviews yet.</div>';
+    return;
+  }
+  reviewsList.innerHTML = list.map((r, i) => `
+    <div class="review" data-id="${escapeHtml(r.userId || r.id)}">
+      <div class="review-main">
+        <div class="review-head">
+          <img src="${avatarUrl(r)}" alt="">
+          <h3>${escapeHtml(r.name || r.username)} <span class="badge">${escapeHtml(r.userId || r.id)}</span></h3>
+        </div>
+        <div class="stars">${starsStr(r.stars)}</div>
+        <div class="text" data-role="text">${escapeHtml(r.text)}</div>
+        <div class="meta">Posted ${new Date(r.date).toLocaleString()}${r.editedAt ? " · edited " + new Date(r.editedAt).toLocaleString() : ""}</div>
+      </div>
+      <div class="actions">
+        <button class="ghost" data-action="edit">Edit</button>
+        <button class="danger" data-action="delete">Delete</button>
+      </div>
+    </div>
+  `).join("");
+
+  reviewsList.querySelectorAll(".review").forEach(el => {
+    el.querySelector('[data-action="delete"]').addEventListener("click", () => deleteReview(el.dataset.id, el));
+    el.querySelector('[data-action="edit"]').addEventListener("click", () => startEdit(el));
+  });
+}
+
+function startEdit(el) {
+  const id = el.dataset.id;
+  const textEl = el.querySelector('[data-role="text"]');
+  const starsEl = el.querySelector(".stars");
+  const currentText = textEl.textContent;
+  const currentStars = (starsEl.textContent.match(/★/g) || []).length;
+
+  textEl.outerHTML = `<textarea class="edit-area" data-role="edit-text">${escapeHtml(currentText)}</textarea>`;
+  starsEl.outerHTML = `
+    <div class="row" style="margin-bottom:.5rem">
+      <label style="margin:0;font-size:.7rem;color:#777">Stars</label>
+      <select data-role="edit-stars">
+        ${[5,4,3,2,1].map(n => `<option value="${n}" ${n === currentStars ? "selected" : ""}>${n} ★</option>`).join("")}
+      </select>
+    </div>
+  `;
+  const actions = el.querySelector(".actions");
+  actions.innerHTML = `
+    <button class="ghost" data-action="save">Save</button>
+    <button class="ghost" data-action="cancel">Cancel</button>
+  `;
+  actions.querySelector('[data-action="save"]').addEventListener("click", () => saveEdit(el, id));
+  actions.querySelector('[data-action="cancel"]').addEventListener("click", () => load());
+}
+
+async function saveEdit(el, id) {
+  const text = el.querySelector('[data-role="edit-text"]').value.trim();
+  const stars = Number(el.querySelector('[data-role="edit-stars"]').value);
+  if (text.length < 8) { alert("Review must be at least 8 characters."); return; }
+  const r = await fetch(`${API}/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", "X-Admin-Token": token },
+    body: JSON.stringify({ text, stars }),
+  });
+  if (!r.ok) { alert("Failed to save."); return; }
+  load();
+}
+
+async function deleteReview(id, el) {
+  if (!confirm("Delete this review permanently?")) return;
+  const r = await fetch(`${API}/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { "X-Admin-Token": token },
+  });
+  if (!r.ok) { alert("Failed to delete."); return; }
+  el.remove();
+  load();
+}
+
+async function load() {
+  try {
+    const list = await fetchReviews();
+    renderReviews(list);
+  } catch (e) {
+    if (e.message === "Unauthorized") {
+      sessionStorage.removeItem("adminToken");
+      token = "";
+      showLogin();
+      loginError.textContent = "Session expired or invalid token.";
+    } else {
+      reviewsList.innerHTML = `<div class="card" style="color:#ed4245">Error: ${escapeHtml(e.message)}</div>`;
+    }
+  }
+}
+
+document.getElementById("login-btn").addEventListener("click", async () => {
+  token = tokenInput.value.trim();
+  if (!token) { loginError.textContent = "Enter a token."; return; }
+  sessionStorage.setItem("adminToken", token);
+  loginError.textContent = "";
+  try {
+    await load();
+    showMain();
+  } catch {
+    loginError.textContent = "Invalid token.";
+    sessionStorage.removeItem("adminToken");
+    token = "";
+  }
+});
+
+document.getElementById("logout-btn").addEventListener("click", () => {
+  sessionStorage.removeItem("adminToken");
+  token = "";
+  showLogin();
+});
+document.getElementById("refresh-btn").addEventListener("click", load);
+
+// Auto-attempt if a token is already stored
+if (token) {
+  load().then(showMain).catch(() => showLogin());
+} else {
+  showLogin();
+}
+</script>
+</body>
+</html>

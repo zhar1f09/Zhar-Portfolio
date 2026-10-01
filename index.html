@@ -47,7 +47,6 @@
     <div class="banner">
       <img id="banner-img" src="assets/banner.png" alt="Zhar1f09" />
     </div>
-
     <div class="identity">
       <div class="avatar-wrap">
         <div class="avatar">
@@ -64,9 +63,7 @@
         </div>
       </div>
     </div>
-
     <aside class="card-widgets">
-      <!-- MUSIC PLAYER -->
       <div class="player" id="player-toggle">
         <p class="widget-label">Now Playing</p>
         <div class="player-row">
@@ -92,8 +89,6 @@
           <span id="time-end">0:00</span>
         </div>
       </div>
-
-      <!-- DISCORD SERVERS -->
       <a class="discord-widget" id="discord-widget" href="#" target="_blank" rel="noreferrer">
         <img id="server-icon" src="" alt="" />
         <div class="discord-meta">
@@ -133,7 +128,9 @@
     </div>
     <div class="review-foot reveal reveal-delay-3" hidden>
       <div class="meta-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.07 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.07 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
         <span id="review-average"></span>
       </div>
     </div>
@@ -173,9 +170,10 @@
 
 <footer class="footer">
   <p>© <span id="year"></span> Zhar1f09 — All rights reserved.</p>
+  <a class="backend-link" href="/backend.html">backend</a>
 </footer>
 
-<!-- ============ WORK GALLERY MODAL ============ -->
+<!-- WORK GALLERY MODAL -->
 <div class="modal gallery-modal" id="work-gallery" hidden>
   <button class="modal-close" id="gallery-close" aria-label="Close">✕</button>
   <div class="gallery-sheet">
@@ -184,7 +182,7 @@
   </div>
 </div>
 
-<!-- ============ LIGHTBOX ============ -->
+<!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-btn lb-close" id="lb-close" aria-label="Close">
     <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -199,7 +197,7 @@
   <div class="lb-count" id="lb-count">1 / 1</div>
 </div>
 
-<!-- ============ REVIEW MODAL ============ -->
+<!-- REVIEW MODAL -->
 <div class="modal review-modal" id="review-modal" hidden>
   <button class="modal-close" id="review-close" aria-label="Close">✕</button>
   <div class="review-sheet">
@@ -232,7 +230,7 @@
   </div>
 </div>
 
-<!-- ============ ALL REVIEWS MODAL ============ -->
+<!-- ALL REVIEWS MODAL -->
 <div class="modal gallery-modal" id="all-reviews" hidden>
   <button class="modal-close" id="all-reviews-close" aria-label="Close">✕</button>
   <div class="gallery-sheet all-reviews-sheet">
@@ -297,7 +295,6 @@ const audio = new Audio();
 audio.preload = "metadata";
 audio.volume = 0.35;
 let trackIdx = 0;
-
 function loadTrack(i) {
   trackIdx = (i + CONFIG.tracks.length) % CONFIG.tracks.length;
   const t = CONFIG.tracks[trackIdx];
@@ -320,7 +317,6 @@ audio.addEventListener("loadedmetadata", () => {
   document.getElementById("time-end").textContent = fmt(audio.duration);
 });
 audio.addEventListener("ended", () => loadTrack(trackIdx + 1));
-
 document.getElementById("track-prev").addEventListener("click", e => { e.stopPropagation(); loadTrack(trackIdx - 1); });
 document.getElementById("track-next").addEventListener("click", e => { e.stopPropagation(); loadTrack(trackIdx + 1); });
 document.getElementById("player-toggle").addEventListener("click", () => {
@@ -333,7 +329,7 @@ document.getElementById("progress-seek").addEventListener("click", e => {
 loadTrack(0);
 
 /* =========================================================
-   WORK GRID + GALLERY + LIGHTBOX
+   WORK GRID
    ========================================================= */
 const workRoot = document.getElementById("work-root");
 workRoot.innerHTML = CONFIG.work.map(c => `
@@ -348,7 +344,6 @@ const galleryGrid = document.getElementById("gallery-grid");
 const galleryTitle = document.getElementById("gallery-title");
 let currentImages = [];
 let lbIdx = 0;
-
 function openGallery(catId) {
   const cat = CONFIG.work.find(c => c.id === catId);
   if (!cat) return;
@@ -373,10 +368,10 @@ workRoot.querySelectorAll(".work-block").forEach(b => {
 document.getElementById("gallery-close").addEventListener("click", closeGallery);
 galleryModal.addEventListener("click", e => { if (e.target === galleryModal) closeGallery(); });
 
+/* LIGHTBOX */
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lb-img");
 const lbCount = document.getElementById("lb-count");
-
 function openLightbox(i) {
   lbIdx = (i + currentImages.length) % currentImages.length;
   lbImg.src = currentImages[lbIdx];
@@ -389,12 +384,10 @@ function closeLightbox() {
 }
 function lbPrev() { lbIdx = (lbIdx - 1 + currentImages.length) % currentImages.length; openLightbox(lbIdx); }
 function lbNext() { lbIdx = (lbIdx + 1) % currentImages.length; openLightbox(lbIdx); }
-
 document.getElementById("lb-close").addEventListener("click", closeLightbox);
 document.getElementById("lb-prev").addEventListener("click", e => { e.stopPropagation(); lbPrev(); });
 document.getElementById("lb-next").addEventListener("click", e => { e.stopPropagation(); lbNext(); });
 lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
-
 document.addEventListener("keydown", e => {
   if (lightbox.hidden) return;
   if (e.key === "Escape") closeLightbox();
@@ -409,7 +402,10 @@ const reviewsGrid = document.getElementById("reviews-grid");
 let sessionUser = null;
 let allReviews = [];
 
-function stars(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
+function stars(n) {
+  // 5 stars total — filled are white, empty are dark gray
+  return "★".repeat(n) + "☆".repeat(5 - n);
+}
 
 function avatarUrl(r) {
   if (!r.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png";
@@ -425,31 +421,36 @@ function reviewCard(r) {
     <article class="review">
       <div class="review-top">
         <img src="${avatarUrl(r)}" alt="" onerror="this.onerror=null;this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
-        <div>
-          <h4>${escapeHtml(r.name || r.username)}</h4>
+        <div class="review-heading">
+          <h4>${escapeHtml(r.name || r.username)}<span class="verified-badge">Verified</span></h4>
           <div class="stars">${stars(r.stars)}</div>
         </div>
       </div>
-      <blockquote>${escapeHtml(r.text)}</blockquote>
+      <blockquote>"${escapeHtml(r.text)}"</blockquote>
       <div class="review-bot">
         <span>Client</span>
-        <span>${new Date(r.date).toLocaleDateString()}</span>
+        <span>${new Date(r.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
       </div>
     </article>
   `;
 }
 
+function sortByNewest(list) {
+  return [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
 function renderReviews(list) {
-  if (!list.length) {
+  const sorted = sortByNewest(list);
+  if (!sorted.length) {
     reviewsGrid.innerHTML = '<div class="reviews-empty">No reviews yet — be the first!</div>';
     document.getElementById("review-more").hidden = true;
     document.querySelector(".review-foot").hidden = true;
     return;
   }
-  reviewsGrid.innerHTML = list.slice(0, 6).map(reviewCard).join("");
-  document.getElementById("review-more").hidden = list.length <= 6;
+  reviewsGrid.innerHTML = sorted.slice(0, 6).map(reviewCard).join("");
+  document.getElementById("review-more").hidden = sorted.length <= 6;
 
-  const avg = (list.reduce((a, v) => a + v.stars, 0) / list.length).toFixed(1);
+  const avg = (sorted.reduce((a, v) => a + v.stars, 0) / sorted.length).toFixed(1);
   document.getElementById("review-average").textContent = avg + " / 5.0";
   document.querySelector(".review-foot").hidden = false;
 }
@@ -467,10 +468,10 @@ async function loadReviews() {
 }
 loadReviews();
 
-/* VIEW ALL REVIEWS */
+/* VIEW ALL */
 document.getElementById("view-all-reviews").addEventListener("click", () => {
   const grid = document.getElementById("all-reviews-grid");
-  grid.innerHTML = allReviews.map(reviewCard).join("");
+  grid.innerHTML = sortByNewest(allReviews).map(reviewCard).join("");
   document.getElementById("all-reviews").hidden = false;
   document.body.style.overflow = "hidden";
 });
@@ -504,16 +505,12 @@ document.getElementById("write-review-btn").addEventListener("click", async () =
     reviewForm.hidden = true;
   }
 });
-
 document.getElementById("review-close").addEventListener("click", () => {
   reviewModal.hidden = true;
   document.body.style.overflow = "";
 });
 reviewModal.addEventListener("click", e => {
-  if (e.target === reviewModal) {
-    reviewModal.hidden = true;
-    document.body.style.overflow = "";
-  }
+  if (e.target === reviewModal) { reviewModal.hidden = true; document.body.style.overflow = ""; }
 });
 
 document.querySelectorAll("#star-picker button").forEach(b => {
@@ -535,13 +532,10 @@ reviewForm.addEventListener("submit", async e => {
   reviewError.hidden = true;
   const text = document.getElementById("review-text").value.trim();
   if (text.length < 8) {
-    reviewError.textContent = "Review is too short.";
-    reviewError.hidden = false;
-    return;
+    reviewError.textContent = "Review is too short."; reviewError.hidden = false; return;
   }
   const btn = document.getElementById("review-submit");
-  btn.disabled = true;
-  btn.textContent = "Posting…";
+  btn.disabled = true; btn.textContent = "Posting…";
   try {
     const r = await fetch("/api/reviews", {
       method: "POST",
@@ -556,11 +550,9 @@ reviewForm.addEventListener("submit", async e => {
     document.getElementById("review-count").textContent = "0/400";
     await loadReviews();
   } catch (err) {
-    reviewError.textContent = err.message;
-    reviewError.hidden = false;
+    reviewError.textContent = err.message; reviewError.hidden = false;
   } finally {
-    btn.disabled = false;
-    btn.textContent = "Post review";
+    btn.disabled = false; btn.textContent = "Post review";
   }
 });
 
@@ -573,17 +565,13 @@ async function refreshSession() {
 }
 refreshSession();
 
-/* =========================================================
-   SCROLL REVEAL
-   ========================================================= */
+/* SCROLL REVEAL */
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-/* =========================================================
-   NAV PROGRESS
-   ========================================================= */
+/* NAV PROGRESS */
 addEventListener("scroll", () => {
   const h = document.documentElement;
   document.getElementById("progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";

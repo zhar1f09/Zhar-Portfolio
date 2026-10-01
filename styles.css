@@ -1,6 +1,3 @@
-/* =========================================================
-   BASE
-   ========================================================= */
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%;color-scheme:dark}
 body{background:#000;color:#e8e8e8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden}
@@ -10,13 +7,11 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:96rem;margin:0 auto;width:100%;padding-inline:clamp(1rem,3.2vw,2rem)}
 
-/* =========================================================
-   NAV
-   ========================================================= */
+/* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.16);transition:background .3s}
 .nav-inner{max-width:96rem;margin:0 auto;padding:0 max(clamp(1rem,3.2vw,2rem),env(safe-area-inset-right)) 0 max(clamp(1rem,3.2vw,2rem),env(safe-area-inset-left))}
 .nav-row{height:64px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:var(--font);font-weight:500;font-size:1rem;letter-spacing:0}
+.logo{font-weight:500;font-size:1rem;letter-spacing:0}
 .nav-links{display:flex;align-items:center;gap:2rem;font-size:.875rem;font-weight:500;color:#9ca3af}
 .nav-links a{position:relative}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:#e8e8e8;transition:width .3s}
@@ -29,12 +24,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav-mobile a:last-child{border-bottom:0}
 .nav-mobile a:hover{color:#fff}
 .nav-mobile.open{display:flex}
-.nav-progress{display:none}
+.nav-progress{height:2px;width:0%;background:linear-gradient(90deg,#fff,transparent);transition:width .1s}
 @media (max-width:720px){.nav-links{display:none}.nav-toggle{display:block}}
 
-/* =========================================================
-   HOME
-   ========================================================= */
+/* HOME */
 .home{min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem;background:#000}
 .home-wrap{position:relative;padding-bottom:1.5rem;min-height:540px}
 .banner{width:100%;max-width:1536px;height:340px;border-radius:22px;overflow:hidden;background:#111820;isolation:isolate;transition:background-color 450ms ease}
@@ -53,7 +46,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-name p{margin-top:.35rem;font-size:1rem;color:#9a9a9a}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.85rem}
 .home .btn{padding:.55rem 1.1rem;border-radius:10px;font-size:.9rem;background:#1a1a1a}
-
 .card-widgets{position:absolute;top:340px;right:20px;width:340px;display:grid;gap:.85rem;transform:translateY(-38%);z-index:4}
 .widget-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a;margin-bottom:.6rem}
 .player,.discord-widget{background:rgba(20,20,20,.92);border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:1rem 1.05rem}
@@ -88,9 +80,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn-accent:hover{background:#1a1a1a}
 .btn.full{width:100%;font-weight:700}
 
-/* =========================================================
-   SECTIONS
-   ========================================================= */
+/* SECTIONS */
 .work,.pricing,.reviews{padding:5rem 0;background:#000}
 .section-head{margin-bottom:2.5rem}
 .section-head.center{text-align:center}
@@ -105,26 +95,97 @@ h2{font-size:clamp(1.875rem,4vw,2.25rem);font-weight:700}
 .work-block:hover .work-card{border-color:rgba(255,255,255,.22)}
 .work-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#000;display:block}
 
-/* =========================================================
-   REVIEWS
-   ========================================================= */
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+/* REVIEWS */
+.review-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  align-items:flex-start;
+}
 .reviews-empty{grid-column:1/-1;text-align:center;color:#666;font-size:.95rem;padding:1.5rem 0 .5rem}
-.review{display:flex;flex-direction:column;height:100%;background:#181818;border:1px solid rgba(255,255,255,.1);border-radius:1rem;padding:1.5rem}
-.review-top{display:flex;gap:1rem;margin-bottom:1rem}
-.review-top img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #2a2a2a;background:#161616}
-.review-top h4{font-size:1.125rem}
-.stars{color:#d4d4d4;letter-spacing:.05em;margin-top:.2rem}
-.review blockquote{color:#d1d5db;font-size:.875rem;margin-bottom:1rem;flex:1}
-.review-bot{display:flex;justify-content:space-between;margin-top:auto;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.1);font-size:.75rem;color:#666}
-.review-bot span:first-child{letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+
+.review{
+  display:flex;
+  flex-direction:column;
+  background:#181818;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:1rem;
+  padding:1.5rem;
+  break-inside:avoid;
+  transition:border-color .2s, transform .2s;
+}
+.review:hover{border-color:rgba(255,255,255,.2)}
+
+.review-top{display:flex;gap:1rem;margin-bottom:1rem;align-items:flex-start}
+.review-top img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #2a2a2a;background:#161616;flex-shrink:0}
+.review-heading{min-width:0;flex:1}
+.review-heading h4{
+  font-size:1.05rem;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  flex-wrap:wrap;
+  color:#fff;
+}
+.verified-badge{
+  font-size:.68rem;
+  font-weight:600;
+  color:#c4c4c4;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  padding:.18rem .55rem;
+  border-radius:99px;
+  letter-spacing:.02em;
+}
+.stars{
+  color:#e8e8e8;
+  letter-spacing:.12em;
+  margin-top:.35rem;
+  font-size:1rem;
+  font-weight:400;
+}
+.review blockquote{
+  color:#d1d5db;
+  font-size:.9rem;
+  line-height:1.55;
+  margin-bottom:1.1rem;
+  flex:1;
+  word-break:break-word;
+}
+.review-bot{
+  display:flex;
+  justify-content:space-between;
+  margin-top:auto;
+  padding-top:.85rem;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:.72rem;
+  color:#666;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+
 .review-foot{display:flex;justify-content:center;margin-top:2rem}
 .review-more{display:flex;justify-content:center;margin-top:1.5rem}
 .write-review-btn{margin-top:1.15rem}
 
-/* =========================================================
-   PRICING
-   ========================================================= */
+/* Masonry for "all reviews" modal */
+.all-reviews-grid{
+  display:block;
+  columns:3;
+  column-gap:1.5rem;
+}
+.all-reviews-grid .review{
+  display:inline-block;
+  width:100%;
+  margin:0 0 1.5rem;
+  break-inside:avoid;
+}
+@media(max-width:900px){.all-reviews-grid{columns:2}}
+@media(max-width:600px){.all-reviews-grid{columns:1}}
+
+/* PRICING */
 .price-grid{display:grid;grid-template-columns:1fr;gap:1rem}
 @media(min-width:720px){.price-grid{grid-template-columns:1fr 1fr}}
 .plan{padding:1.4rem 1.3rem;border-radius:1rem;background:#181818;border:1px solid rgba(255,255,255,.1)}
@@ -135,14 +196,24 @@ h2{font-size:clamp(1.875rem,4vw,2.25rem);font-weight:700}
 .price-list strong{font-weight:700}
 .price-list em{font-style:normal;color:#666;font-weight:500;font-size:.75rem;margin-left:.15rem}
 
-/* =========================================================
-   FOOTER
-   ========================================================= */
-.footer{padding:3rem 1rem 2rem;text-align:center;color:#666;font-size:.78rem;border-top:1px solid rgba(255,255,255,.08);margin-top:3rem}
+/* FOOTER */
+.footer{padding:3rem 1rem 2rem;text-align:center;color:#666;font-size:.78rem;border-top:1px solid rgba(255,255,255,.08);margin-top:3rem;position:relative}
+.backend-link{
+  position:absolute;
+  right:1.5rem;
+  bottom:2rem;
+  padding:.35rem 1rem;
+  border-radius:99px;
+  background:#161616;
+  border:1px solid rgba(255,255,255,.12);
+  color:#c4c4c4;
+  font-size:.75rem;
+  font-weight:600;
+}
+.backend-link:hover{background:#222;color:#fff}
+@media(max-width:720px){.backend-link{position:static;display:inline-block;margin-top:1rem}}
 
-/* =========================================================
-   MODALS
-   ========================================================= */
+/* MODALS */
 .modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.25rem}
 .modal[hidden]{display:none}
 .modal-close{position:absolute;top:1rem;right:1rem;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);font-size:1.1rem;display:grid;place-items:center;z-index:2}
@@ -154,11 +225,6 @@ h2{font-size:clamp(1.875rem,4vw,2.25rem);font-weight:700}
 .gallery-item:hover{transform:scale(1.02);border-color:rgba(255,255,255,.22)}
 .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .all-reviews-sheet{width:min(72rem,100%)}
-.all-reviews-grid{display:block;columns:4;column-gap:1.5rem}
-.all-reviews-grid .review{display:inline-block;width:100%;height:auto;margin:0 0 1.5rem;break-inside:avoid}
-@media(max-width:1100px){.all-reviews-grid{columns:3}}
-@media(max-width:800px){.all-reviews-grid{columns:2}}
-@media(max-width:560px){.all-reviews-grid{columns:1}}
 
 /* REVIEW MODAL */
 .review-sheet{width:min(28rem,100%);background:#111;border:1px solid rgba(255,255,255,.12);border-radius:1.1rem;padding:1.5rem;position:relative}
