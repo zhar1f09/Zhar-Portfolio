@@ -94,7 +94,6 @@
           <span id="time-end">0:00</span>
         </div>
 
-        <!-- VOLUME ROW -->
         <div class="volume-row">
           <button type="button" class="volume-btn" id="volume-btn" aria-label="Mute">
             <svg id="vol-on" viewBox="0 0 24 24" aria-hidden="true">
@@ -110,7 +109,7 @@
         </div>
       </div>
 
-      <!-- DISCORD SERVER (auto-synced) -->
+      <!-- DISCORD SERVER -->
       <a class="discord-widget" id="discord-widget" href="#" target="_blank" rel="noreferrer">
         <img id="server-icon" src="" alt="" />
         <div class="discord-meta">
@@ -296,12 +295,24 @@ const CONFIG = {
   discordServerName: "Nocturne Designs",
   discordServerMembers: "161",
   discordServerIcon: "assets/server-icon.png",
+
+  /* ⬇⬇⬇ EDIT YOUR SONGS HERE ⬇⬇⬇ */
   tracks: [
-    { title: "Aku Dah Lupa", artist: "MikkyZia",
-      cover: "assets/music/Aku_Dah_Lupa.jpg", src: "https://files.catbox.moe/uau9kr.mp3" },
-    { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii",
-      cover: "assets/music/Kasih_Aba_Aba.jpg", src: "https://files.catbox.moe/c4o9qu.mp3" }
+    {
+      title:  "Aku Dah Lupa",
+      artist: "MikkyZia",
+      cover:  "assets/music/cover1.jpg",
+      src:    "assets/music/song1.mp3"
+    },
+    {
+      title:  "Kasih Aba Aba",
+      artist: "Naykilla",
+      cover:  "assets/music/cover2.jpg",
+      src:    "assets/music/song2.mp3"
+    }
   ],
+  /* ⬆⬆⬆ EDIT YOUR SONGS HERE ⬆⬆⬆ */
+
   work: [
     { id: "graphics", title: "Graphics Design", cover: "assets/Graphics1.png",
       images: ["assets/Graphics1.png","assets/Graphics2.png","assets/Graphics3.png",
@@ -352,7 +363,6 @@ audio.preload = "metadata";
 audio.volume = 0.5;
 audio.loop = false;
 let trackIdx = 0;
-let isPlaying = false;
 
 function loadTrack(i, autoplay = false) {
   trackIdx = (i + CONFIG.tracks.length) % CONFIG.tracks.length;
@@ -363,9 +373,7 @@ function loadTrack(i, autoplay = false) {
   document.getElementById("track-cover").src = t.cover;
   document.getElementById("progress-bar").style.width = "0%";
   document.getElementById("time-now").textContent = "0:00";
-  if (autoplay) {
-    audio.play().then(() => { isPlaying = true; }).catch(() => { isPlaying = false; });
-  }
+  if (autoplay) audio.play().catch(() => {});
 }
 
 function fmt(s) {
@@ -385,8 +393,6 @@ audio.addEventListener("loadedmetadata", () => {
 });
 
 audio.addEventListener("ended", () => loadTrack(trackIdx + 1, true));
-audio.addEventListener("play",  () => { isPlaying = true; });
-audio.addEventListener("pause", () => { isPlaying = false; });
 
 document.getElementById("track-prev").addEventListener("click", e => {
   e.stopPropagation();
@@ -397,13 +403,11 @@ document.getElementById("track-next").addEventListener("click", e => {
   loadTrack(trackIdx + 1, true);
 });
 
-// Click the cover/title area to toggle play/pause
 document.querySelector("#music-player .player-row").addEventListener("click", () => {
   if (audio.paused) audio.play().catch(() => {});
   else audio.pause();
 });
 
-// Seek on progress bar click
 document.getElementById("progress-seek").addEventListener("click", e => {
   e.stopPropagation();
   const r = e.currentTarget.getBoundingClientRect();
@@ -417,7 +421,6 @@ const volumeSeek = document.getElementById("volume-seek");
 const volumeBtn = document.getElementById("volume-btn");
 const volOn = document.getElementById("vol-on");
 const volOff = document.getElementById("vol-off");
-
 let lastVolume = 0.5;
 
 function updateVolumeUI() {
@@ -454,7 +457,6 @@ volumeBtn.addEventListener("click", e => {
   updateVolumeUI();
 });
 
-// Init track (no autoplay — browsers block it)
 loadTrack(0, false);
 updateVolumeUI();
 
