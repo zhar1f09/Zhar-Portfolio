@@ -210,7 +210,9 @@
   </div>
 </section>
 
+<!-- ============ FOOTER (fixed layout) ============ -->
 <footer class="footer">
+  <span class="footer-side" aria-hidden="true"></span>
   <p>© <span id="year"></span> Zhar1f09 — All rights reserved.</p>
   <a class="backend-link" href="/backend.html">backend</a>
 </footer>
@@ -299,14 +301,14 @@ const CONFIG = {
   /* ⬇⬇⬇ EDIT YOUR SONGS HERE ⬇⬇⬇ */
   tracks: [
     {
-      title:  "Song 1",
-      artist: "Your Name",
+      title:  "Aku Dah Lupa",
+      artist: "MikkyZia, F4dli",
       cover:  "assets/music/cover1.jpg",
       src:    "assets/music/song1.mp3"
     },
     {
-      title:  "Song 2",
-      artist: "Your Name",
+      title:  "Kasih Aba Aba",
+      artist: "Naykilla, Tenxi, Jemsii",
       cover:  "assets/music/cover2.jpg",
       src:    "assets/music/song2.mp3"
     }
@@ -612,7 +614,6 @@ if (ringImg) {
   }
 }
 
-/* Re-sample after Lanyard updates the avatar */
 setTimeout(() => {
   const img = document.getElementById("avatar-img");
   if (img && img.complete && img.naturalWidth) sampleRing(img);
