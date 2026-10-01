@@ -132,7 +132,7 @@
     </div>
     <div class="review-foot reveal reveal-delay-3" hidden>
       <div class="meta-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.07 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/>
         </svg>
         <span id="review-average"></span>
@@ -301,7 +301,7 @@ const CONFIG = {
 };
 
 /* =========================================================
-   APPLY CONFIG (initial values)
+   APPLY CONFIG
    ========================================================= */
 document.getElementById("banner-img").src = CONFIG.banner;
 document.getElementById("avatar-img").src = CONFIG.avatar;
@@ -571,7 +571,7 @@ function renderReviews(list) {
   reviewsGrid.innerHTML = sorted.slice(0, 6).map(reviewCard).join("");
   document.getElementById("review-more").hidden = sorted.length <= 6;
   const avg = (sorted.reduce((a, v) => a + v.stars, 0) / sorted.length).toFixed(1);
-  document.getElementById("review-average").textContent = avg + " / 5.0";
+  document.getElementById("review-average").textContent = avg + "/5 Average Rating";
   document.querySelector(".review-foot").hidden = false;
 }
 async function loadReviews() {
