@@ -159,6 +159,7 @@
         </ul>
         <a class="btn btn-ghost full" id="pricing-cta-1" href="#" target="_blank" rel="noreferrer">Get Started</a>
       </article>
+
       <article class="plan reveal reveal-delay-2">
         <h3>Clothing Design</h3>
         <p>Full sets or single pieces — pricing based on detail and quantity.</p>
@@ -167,6 +168,26 @@
           <li><span>Full Set (Pants + Shirt)</span><strong>135 <em>R$</em></strong></li>
         </ul>
         <a class="btn btn-ghost full" id="pricing-cta-2" href="#" target="_blank" rel="noreferrer">Get Started</a>
+      </article>
+
+      <article class="plan reveal reveal-delay-3">
+        <h3>Development</h3>
+        <p>Custom bots, websites, and scripts — priced by scope and deadline.</p>
+        <ul class="price-list">
+          <li><span>Small script / bot</span><strong>200 <em>R$</em></strong></li>
+          <li><span>Full project</span><strong>500 <em>R$</em></strong></li>
+        </ul>
+        <a class="btn btn-ghost full" id="pricing-cta-3" href="#" target="_blank" rel="noreferrer">Get Started</a>
+      </article>
+
+      <article class="plan reveal">
+        <h3>3D Modeling</h3>
+        <p>Props, characters, and game-ready assets — priced by complexity.</p>
+        <ul class="price-list">
+          <li><span>Simple prop</span><strong>150 <em>R$</em></strong></li>
+          <li><span>Full scene / character</span><strong>400 <em>R$</em></strong></li>
+        </ul>
+        <a class="btn btn-ghost full" id="pricing-cta-4" href="#" target="_blank" rel="noreferrer">Get Started</a>
       </article>
     </div>
   </div>
@@ -253,9 +274,9 @@ const CONFIG = {
   status: "online",
   contactUrl: "https://discord.com/users/1039160061689352294",
   discordInvite: "https://discord.gg/GHYsrwvaN7",
-  discordServerId: "1367766174414405713", // your server ID — used to filter Lanyard guilds
-  discordServerName: "Nocturne Designs",  // fallback if APIs fail
-  discordServerMembers: "161",            // fallback if APIs fail
+  discordServerId: "1367766174414405713",
+  discordServerName: "Nocturne Designs",
+  discordServerMembers: "161",
   discordServerIcon: "assets/server-icon.png",
   tracks: [
     { title: "Aku Dah Lupa", artist: "MikkyZia",
@@ -288,6 +309,8 @@ document.getElementById("status-dot").className = "status " + CONFIG.status;
 document.getElementById("contact-btn").href = CONFIG.contactUrl;
 document.getElementById("pricing-cta-1").href = CONFIG.contactUrl;
 document.getElementById("pricing-cta-2").href = CONFIG.contactUrl;
+document.getElementById("pricing-cta-3").href = CONFIG.contactUrl;
+document.getElementById("pricing-cta-4").href = CONFIG.contactUrl;
 document.getElementById("discord-widget").href = CONFIG.discordInvite;
 document.getElementById("server-name").textContent = CONFIG.discordServerName;
 document.getElementById("server-members").textContent = CONFIG.discordServerMembers + " members";
@@ -345,15 +368,12 @@ loadTrack(0);
 
 /* =========================================================
    DISCORD SERVER SYNC
-   - Tries the invite API for accurate member count
-   - Uses Lanyard's guild info if you're in voice
    ========================================================= */
 async function syncServerCard() {
   const iconEl = document.getElementById("server-icon");
   const nameEl = document.getElementById("server-name");
   const membersEl = document.getElementById("server-members");
 
-  // 1) Invite API — always works, gives accurate member count
   try {
     const inviteCode = CONFIG.discordInvite.split("/").pop();
     const res = await fetch(
@@ -379,7 +399,7 @@ async function syncServerCard() {
 }
 
 /* =========================================================
-   LANYARD SYNC (profile + guild info)
+   LANYARD SYNC
    ========================================================= */
 const DISCORD_USER_ID = "1039160061689352294";
 
@@ -392,21 +412,18 @@ async function syncWithDiscord() {
     const user = data.data.discord_user;
     const status = data.data.discord_status;
 
-    // --- Avatar ---
     const avatarImg = document.getElementById("avatar-img");
     if (user.avatar) {
       const ext = user.avatar.startsWith("a_") ? "gif" : "png";
       avatarImg.src = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${user.avatar}.${ext}?size=256`;
     }
 
-    // --- Display name ---
     const heroName = document.getElementById("hero-name");
     if (user.global_name || user.username) {
       heroName.textContent = user.global_name || user.username;
       document.title = (user.global_name || user.username) + " — Portfolio";
     }
 
-    // --- Status dot ---
     const statusDot = document.getElementById("status-dot");
     statusDot.classList.remove("online", "idle", "dnd", "offline");
     let statusClass = "offline";
@@ -416,13 +433,11 @@ async function syncWithDiscord() {
     statusDot.classList.add(statusClass);
     statusDot.title = statusClass.charAt(0).toUpperCase() + statusClass.slice(1);
 
-    // --- Custom status ---
     const custom = data.data.activities?.find(a => a.type === 4);
     if (custom && custom.state) {
       document.getElementById("hero-subtitle").textContent = custom.state;
     }
 
-    // --- Guild info from Lanyard (only available if you're in voice) ---
     const guild = data.data.guilds?.find(g => g.id === CONFIG.discordServerId);
     if (guild) {
       const iconEl = document.getElementById("server-icon");
@@ -440,7 +455,6 @@ async function syncWithDiscord() {
 syncWithDiscord();
 setInterval(syncWithDiscord, 30_000);
 
-/* Server card sync — runs on load and refreshes member count every minute */
 syncServerCard();
 setInterval(syncServerCard, 60_000);
 
