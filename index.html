@@ -122,7 +122,7 @@
   </div>
 </section>
 
-<!-- ============ WORK ============ -->
+<!-- ============ WORK (full-width banners) ============ -->
 <section id="work" class="work">
   <div class="wrap">
     <header class="section-head reveal">
@@ -210,7 +210,7 @@
   </div>
 </section>
 
-<!-- ============ FOOTER (fixed layout) ============ -->
+<!-- ============ FOOTER ============ -->
 <footer class="footer">
   <span class="footer-side" aria-hidden="true"></span>
   <p>© <span id="year"></span> Zhar1f09 — All rights reserved.</p>
@@ -298,11 +298,10 @@ const CONFIG = {
   discordServerMembers: "161",
   discordServerIcon: "assets/server-icon.png",
 
-  /* ⬇⬇⬇ EDIT YOUR SONGS HERE ⬇⬇⬇ */
   tracks: [
     {
       title:  "Aku Dah Lupa",
-      artist: "MikkyZia, F4dli",
+      artist: "Mikky, Zia",
       cover:  "assets/music/cover1.jpg",
       src:    "assets/music/song1.mp3"
     },
@@ -313,7 +312,6 @@ const CONFIG = {
       src:    "assets/music/song2.mp3"
     }
   ],
-  /* ⬆⬆⬆ EDIT YOUR SONGS HERE ⬆⬆⬆ */
 
   work: [
     { id: "graphics", title: "Graphics Design", cover: "assets/Graphics1.png",
@@ -417,7 +415,6 @@ document.getElementById("progress-seek").addEventListener("click", e => {
   audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
 });
 
-/* Volume control */
 const volumeBar = document.getElementById("volume-bar");
 const volumeSeek = document.getElementById("volume-seek");
 const volumeBtn = document.getElementById("volume-btn");
@@ -620,15 +617,27 @@ setTimeout(() => {
 }, 3000);
 
 /* =========================================================
-   WORK GRID
+   WORK GRID — full-width banners
    ========================================================= */
 const workRoot = document.getElementById("work-root");
-workRoot.innerHTML = CONFIG.work.map(c => `
-  <button class="work-block reveal" data-cat="${c.id}">
-    <h3>${c.title}</h3>
-    <span class="work-card"><img src="${c.cover}" alt="${c.title}" loading="lazy"></span>
-  </button>
-`).join("");
+
+function renderWorkBanners() {
+  workRoot.innerHTML = CONFIG.work.map(c => `
+    <button class="work-banner reveal" data-cat="${c.id}">
+      <img class="work-banner-img" src="${c.cover}" alt="${c.title}" loading="lazy">
+      <span class="work-banner-overlay"></span>
+      <span class="work-banner-content">
+        <span class="work-banner-title">${c.title}</span>
+      </span>
+      <span class="work-banner-brand">zhar1f09</span>
+    </button>
+  `).join("");
+
+  workRoot.querySelectorAll(".work-banner").forEach(b => {
+    b.addEventListener("click", () => openGallery(b.dataset.cat));
+  });
+}
+renderWorkBanners();
 
 const galleryModal = document.getElementById("work-gallery");
 const galleryGrid = document.getElementById("gallery-grid");
@@ -653,9 +662,6 @@ function closeGallery() {
   galleryModal.hidden = true;
   document.body.style.overflow = "";
 }
-workRoot.querySelectorAll(".work-block").forEach(b => {
-  b.addEventListener("click", () => openGallery(b.dataset.cat));
-});
 document.getElementById("gallery-close").addEventListener("click", closeGallery);
 galleryModal.addEventListener("click", e => { if (e.target === galleryModal) closeGallery(); });
 
