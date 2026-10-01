@@ -26,7 +26,7 @@ function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
 }
 
-/* ========== REVIEW STORE HELPERS ========== */
+/* ========== REVIEW STORE ========== */
 async function getReviews(env) {
   const raw = await env.REVIEWS.get("list");
   return raw ? JSON.parse(raw) : [];
@@ -48,7 +48,7 @@ export default {
     const path = url.pathname;
     const method = request.method;
 
-    /* ---------- Discord OAuth ---------- */
+    /* ============ DISCORD OAUTH ============ */
     if (path === "/api/auth/discord") {
       const redirectUri = `${url.origin}/api/auth/callback`;
       const params = new URLSearchParams({
@@ -116,7 +116,7 @@ export default {
       });
     }
 
-    /* ---------- Public reviews ---------- */
+    /* ============ PUBLIC REVIEWS ============ */
     if (path === "/api/reviews" && method === "GET") {
       const list = await getReviews(env);
       list.sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -149,7 +149,7 @@ export default {
       return json({ ok: true });
     }
 
-    /* ---------- Admin endpoints ---------- */
+    /* ============ ADMIN REVIEWS ============ */
     if (path === "/api/admin/reviews" && method === "GET") {
       if (!isAdmin(request, env)) return json({ error: "Unauthorized" }, 401);
       const list = await getReviews(env);
@@ -181,7 +181,64 @@ export default {
       return json({ ok: true });
     }
 
-    /* ---------- Static assets ---------- */
+    /* ============ SPOTIFY NOW PLAYING ============ */
+    if (path === "/api/spotify/now-playing") {
+      try {
+        // 1. Refresh the access token
+        const tokenRes = await fetch("https://accounts.spotify.com/api/token", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Authorization": "Basic " + btoa(env.SPOTIFY_CLIENT_ID + ":" + env.SPOTIFY_CLIENT_SECRET),
+          },
+          body: new URLSearchParams({
+            grant_type: "refresh_token",
+            refresh_token: env.SPOTIFY_REFRESH_TOKEN,
+          }),
+        });
+
+        if (!tokenRes.ok) {
+          const err = await tokenRes.text();
+          console.error("Token refresh failed:", err);
+          return json({ error: "Token refresh failed", detail: err }, 500);
+        }
+
+        const tokenData = await tokenRes.json();
+        const accessToken = tokenData.access_token;
+        if (!accessToken) {
+          return json({ error: "No access token", detail: tokenData }, 500);
+        }
+
+        // 2. Fetch currently playing
+        const nowRes = await fetch("https://api.spotify.com/v1/me/player/currently-playing", {
+          headers: { "Authorization": "Bearer " + accessToken },
+        });
+
+        if (nowRes.status === 204) {
+          return json({ isPlaying: false });
+        }
+
+        const now = await nowRes.json();
+        if (!now || !now.item) {
+          return json({ isPlaying: false });
+        }
+
+        return json({
+          isPlaying: now.is_playing,
+          title: now.item.name,
+          artist: now.item.artists.map(a => a.name).join(", "),
+          album: now.item.album.name,
+          albumArt: now.item.album.images[0]?.url || "",
+          progress: now.progress_ms,
+          duration: now.item.duration_ms,
+        });
+      } catch (err) {
+        console.error("Spotify error:", err);
+        return json({ error: "Spotify fetch failed", detail: String(err) }, 500);
+      }
+    }
+
+    /* ============ STATIC ASSETS ============ */
     return env.ASSETS.fetch(request);
   },
 };
