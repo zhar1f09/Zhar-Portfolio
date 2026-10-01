@@ -125,7 +125,9 @@
       <p>What our clients say about working with us</p>
       <button class="btn btn-ghost write-review-btn" id="write-review-btn" type="button">Write Review</button>
     </header>
-    <div class="review-grid" id="reviews-grid"></div>
+    <div class="review-grid" id="reviews-grid">
+      <div class="reviews-empty">Loading reviews…</div>
+    </div>
     <div class="review-more" id="review-more" hidden>
       <button class="btn btn-ghost" id="view-all-reviews" type="button">View all reviews</button>
     </div>
@@ -241,44 +243,26 @@
 
 <script>
 /* =========================================================
-   CONFIG — edit everything here
+   CONFIG
    ========================================================= */
 const CONFIG = {
   banner: "assets/banner.png",
   avatar: "assets/avatar.png",
-  status: "online",                     // online | idle | dnd | offline
+  status: "online",
   contactUrl: "https://discord.com/users/YOUR_DISCORD_ID",
   discordInvite: "https://discord.gg/YOUR_INVITE",
   discordServerName: "Your Server",
   discordServerMembers: "2,879",
   discordServerIcon: "assets/server-icon.png",
-
   tracks: [
     { title: "Belong to the City", artist: "PARTYNEXTDOOR",
       cover: "assets/music/cover1.jpg", src: "assets/music/track1.mp3" }
   ],
-
   work: [
-    {
-      id: "liveries",
-      title: "Liveries",
-      cover: "assets/New_Project_1.png",
-      images: [
-        "assets/liveries/1.png",
-        "assets/liveries/2.png",
-        "assets/liveries/3.png"
-      ]
-    },
-    {
-      id: "clothing",
-      title: "Clothing",
-      cover: "assets/New_Project.png",
-      images: [
-        "assets/clothing/1.png",
-        "assets/clothing/2.png",
-        "assets/clothing/3.png"
-      ]
-    }
+    { id: "liveries", title: "Liveries", cover: "assets/New_Project_1.png",
+      images: ["assets/liveries/1.png","assets/liveries/2.png","assets/liveries/3.png"] },
+    { id: "clothing", title: "Clothing", cover: "assets/New_Project.png",
+      images: ["assets/clothing/1.png","assets/clothing/2.png","assets/clothing/3.png"] }
   ]
 };
 
@@ -389,7 +373,6 @@ workRoot.querySelectorAll(".work-block").forEach(b => {
 document.getElementById("gallery-close").addEventListener("click", closeGallery);
 galleryModal.addEventListener("click", e => { if (e.target === galleryModal) closeGallery(); });
 
-/* LIGHTBOX */
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lb-img");
 const lbCount = document.getElementById("lb-count");
@@ -427,27 +410,23 @@ let sessionUser = null;
 let allReviews = [];
 
 function stars(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
-function avatarUrl(u) {
-  if (!u.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png";
-  return `https://cdn.discordapp.com/avatars/${u.userId}/${u.avatar}.png?size=64`;
+
+function avatarUrl(r) {
+  if (!r.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png";
+  return "https://cdn.discordapp.com/avatars/" + r.userId + "/" + r.avatar + ".png?size=64";
 }
-function renderReviews(list) {
-  if (!list.length) {
-    reviewsGrid.innerHTML = `<div class="reviews-empty">No reviews yet — be the first!</div>`;
-    return;
-  }
-  reviewsGrid.innerHTML = list.slice(0, 6).map(r => reviewCard(r)).join("");
-  if (list.length > 6) {
-    document.getElementById("review-more").hidden = false;
-  }
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+
 function reviewCard(r) {
   return `
-    <article class="review reveal">
+    <article class="review">
       <div class="review-top">
-        <img src="${avatarUrl(r)}" alt="" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+        <img src="${avatarUrl(r)}" alt="" onerror="this.onerror=null;this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
         <div>
-          <h4>${r.name}</h4>
+          <h4>${escapeHtml(r.name || r.username)}</h4>
           <div class="stars">${stars(r.stars)}</div>
         </div>
       </div>
@@ -459,22 +438,31 @@ function reviewCard(r) {
     </article>
   `;
 }
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderReviews(list) {
+  if (!list.length) {
+    reviewsGrid.innerHTML = '<div class="reviews-empty">No reviews yet — be the first!</div>';
+    document.getElementById("review-more").hidden = true;
+    document.querySelector(".review-foot").hidden = true;
+    return;
+  }
+  reviewsGrid.innerHTML = list.slice(0, 6).map(reviewCard).join("");
+  document.getElementById("review-more").hidden = list.length <= 6;
+
+  const avg = (list.reduce((a, v) => a + v.stars, 0) / list.length).toFixed(1);
+  document.getElementById("review-average").textContent = avg + " / 5.0";
+  document.querySelector(".review-foot").hidden = false;
 }
+
 async function loadReviews() {
   try {
-    const r = await fetch("/api/reviews", { cache: "no-store" });
+    const r = await fetch("/api/reviews?t=" + Date.now(), { cache: "no-store" });
     const d = await r.json();
     allReviews = d.reviews || [];
     renderReviews(allReviews);
-    if (allReviews.length) {
-      const avg = (allReviews.reduce((a, v) => a + v.stars, 0) / allReviews.length).toFixed(1);
-      document.getElementById("review-average").textContent = avg + " / 5.0";
-      document.querySelector(".review-foot").hidden = false;
-    }
-  } catch {
-    reviewsGrid.innerHTML = `<div class="reviews-empty">No reviews yet — be the first!</div>`;
+  } catch (err) {
+    console.error("loadReviews failed:", err);
+    reviewsGrid.innerHTML = '<div class="reviews-empty">Could not load reviews.</div>';
   }
 }
 loadReviews();
@@ -482,7 +470,7 @@ loadReviews();
 /* VIEW ALL REVIEWS */
 document.getElementById("view-all-reviews").addEventListener("click", () => {
   const grid = document.getElementById("all-reviews-grid");
-  grid.innerHTML = allReviews.map(r => reviewCard(r)).join("");
+  grid.innerHTML = allReviews.map(reviewCard).join("");
   document.getElementById("all-reviews").hidden = false;
   document.body.style.overflow = "hidden";
 });
@@ -509,20 +497,24 @@ document.getElementById("write-review-btn").addEventListener("click", async () =
     reviewForm.hidden = false;
     reviewUserChip.innerHTML = `
       <img src="https://cdn.discordapp.com/avatars/${sessionUser.id}/${sessionUser.avatar}.png?size=64"
-           onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" alt="">
-      <strong>${sessionUser.global_name || sessionUser.username}</strong>`;
+           onerror="this.onerror=null;this.src='https://cdn.discordapp.com/embed/avatars/0.png'" alt="">
+      <strong>${escapeHtml(sessionUser.global_name || sessionUser.username)}</strong>`;
   } else {
     signedOutBox.hidden = false;
     reviewForm.hidden = true;
   }
 });
+
 document.getElementById("review-close").addEventListener("click", () => {
   reviewModal.hidden = true;
   document.body.style.overflow = "";
 });
-reviewModal.addEventListener("click", e => { if (e.target === reviewModal) {
-  reviewModal.hidden = true; document.body.style.overflow = "";
-}});
+reviewModal.addEventListener("click", e => {
+  if (e.target === reviewModal) {
+    reviewModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+});
 
 document.querySelectorAll("#star-picker button").forEach(b => {
   b.addEventListener("click", () => {
@@ -542,9 +534,14 @@ reviewForm.addEventListener("submit", async e => {
   e.preventDefault();
   reviewError.hidden = true;
   const text = document.getElementById("review-text").value.trim();
-  if (text.length < 8) { reviewError.textContent = "Review is too short."; reviewError.hidden = false; return; }
+  if (text.length < 8) {
+    reviewError.textContent = "Review is too short.";
+    reviewError.hidden = false;
+    return;
+  }
   const btn = document.getElementById("review-submit");
-  btn.disabled = true; btn.textContent = "Posting…";
+  btn.disabled = true;
+  btn.textContent = "Posting…";
   try {
     const r = await fetch("/api/reviews", {
       method: "POST",
@@ -552,7 +549,7 @@ reviewForm.addEventListener("submit", async e => {
       body: JSON.stringify({ stars: pickedStars, text })
     });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error || "Failed");
+    if (!r.ok) throw new Error(d.error || "Failed to post review");
     reviewModal.hidden = true;
     document.body.style.overflow = "";
     document.getElementById("review-text").value = "";
@@ -562,13 +559,14 @@ reviewForm.addEventListener("submit", async e => {
     reviewError.textContent = err.message;
     reviewError.hidden = false;
   } finally {
-    btn.disabled = false; btn.textContent = "Post review";
+    btn.disabled = false;
+    btn.textContent = "Post review";
   }
 });
 
 async function refreshSession() {
   try {
-    const r = await fetch("/api/auth/me", { cache: "no-store" });
+    const r = await fetch("/api/auth/me?t=" + Date.now(), { cache: "no-store" });
     const d = await r.json();
     sessionUser = d.user || null;
   } catch { sessionUser = null; }
