@@ -317,94 +317,56 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 h2 { font-size: clamp(1.875rem, 4vw, 2.25rem); font-weight: 700; }
 .section-head p { margin-top: 0.5rem; color: var(--color-text-muted); font-size: 0.95rem; }
 
-/* ============ WORK — full-width banners ============ */
+/* ============ WORK — 4-column grid ============ */
 #work-root {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.25rem;
+  max-width: 100%;
 }
-
-.work-banner {
-  position: relative;
+.work-block {
+  min-width: 0;
+  display: block;
+  text-align: left;
+  cursor: pointer;
+  width: calc(25% - 1.25rem);
+  flex: 0 0 calc(25% - 1.25rem);
+  box-sizing: border-box;
+}
+.work-block h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.8rem;
+  color: #d4d4d4;
+}
+.work-card {
   display: block;
   width: 100%;
   padding: 0;
-  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 1rem;
   overflow: hidden;
   background: #000;
-  cursor: pointer;
-  isolation: isolate;
 }
-
-.work-banner-img {
-  position: absolute;
-  inset: 0;
+.work-block:hover .work-card { border-color: rgba(255,255,255,0.22); }
+.work-card img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #000;
+  display: block;
 }
 
-.work-banner:hover .work-banner-img {
-  transform: scale(1.03);
+@media (max-width: 1000px) {
+  .work-block { width: calc(33.333% - 1.25rem); flex: 0 0 calc(33.333% - 1.25rem); }
 }
-
-.work-banner-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.35) 0%,
-    rgba(0, 0, 0, 0.55) 50%,
-    rgba(0, 0, 0, 0.35) 100%
-  );
-  z-index: 1;
-}
-
-.work-banner-content {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.work-banner-title {
-  font-size: clamp(2rem, 6vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.18);
-  text-align: center;
-  line-height: 1;
-  transition: color 0.3s ease;
-}
-
-.work-banner:hover .work-banner-title {
-  color: rgba(255, 255, 255, 0.32);
-}
-
-.work-banner-brand {
-  position: absolute;
-  bottom: clamp(1rem, 2.5vw, 1.75rem);
-  right: clamp(1rem, 2.5vw, 1.75rem);
-  font-size: clamp(0.75rem, 1.4vw, 1.25rem);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.18);
-  z-index: 3;
-  pointer-events: none;
-  line-height: 1;
-}
-
 @media (max-width: 720px) {
-  .work-banner { aspect-ratio: 4 / 3; }
-  .work-banner-title { font-size: clamp(1.5rem, 7vw, 2.25rem); }
+  .work-block { width: calc(50% - 1.25rem); flex: 0 0 calc(50% - 1.25rem); }
+}
+@media (max-width: 480px) {
+  .work-block { width: 100%; flex: 0 0 100%; }
 }
 
 /* ============ REVIEWS ============ */
