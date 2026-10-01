@@ -65,6 +65,7 @@
     </div>
 
     <aside class="card-widgets">
+      <!-- MUSIC PLAYER -->
       <div class="player" id="music-player">
         <p class="widget-label">Now Playing</p>
         <div class="player-row">
@@ -104,6 +105,7 @@
         </div>
       </div>
 
+      <!-- DISCORD SERVER -->
       <a class="discord-widget" id="discord-widget" href="#" target="_blank" rel="noreferrer">
         <img id="server-icon" src="" alt="" />
         <div class="discord-meta">
@@ -306,22 +308,27 @@ const CONFIG = {
     }
   ],
 
+  /* ⬇⬇⬇ WORK — banner is ONLY the cover, gallery shows work pieces ⬇⬇⬇ */
   work: [
     { id: "graphics", title: "Graphics Design", cover: "assets/Graphics1.png",
-      images: ["assets/Graphics1.png","assets/Graphics2.png","assets/Graphics3.png",
-               "assets/Graphics4.png","assets/Graphics5.png","assets/Graphics6.png"] },
+      images: ["assets/Graphics2.png","assets/Graphics3.png","assets/Graphics4.png",
+               "assets/Graphics5.png","assets/Graphics6.png"] },
     { id: "clothing", title: "Clothing Design", cover: "assets/Clothings1.png",
-      images: ["assets/Clothings1.png","assets/Clothings2.png","assets/Clothings3.png",
-               "assets/Clothings4.png","assets/Clothings5.png","assets/Clothings6.png"] },
+      images: ["assets/Clothings2.png","assets/Clothings3.png","assets/Clothings4.png",
+               "assets/Clothings5.png","assets/Clothings6.png"] },
     { id: "development", title: "Development", cover: "assets/Discord1.png",
-      images: ["assets/Discord1.png","assets/Discord2.png","assets/Discord3.png",
-               "assets/Discord4.png","assets/Discord5.png","assets/Discord6.png"] },
+      images: ["assets/Discord2.png","assets/Discord3.png","assets/Discord4.png",
+               "assets/Discord5.png","assets/Discord6.png"] },
     { id: "modeling", title: "3D Modeling", cover: "assets/Modeling1.png",
-      images: ["assets/Modeling1.png","assets/Modeling2.png","assets/Modeling3.png",
-               "assets/Modeling4.png","assets/Modeling5.png","assets/Modeling6.png"] }
+      images: ["assets/Modeling2.png","assets/Modeling3.png","assets/Modeling4.png",
+               "assets/Modeling5.png","assets/Modeling6.png"] }
   ]
+  /* ⬆⬆⬆ WORK ⬆⬆⬆ */
 };
 
+/* =========================================================
+   APPLY CONFIG
+   ========================================================= */
 document.getElementById("banner-img").src = CONFIG.banner;
 document.getElementById("avatar-img").src = CONFIG.avatar;
 document.getElementById("status-dot").className = "status " + CONFIG.status;
@@ -336,6 +343,9 @@ document.getElementById("server-members").textContent = CONFIG.discordServerMemb
 document.getElementById("server-icon").src = CONFIG.discordServerIcon;
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* =========================================================
+   NAV
+   ========================================================= */
 const navToggle = document.getElementById("nav-toggle");
 const navMobile = document.getElementById("nav-mobile");
 navToggle.addEventListener("click", () => navMobile.classList.toggle("open"));
@@ -350,7 +360,6 @@ audio.preload = "metadata";
 audio.volume = 0.5;
 audio.loop = false;
 let trackIdx = 0;
-
 function loadTrack(i, autoplay = false) {
   trackIdx = (i + CONFIG.tracks.length) % CONFIG.tracks.length;
   const t = CONFIG.tracks[trackIdx];
@@ -529,13 +538,13 @@ setTimeout(() => {
 }, 3000);
 
 /* =========================================================
-   WORK GRID — simple 4-column layout
+   WORK GRID
    ========================================================= */
 const workRoot = document.getElementById("work-root");
 workRoot.innerHTML = CONFIG.work.map(c => `
   <button class="work-block reveal" data-cat="${c.id}">
     <h3>${c.title}</h3>
-    <span class="work-card"><img src="${c.cover}" alt="${c.title}" loading="lazy"></span>
+    <span class="work-card"><img src="${c.cover}" alt="${c.title}"></span>
   </button>
 `).join("");
 
@@ -549,7 +558,7 @@ function openGallery(catId) {
   if (!cat) return;
   galleryTitle.textContent = cat.title;
   galleryGrid.innerHTML = cat.images.map((src, i) => `
-    <div class="gallery-item" data-idx="${i}"><img src="${src}" alt="" loading="lazy"></div>
+    <div class="gallery-item" data-idx="${i}"><img src="${src}" alt=""></div>
   `).join("");
   currentImages = cat.images;
   galleryGrid.querySelectorAll(".gallery-item").forEach(el => {
@@ -565,6 +574,7 @@ workRoot.querySelectorAll(".work-block").forEach(b => {
 document.getElementById("gallery-close").addEventListener("click", closeGallery);
 galleryModal.addEventListener("click", e => { if (e.target === galleryModal) closeGallery(); });
 
+/* LIGHTBOX */
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lb-img");
 const lbCount = document.getElementById("lb-count");

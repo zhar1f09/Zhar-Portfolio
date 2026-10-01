@@ -353,7 +353,7 @@ h2 { font-size: clamp(1.875rem, 4vw, 2.25rem); font-weight: 700; }
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   background: #000;
   display: block;
