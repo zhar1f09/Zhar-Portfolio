@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Zhar1f09</title>
-<meta name="description" content="Zhar1f09 — designer and developer. Liveries and clothing work." />
+<meta name="description" content="Zhar1f09 — designer and developer. Graphics, clothing, development, and 3D modeling." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Zhar1f09" />
 <meta property="og:title" content="Zhar1f09" />
-<meta property="og:description" content="Zhar1f09 — designer and developer. Liveries and clothing work." />
+<meta property="og:description" content="Zhar1f09 — designer and developer. Graphics, clothing, development, and 3D modeling." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#080808" />
 <link rel="icon" href="assets/favicon.png" type="image/png" />
@@ -47,23 +47,26 @@
     <div class="banner">
       <img id="banner-img" src="assets/banner.png" alt="Zhar1f09" />
     </div>
+
     <div class="identity">
       <div class="avatar-wrap">
         <div class="avatar">
           <img id="avatar-img" src="assets/avatar.png" alt="Zhar1f09" />
         </div>
-        <div class="status online" id="status-dot" title="Online"></div>
+        <div class="status offline" id="status-dot" title="Offline"></div>
       </div>
       <div class="hero-name">
-        <h1>Zhar1f09</h1>
-        <p>Designer | Developer</p>
+        <h1 id="hero-name">Zhar1f09</h1>
+        <p id="hero-subtitle">Designer | Developer</p>
         <div class="hero-actions">
           <a class="btn btn-ghost" href="#work">Work</a>
           <a class="btn btn-ghost" id="contact-btn" href="#" target="_blank" rel="noreferrer">Contact</a>
         </div>
       </div>
     </div>
+
     <aside class="card-widgets">
+      <!-- MUSIC PLAYER -->
       <div class="player" id="player-toggle">
         <p class="widget-label">Now Playing</p>
         <div class="player-row">
@@ -89,6 +92,8 @@
           <span id="time-end">0:00</span>
         </div>
       </div>
+
+      <!-- DISCORD SERVERS -->
       <a class="discord-widget" id="discord-widget" href="#" target="_blank" rel="noreferrer">
         <img id="server-icon" src="" alt="" />
         <div class="discord-meta">
@@ -147,20 +152,20 @@
     </header>
     <div class="price-grid">
       <article class="plan reveal reveal-delay-1">
-        <h3>Liveries</h3>
-        <p>Prices are based off of quantity and detail, please note this is not a final price just an overview.</p>
+        <h3>Graphics Design</h3>
+        <p>Logos, banners, thumbnails, and brand kits — priced by complexity and revisions.</p>
         <ul class="price-list">
-          <li><span>Full set (All sides)</span><strong>200 <em>R$</em></strong></li>
-          <li><span>Half Set (Left, Right, Back)</span><strong>150 <em>R$</em></strong></li>
+          <li><span>Logo / Banner</span><strong>100 <em>R$</em></strong></li>
+          <li><span>Full brand kit</span><strong>250 <em>R$</em></strong></li>
         </ul>
         <a class="btn btn-ghost full" id="pricing-cta-1" href="#" target="_blank" rel="noreferrer">Get Started</a>
       </article>
       <article class="plan reveal reveal-delay-2">
-        <h3>Clothing</h3>
-        <p>Prices are based off of quantity and detail, please note this is not a final price just an overview.</p>
+        <h3>Clothing Design</h3>
+        <p>Full sets or single pieces — pricing based on detail and quantity.</p>
         <ul class="price-list">
-          <li><span>Full Set (Pants + Shirt)</span><strong>135 <em>R$</em></strong></li>
           <li><span>Half Set (Pants OR Shirt)</span><strong>75 <em>R$</em></strong></li>
+          <li><span>Full Set (Pants + Shirt)</span><strong>135 <em>R$</em></strong></li>
         </ul>
         <a class="btn btn-ghost full" id="pricing-cta-2" href="#" target="_blank" rel="noreferrer">Get Started</a>
       </article>
@@ -247,20 +252,70 @@ const CONFIG = {
   banner: "assets/banner.png",
   avatar: "assets/avatar.png",
   status: "online",
-  contactUrl: "https://discord.com/users/YOUR_DISCORD_ID",
-  discordInvite: "https://discord.gg/YOUR_INVITE",
-  discordServerName: "Your Server",
-  discordServerMembers: "2,879",
+  contactUrl: "https://discord.com/users/1039160061689352294",
+  discordInvite: "https://discord.gg/GHYsrwvaN7",
+  discordServerName: "Nocturne Designs",
+  discordServerMembers: "1,200",
   discordServerIcon: "assets/server-icon.png",
   tracks: [
-    { title: "Belong to the City", artist: "PARTYNEXTDOOR",
-      cover: "assets/music/cover1.jpg", src: "assets/music/track1.mp3" }
+    { title: "Aku Dah Lupa", artist: "MikkyZia",
+      cover: "assets/music/Aku_Dah_Lupa.jpg", src: "https://files.catbox.moe/uau9kr.mp3" },
+    { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii",
+      cover: "assets/music/Kasih_Aba_Aba.jpg", src: "https://files.catbox.moe/c4o9qu.mp3" }
   ],
   work: [
-    { id: "liveries", title: "Liveries", cover: "assets/New_Project_1.png",
-      images: ["assets/liveries/1.png","assets/liveries/2.png","assets/liveries/3.png"] },
-    { id: "clothing", title: "Clothing", cover: "assets/New_Project.png",
-      images: ["assets/clothing/1.png","assets/clothing/2.png","assets/clothing/3.png"] }
+    {
+      id: "graphics",
+      title: "Graphics Design",
+      cover: "assets/Graphics1.png",
+      images: [
+        "assets/Graphics1.png",
+        "assets/Graphics2.png",
+        "assets/Graphics3.png",
+        "assets/Graphics4.png",
+        "assets/Graphics5.png",
+        "assets/Graphics6.png"
+      ]
+    },
+    {
+      id: "clothing",
+      title: "Clothing Design",
+      cover: "assets/Clothings1.png",
+      images: [
+        "assets/Clothings1.png",
+        "assets/Clothings2.png",
+        "assets/Clothings3.png",
+        "assets/Clothings4.png",
+        "assets/Clothings5.png",
+        "assets/Clothings6.png"
+      ]
+    },
+    {
+      id: "development",
+      title: "Development",
+      cover: "assets/Discord1.png",
+      images: [
+        "assets/Discord1.png",
+        "assets/Discord2.png",
+        "assets/Discord3.png",
+        "assets/Discord4.png",
+        "assets/Discord5.png",
+        "assets/Discord6.png"
+      ]
+    },
+    {
+      id: "modeling",
+      title: "3D Modeling",
+      cover: "assets/Modeling1.png",
+      images: [
+        "assets/Modeling1.png",
+        "assets/Modeling2.png",
+        "assets/Modeling3.png",
+        "assets/Modeling4.png",
+        "assets/Modeling5.png",
+        "assets/Modeling6.png"
+      ]
+    }
   ]
 };
 
@@ -402,20 +457,14 @@ const reviewsGrid = document.getElementById("reviews-grid");
 let sessionUser = null;
 let allReviews = [];
 
-function stars(n) {
-  // 5 stars total — filled are white, empty are dark gray
-  return "★".repeat(n) + "☆".repeat(5 - n);
-}
-
+function stars(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
 function avatarUrl(r) {
   if (!r.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png";
   return "https://cdn.discordapp.com/avatars/" + r.userId + "/" + r.avatar + ".png?size=64";
 }
-
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 function reviewCard(r) {
   return `
     <article class="review">
@@ -434,10 +483,7 @@ function reviewCard(r) {
     </article>
   `;
 }
-
-function sortByNewest(list) {
-  return [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
-}
+function sortByNewest(list) { return [...list].sort((a, b) => new Date(b.date) - new Date(a.date)); }
 
 function renderReviews(list) {
   const sorted = sortByNewest(list);
@@ -449,12 +495,10 @@ function renderReviews(list) {
   }
   reviewsGrid.innerHTML = sorted.slice(0, 6).map(reviewCard).join("");
   document.getElementById("review-more").hidden = sorted.length <= 6;
-
   const avg = (sorted.reduce((a, v) => a + v.stars, 0) / sorted.length).toFixed(1);
   document.getElementById("review-average").textContent = avg + " / 5.0";
   document.querySelector(".review-foot").hidden = false;
 }
-
 async function loadReviews() {
   try {
     const r = await fetch("/api/reviews?t=" + Date.now(), { cache: "no-store" });
@@ -468,7 +512,6 @@ async function loadReviews() {
 }
 loadReviews();
 
-/* VIEW ALL */
 document.getElementById("view-all-reviews").addEventListener("click", () => {
   const grid = document.getElementById("all-reviews-grid");
   grid.innerHTML = sortByNewest(allReviews).map(reviewCard).join("");
@@ -512,7 +555,6 @@ document.getElementById("review-close").addEventListener("click", () => {
 reviewModal.addEventListener("click", e => {
   if (e.target === reviewModal) { reviewModal.hidden = true; document.body.style.overflow = ""; }
 });
-
 document.querySelectorAll("#star-picker button").forEach(b => {
   b.addEventListener("click", () => {
     pickedStars = Number(b.dataset.stars);
@@ -522,11 +564,9 @@ document.querySelectorAll("#star-picker button").forEach(b => {
 });
 document.querySelectorAll("#star-picker button").forEach(x =>
   x.classList.toggle("on", Number(x.dataset.stars) <= pickedStars));
-
 document.getElementById("review-text").addEventListener("input", e => {
   document.getElementById("review-count").textContent = e.target.value.length + "/400";
 });
-
 reviewForm.addEventListener("submit", async e => {
   e.preventDefault();
   reviewError.hidden = true;
@@ -555,7 +595,6 @@ reviewForm.addEventListener("submit", async e => {
     btn.disabled = false; btn.textContent = "Post review";
   }
 });
-
 async function refreshSession() {
   try {
     const r = await fetch("/api/auth/me?t=" + Date.now(), { cache: "no-store" });
@@ -565,7 +604,55 @@ async function refreshSession() {
 }
 refreshSession();
 
-/* SCROLL REVEAL */
+/* =========================================================
+   LANYARD SYNC
+   ========================================================= */
+const DISCORD_USER_ID = "1039160061689352294";
+
+async function syncWithDiscord() {
+  try {
+    const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`, { cache: "no-store" });
+    const data = await res.json();
+    if (!data.success || !data.data) return;
+
+    const user = data.data.discord_user;
+    const status = data.data.discord_status;
+
+    const avatarImg = document.getElementById("avatar-img");
+    if (user.avatar) {
+      const ext = user.avatar.startsWith("a_") ? "gif" : "png";
+      avatarImg.src = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${user.avatar}.${ext}?size=256`;
+    }
+
+    const heroName = document.getElementById("hero-name");
+    if (user.global_name || user.username) {
+      heroName.textContent = user.global_name || user.username;
+      document.title = (user.global_name || user.username) + " — Portfolio";
+    }
+
+    const statusDot = document.getElementById("status-dot");
+    statusDot.classList.remove("online", "idle", "dnd", "offline");
+    let statusClass = "offline";
+    if (status === "online") statusClass = "online";
+    else if (status === "idle") statusClass = "idle";
+    else if (status === "dnd") statusClass = "dnd";
+    statusDot.classList.add(statusClass);
+    statusDot.title = statusClass.charAt(0).toUpperCase() + statusClass.slice(1);
+
+    const custom = data.data.activities?.find(a => a.type === 4);
+    if (custom && custom.state) {
+      document.getElementById("hero-subtitle").textContent = custom.state;
+    }
+  } catch (err) {
+    console.warn("Lanyard sync failed:", err);
+  }
+}
+syncWithDiscord();
+setInterval(syncWithDiscord, 30_000);
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
