@@ -38,7 +38,6 @@
       <a href="#prices">prices</a>
     </div>
   </div>
-  <div class="nav-progress" id="progress"></div>
 </nav>
 
 <!-- ============ HOME ============ -->
@@ -255,7 +254,8 @@ const CONFIG = {
   contactUrl: "https://discord.com/users/1039160061689352294",
   discordInvite: "https://discord.gg/GHYsrwvaN7",
   discordServerName: "Nocturne Designs",
-  discordServerMembers: "1,200",
+  discordServerMembers: "161", // fallback — live count overrides this
+  discordServerId: "1367766174414405713", // ⚠️ REPLACE with the actual server ID from Discord
   discordServerIcon: "assets/server-icon.png",
   tracks: [
     { title: "Aku Dah Lupa", artist: "MikkyZia",
@@ -382,6 +382,31 @@ document.getElementById("progress-seek").addEventListener("click", e => {
   audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
 });
 loadTrack(0);
+
+/* =========================================================
+   LIVE DISCORD MEMBER COUNT
+   ========================================================= */
+async function syncServerMembers() {
+  const el = document.getElementById("server-members");
+  if (!el) return;
+  try {
+    // Discord's public invite endpoint with with_counts=true returns approximate_member_count
+    const res = await fetch(
+      `https://discord.com/api/v10/invites/${CONFIG.discordInvite.split("/").pop()}?with_counts=true`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) throw new Error("Invite fetch failed");
+    const data = await res.json();
+    if (data.approximate_member_count != null) {
+      el.textContent = data.approximate_member_count.toLocaleString() + " members";
+    }
+  } catch (err) {
+    // Silently keep the fallback count
+    console.warn("Live member count unavailable:", err);
+  }
+}
+syncServerMembers();
+setInterval(syncServerMembers, 60_000); // refresh every 60 seconds
 
 /* =========================================================
    WORK GRID
@@ -657,12 +682,6 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-/* NAV PROGRESS */
-addEventListener("scroll", () => {
-  const h = document.documentElement;
-  document.getElementById("progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
-});
 </script>
 </body>
 </html>
