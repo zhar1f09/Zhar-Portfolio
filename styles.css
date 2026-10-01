@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav-mobile a:last-child{border-bottom:0}
 .nav-mobile a:hover{color:#fff}
 .nav-mobile.open{display:flex}
-.nav-progress{height:2px;width:0%;background:linear-gradient(90deg,#fff,transparent);transition:width .1s}
+/* (scroll progress bar removed) */
 @media (max-width:720px){.nav-links{display:none}.nav-toggle{display:block}}
 
 /* HOME */
@@ -36,7 +36,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .avatar-wrap{position:relative;flex-shrink:0}
 .avatar{width:188px;height:188px;border-radius:50%;border:4px solid #000;background:#000;padding:0;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.status{position:absolute;right:2px;bottom:4px;width:42px;height:42px;border-radius:50%;border:6px solid #000;background:#23a55a;z-index:6;box-sizing:border-box}
+.status{position:absolute;right:2px;bottom:4px;width:42px;height:42px;border-radius:50%;border:6px solid #000;background:#80848e;z-index:6;box-sizing:border-box}
+.status.online{background:#23a55a}
 .status.idle{background:#f0b232}
 .status.dnd{background:#ed4245}
 .status.offline{background:#80848e}
@@ -88,12 +89,40 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h2{font-size:clamp(1.875rem,4vw,2.25rem);font-weight:700}
 .section-head p{margin-top:.5rem;color:#666;font-size:.95rem}
 
-#work-root{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
-.work-block{min-width:0;display:block;width:100%;text-align:left;cursor:pointer}
+/* WORK — 4 per row, wraps and centers */
+#work-root{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:1.25rem;
+  max-width:100%;
+}
+
+.work-block{
+  min-width:0;
+  display:block;
+  text-align:left;
+  cursor:pointer;
+  width:calc(25% - 1.25rem);
+  flex:0 0 calc(25% - 1.25rem);
+  box-sizing:border-box;
+}
+
 .work-block h3{font-size:1.05rem;margin-bottom:.8rem;color:#d4d4d4}
 .work-card{display:block;width:100%;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:1rem;overflow:hidden;background:#000}
 .work-block:hover .work-card{border-color:rgba(255,255,255,.22)}
 .work-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#000;display:block}
+
+/* Responsive work grid */
+@media (max-width: 1000px) {
+  .work-block { width: calc(33.333% - 1.25rem); flex: 0 0 calc(33.333% - 1.25rem); }
+}
+@media (max-width: 720px) {
+  .work-block { width: calc(50% - 1.25rem); flex: 0 0 calc(50% - 1.25rem); }
+}
+@media (max-width: 480px) {
+  .work-block { width: 100%; flex: 0 0 100%; }
+}
 
 /* REVIEWS */
 .review-grid{
@@ -272,7 +301,6 @@ h2{font-size:clamp(1.875rem,4vw,2.25rem);font-weight:700}
 }
 @media(max-width:720px){
   .review-grid{grid-template-columns:1fr}
-  #work-root{grid-template-columns:1fr}
   .banner{height:220px;border-radius:16px}
   .avatar{width:120px;height:120px;border-width:3px}
   .status{width:28px;height:28px;border-width:4px}
