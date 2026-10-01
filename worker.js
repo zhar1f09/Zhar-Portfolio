@@ -181,7 +181,7 @@ export default {
       return json({ ok: true });
     }
 
-    /* ============ SPOTIFY NOW PLAYING ============ */
+    /* ============ SPOTIFY RECENTLY PLAYED (free-tier) ============ */
     if (path === "/api/spotify/now-playing") {
       try {
         // 1. Refresh the access token
@@ -198,46 +198,70 @@ export default {
         });
 
         if (!tokenRes.ok) {
-          const err = await tokenRes.text();
-          console.error("Token refresh failed:", err);
-          return json({ error: "Token refresh failed", detail: err }, 500);
+          const errText = await tokenRes.text();
+          return json({ isPlaying: false, error: "Token refresh failed", detail: errText.slice(0, 300) }, 200);
         }
 
         const tokenData = await tokenRes.json();
         const accessToken = tokenData.access_token;
         if (!accessToken) {
-          return json({ error: "No access token", detail: tokenData }, 500);
+          return json({ isPlaying: false, error: "No access token" }, 200);
         }
 
-        // 2. Fetch currently playing
-        const nowRes = await fetch("https://api.spotify.com/v1/me/player/currently-playing", {
+        // 2. Fetch recently played tracks
+        const recentRes = await fetch("https://api.spotify.com/v1/me/player/recently-played?limit=1", {
           headers: { "Authorization": "Bearer " + accessToken },
         });
 
-        if (nowRes.status === 204) {
+        if (!recentRes.ok) {
+          const errText = await recentRes.text();
+          return json({ isPlaying: false, error: "Spotify API error", detail: errText.slice(0, 300) }, 200);
+        }
+
+        const text = await recentRes.text();
+        if (!text || !text.trim()) {
           return json({ isPlaying: false });
         }
 
-        const now = await nowRes.json();
-        if (!now || !now.item) {
+        let data;
+        try { data = JSON.parse(text); }
+        catch { return json({ isPlaying: false, error: "Bad JSON from Spotify" }, 200); }
+
+        if (!data.items || data.items.length === 0) {
           return json({ isPlaying: false });
         }
+
+        const item = data.items[0];
+        const track = item.track;
+
+        // Compute how long ago it was played
+        const playedAt = new Date(item.played_at);
+        const nowMs = Date.now();
+        const diffSec = Math.floor((nowMs - playedAt.getTime()) / 1000);
+        const minutesAgo = Math.floor(diffSec / 60);
+        const hoursAgo = Math.floor(minutesAgo / 60);
+
+        let playedAgoLabel = "Just now";
+        if (minutesAgo < 1) playedAgoLabel = "Just now";
+        else if (minutesAgo < 60) playedAgoLabel = minutesAgo + " min ago";
+        else if (hoursAgo < 24) playedAgoLabel = hoursAgo + "h ago";
+        else playedAgoLabel = Math.floor(hoursAgo / 24) + "d ago";
 
         return json({
-          isPlaying: now.is_playing,
-          title: now.item.name,
-          artist: now.item.artists.map(a => a.name).join(", "),
-          album: now.item.album.name,
-          albumArt: now.item.album.images[0]?.url || "",
-          progress: now.progress_ms,
-          duration: now.item.duration_ms,
+          isPlaying: false,
+          recent: true,
+          title: track.name,
+          artist: track.artists.map(a => a.name).join(", "),
+          album: track.album.name,
+          albumArt: track.album.images[0]?.url || "",
+          playedAgo: playedAgoLabel,
+          playedAt: item.played_at,
         });
       } catch (err) {
-        console.error("Spotify error:", err);
-        return json({ error: "Spotify fetch failed", detail: String(err) }, 500);
+        return json({ isPlaying: false, error: "Spotify fetch failed", detail: String(err).slice(0, 300) }, 200);
       }
     }
-
+    
     /* ============ STATIC ASSETS ============ */
     return env.ASSETS.fetch(request);
   },
