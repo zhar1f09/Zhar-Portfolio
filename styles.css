@@ -333,6 +333,7 @@ h2 { font-size: clamp(1.875rem, 4vw, 2.25rem); font-weight: 700; }
   width: calc(25% - 1.25rem);
   flex: 0 0 calc(25% - 1.25rem);
   box-sizing: border-box;
+  align-self: start;
 }
 .work-block h3 {
   font-size: 1.05rem;
@@ -352,10 +353,6 @@ h2 { font-size: clamp(1.875rem, 4vw, 2.25rem); font-weight: 700; }
 .work-card img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  object-position: center;
-  background: #000;
   display: block;
 }
 
