@@ -12,7 +12,8 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#080808" />
 <link rel="icon" href="assets/favicon.png" type="image/png" />
-<link rel="stylesheet" href="styles.css?v=3" />
+<!-- The ?v=4 forces the browser to load the new CSS -->
+<link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -308,22 +309,17 @@ const CONFIG = {
     }
   ],
 
-  /* ⬇⬇⬇ WORK — banner is ONLY the cover, gallery shows work pieces ⬇⬇⬇ */
+  // I ONLY PUT THE IMAGES YOU MENTIONED SO YOU DON'T GET BROKEN ICONS
   work: [
     { id: "graphics", title: "Graphics Design", cover: "assets/Graphics1.png",
-      images: ["assets/Graphics2.png","assets/Graphics3.png","assets/Graphics4.png",
-               "assets/Graphics5.png","assets/Graphics6.png"] },
+      images: ["assets/Graphics1.png"] },
     { id: "clothing", title: "Clothing Design", cover: "assets/Clothings1.png",
-      images: ["assets/Clothings2.png","assets/Clothings3.png","assets/Clothings4.png",
-               "assets/Clothings5.png","assets/Clothings6.png"] },
+      images: ["assets/Clothings1.png", "assets/Clothings2.png"] },
     { id: "development", title: "Development", cover: "assets/Development1.png",
-      images: ["assets/Development2.png","assets/Development3.png","assets/Development4.png",
-               "assets/Development5.png","assets/Development6.png"] },
+      images: ["assets/Development1.png"] },
     { id: "modeling", title: "3D Modeling", cover: "assets/Modeling1.png",
-      images: ["assets/Modeling2.png","assets/Modeling3.png","assets/Modeling4.png",
-               "assets/Modeling5.png","assets/Modeling6.png"] }
+      images: ["assets/Modeling1.png"] }
   ]
-  /* ⬆⬆⬆ WORK ⬆⬆⬆ */
 };
 
 /* =========================================================

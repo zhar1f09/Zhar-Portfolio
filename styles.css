@@ -317,53 +317,55 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 h2 { font-size: clamp(1.875rem, 4vw, 2.25rem); font-weight: 700; }
 .section-head p { margin-top: 0.5rem; color: var(--color-text-muted); font-size: 0.95rem; }
 
-/* ============ WORK — 4-column grid ============ */
+/* ============ WORK ============ */
 #work-root {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.25rem;
-  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  align-items: start;
 }
+
 .work-block {
-  min-width: 0;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
   text-align: left;
   cursor: pointer;
-  width: calc(25% - 1.25rem);
-  flex: 0 0 calc(25% - 1.25rem);
-  box-sizing: border-box;
-  align-self: start;
+  width: 100%;
 }
+
 .work-block h3 {
   font-size: 1.05rem;
-  margin-bottom: 0.8rem;
   color: #d4d4d4;
+  margin: 0;
 }
+
 .work-card {
   display: block;
   width: 100%;
-  padding: 0;
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 1rem;
   overflow: hidden;
   background: #000;
 }
+
 .work-block:hover .work-card { border-color: rgba(255,255,255,0.22); }
+
 .work-card img {
   width: 100%;
   height: auto;
   display: block;
 }
 
-@media (max-width: 1000px) {
-  .work-block { width: calc(33.333% - 1.25rem); flex: 0 0 calc(33.333% - 1.25rem); }
+/* Responsive Work Grid */
+@media (max-width: 1024px) {
+  #work-root { grid-template-columns: repeat(3, 1fr); }
 }
-@media (max-width: 720px) {
-  .work-block { width: calc(50% - 1.25rem); flex: 0 0 calc(50% - 1.25rem); }
+@media (max-width: 768px) {
+  #work-root { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
-  .work-block { width: 100%; flex: 0 0 100%; }
+  #work-root { grid-template-columns: 1fr; }
 }
 
 /* ============ REVIEWS ============ */
@@ -547,9 +549,8 @@ h2 { font-size: clamp(1.875rem, 4vw, 2.25rem); font-weight: 700; }
   cursor: pointer;
 }
 .gallery-grid button:hover { border-color: rgba(255,255,255,0.28); }
-.gallery-grid img { width: 100%; height: 160px; object-fit: contain; background: #000; display: block; }
+.gallery-grid img { width: 100%; height: auto; display: block; }
 .gallery-item {
-  aspect-ratio: 16/10;
   border-radius: 9px;
   overflow: hidden;
   background: #181818;
@@ -558,7 +559,7 @@ h2 { font-size: clamp(1.875rem, 4vw, 2.25rem); font-weight: 700; }
   border: 1px solid rgba(255,255,255,.08);
 }
 .gallery-item:hover { transform: scale(1.02); border-color: rgba(255,255,255,.22); }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-item img { width: 100%; height: auto; display: block; }
 
 /* ============ REVIEW MODAL ============ */
 .review-sheet {
@@ -718,7 +719,6 @@ h2 { font-size: clamp(1.875rem, 4vw, 2.25rem); font-weight: 700; }
   .section-head { margin-bottom: 1.6rem; }
   .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .gallery-sheet { margin: 4rem auto 1.5rem; }
-  .gallery-grid img { height: 132px; }
 }
 
 @media (max-width: 720px) {
