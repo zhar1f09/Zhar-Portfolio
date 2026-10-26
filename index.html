@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#080808" />
 <link rel="icon" href="assets/favicon.png" type="image/png" />
-<link rel="stylesheet" href="styles.css?v=8" />
+<link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -221,7 +221,7 @@
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
 
-    <!-- Title (MOVED TO TOP) -->
+    <!-- Title on Top -->
     <h2 class="project-title" id="project-title">Project Title</h2>
 
     <!-- Large Main Image -->
@@ -229,10 +229,7 @@
       <img id="project-main-img" src="" alt="Project Main Image" />
     </div>
 
-    <!-- Thumbnail Scroller -->
-    <div class="project-thumbnails" id="project-thumbnails"></div>
-
-    <!-- Tags (STAYS AT BOTTOM) -->
+    <!-- Tags at Bottom -->
     <div class="project-info">
       <div class="project-tags" id="project-tags"></div>
     </div>
@@ -285,10 +282,7 @@
 /* =========================================================
    ANTI-THEFT / SECURITY DETERRENTS
    ========================================================= */
-// 1. Disable Right Click
 document.addEventListener('contextmenu', event => event.preventDefault());
-
-// 2. Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
 document.addEventListener('keydown', function(e) {
   if (
     e.key === 'F12' || 
@@ -296,15 +290,10 @@ document.addEventListener('keydown', function(e) {
     (e.ctrlKey && (e.key === 'U' || e.key === 'u'))
   ) {
     e.preventDefault();
-    // Optional: alert("DevTools are disabled on this site.");
   }
 });
-
-// 3. Prevent Image Dragging
 document.addEventListener('dragstart', function(e) {
-  if (e.target.nodeName === 'IMG') {
-    e.preventDefault();
-  }
+  if (e.target.nodeName === 'IMG') e.preventDefault();
 });
 
 /* =========================================================
@@ -331,29 +320,25 @@ const CONFIG = {
       id: "graphics", 
       title: "Graphics Design", 
       tags: ["Photoshop", "Branding"],
-      cover: "assets/Graphics1.png",
-      images: ["assets/Graphics1.png", "assets/Graphics2.png"] 
+      cover: "assets/Graphics1.png"
     },
     { 
       id: "clothing", 
       title: "Clothing Design", 
       tags: ["Apparel", "Roblox"],
-      cover: "assets/Clothings1.png",
-      images: ["assets/Clothings1.png", "assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"] 
+      cover: "assets/Clothings1.png"
     },
     { 
       id: "development", 
       title: "Development", 
       tags: ["Web", "Bots"],
-      cover: "assets/Development1.png",
-      images: ["assets/Development1.png"] 
+      cover: "assets/Development1.png"
     },
     { 
       id: "modeling", 
       title: "3D Modeling", 
       tags: ["Blender", "Game Assets"],
-      cover: "assets/Modeling1.png",
-      images: ["assets/Modeling1.png"] 
+      cover: "assets/Modeling1.png"
     }
   ]
 };
@@ -569,7 +554,6 @@ const projectModal = document.getElementById("project-modal");
 const projectBackdrop = document.getElementById("project-backdrop");
 const projectClose = document.getElementById("project-close");
 const projectMainImg = document.getElementById("project-main-img");
-const projectThumbnails = document.getElementById("project-thumbnails");
 const projectTags = document.getElementById("project-tags");
 const projectTitle = document.getElementById("project-title");
 
@@ -577,10 +561,10 @@ function openProject(catId) {
   const cat = CONFIG.work.find(c => c.id === catId);
   if (!cat) return;
 
-  // Title is on top now
+  // Set Title
   projectTitle.textContent = cat.title;
 
-  // Tags go to bottom
+  // Set Tags
   projectTags.innerHTML = "";
   if (cat.tags && cat.tags.length) {
     cat.tags.forEach(tag => {
@@ -591,34 +575,8 @@ function openProject(catId) {
     });
   }
 
-  if (cat.images && cat.images.length > 0) {
-    projectMainImg.src = cat.images[0];
-  } else {
-    projectMainImg.src = "";
-  }
-
-  projectThumbnails.innerHTML = "";
-  
-  if (cat.images && cat.images.length > 1) {
-    const innerWrapper = document.createElement("div");
-    innerWrapper.className = "project-thumbnails-inner";
-
-    cat.images.forEach((src, index) => {
-      const img = document.createElement("img");
-      img.src = src;
-      if (index === 0) img.classList.add("active");
-      
-      img.addEventListener("click", () => {
-        projectMainImg.src = src;
-        projectThumbnails.querySelectorAll("img").forEach(t => t.classList.remove("active"));
-        img.classList.add("active");
-      });
-      
-      innerWrapper.appendChild(img);
-    });
-    
-    projectThumbnails.appendChild(innerWrapper);
-  }
+  // Set ONLY the cover image
+  projectMainImg.src = cat.cover;
 
   projectModal.hidden = false;
   document.body.style.overflow = "hidden";
