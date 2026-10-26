@@ -708,10 +708,8 @@ function openProject(catId) {
   const cat = CONFIG.work.find(c => c.id === catId);
   if (!cat) return;
 
-  // Combine cover image and additional images into one gallery array
-  let galleryImages = [];
-  if (cat.cover) galleryImages.push(cat.cover);
-  if (cat.images) galleryImages = galleryImages.concat(cat.images);
+  // Use ONLY the images array for the modal. The cover is strictly for the grid.
+  let galleryImages = cat.images || [];
 
   // Set Title
   projectTitle.textContent = cat.title;
@@ -730,6 +728,8 @@ function openProject(catId) {
   // Set Initial Main Image
   if (galleryImages.length > 0) {
     projectMainImg.src = galleryImages[0];
+  } else {
+    projectMainImg.src = ""; // Handle empty state if no images
   }
 
   // Build Thumbnails
