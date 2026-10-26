@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#080808" />
 <link rel="icon" href="assets/favicon.png" type="image/png" />
-<link rel="stylesheet" href="styles.css?v=10" />
+<link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
 
@@ -221,20 +221,18 @@
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
 
-    <!-- Centered Title -->
-    <h2 class="project-title" id="project-title">Project Title</h2>
-
     <!-- Large Main Image -->
     <div class="project-main-image-wrap">
       <img id="project-main-img" src="" alt="Project Main Image" />
     </div>
 
-    <!-- Thumbnail Scroller (only shows images 2, 3, 4, etc.) -->
+    <!-- Thumbnail Scroller -->
     <div class="project-thumbnails" id="project-thumbnails"></div>
 
-    <!-- Centered Tags -->
+    <!-- Tags and Title at Bottom -->
     <div class="project-info">
       <div class="project-tags" id="project-tags"></div>
+      <h2 class="project-title" id="project-title">Project Title</h2>
     </div>
   </div>
 </div>
@@ -569,9 +567,6 @@ function openProject(catId) {
   const cat = CONFIG.work.find(c => c.id === catId);
   if (!cat) return;
 
-  // Set Title
-  projectTitle.textContent = cat.title;
-
   // Set Tags
   projectTags.innerHTML = "";
   if (cat.tags && cat.tags.length) {
@@ -582,6 +577,9 @@ function openProject(catId) {
       projectTags.appendChild(span);
     });
   }
+
+  // Set Title
+  projectTitle.textContent = cat.title;
 
   // Set Main Image (shows the first showcase image, e.g., Graphics2.png)
   if (cat.images && cat.images.length > 0) {
@@ -717,7 +715,7 @@ document.getElementById("write-review-btn").addEventListener("click", async () =
       <img src="https://cdn.discordapp.com/avatars/${sessionUser.id}/${sessionUser.avatar}.png?size=64" onerror="this.onerror=null;this.src='https://cdn.discordapp.com/embed/avatars/0.png'" alt="">
       <strong>${escapeHtml(sessionUser.global_name || sessionUser.username)}</strong>`;
   } else {
-    signedOutBox.hidden = true;
+    signedOutBox.hidden = false;
     reviewForm.hidden = true;
   }
 });
