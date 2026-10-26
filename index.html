@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#080808" />
 <link rel="icon" href="assets/favicon.png" type="image/png" />
-<link rel="stylesheet" href="styles.css?v=9" />
+<link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
 
@@ -221,7 +221,7 @@
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
 
-    <!-- Title on Top -->
+    <!-- Centered Title -->
     <h2 class="project-title" id="project-title">Project Title</h2>
 
     <!-- Large Main Image -->
@@ -229,7 +229,10 @@
       <img id="project-main-img" src="" alt="Project Main Image" />
     </div>
 
-    <!-- Tags at Bottom -->
+    <!-- Thumbnail Scroller (only shows images 2, 3, 4, etc.) -->
+    <div class="project-thumbnails" id="project-thumbnails"></div>
+
+    <!-- Centered Tags -->
     <div class="project-info">
       <div class="project-tags" id="project-tags"></div>
     </div>
@@ -320,25 +323,29 @@ const CONFIG = {
       id: "graphics", 
       title: "Graphics Design", 
       tags: ["Photoshop", "Branding"],
-      cover: "assets/Graphics1.png"
+      cover: "assets/Graphics1.png",
+      images: ["assets/Graphics2.png", "assets/Graphics3.png"] 
     },
     { 
       id: "clothing", 
       title: "Clothing Design", 
       tags: ["Apparel", "Roblox"],
-      cover: "assets/Clothings1.png"
+      cover: "assets/Clothings1.png",
+      images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"] 
     },
     { 
       id: "development", 
       title: "Development", 
       tags: ["Web", "Bots"],
-      cover: "assets/Development1.png"
+      cover: "assets/Development1.png",
+      images: ["assets/Development2.png"] 
     },
     { 
       id: "modeling", 
       title: "3D Modeling", 
       tags: ["Blender", "Game Assets"],
-      cover: "assets/Modeling1.png"
+      cover: "assets/Modeling1.png",
+      images: ["assets/Modeling2.png"] 
     }
   ]
 };
@@ -554,6 +561,7 @@ const projectModal = document.getElementById("project-modal");
 const projectBackdrop = document.getElementById("project-backdrop");
 const projectClose = document.getElementById("project-close");
 const projectMainImg = document.getElementById("project-main-img");
+const projectThumbnails = document.getElementById("project-thumbnails");
 const projectTags = document.getElementById("project-tags");
 const projectTitle = document.getElementById("project-title");
 
@@ -575,8 +583,35 @@ function openProject(catId) {
     });
   }
 
-  // Set ONLY the cover image
-  projectMainImg.src = cat.cover;
+  // Set Main Image (shows the first showcase image, e.g., Graphics2.png)
+  if (cat.images && cat.images.length > 0) {
+    projectMainImg.src = cat.images[0];
+  } else {
+    projectMainImg.src = cat.cover; // fallback if no showcase images
+  }
+
+  // Build Thumbnails (only the showcase images)
+  projectThumbnails.innerHTML = "";
+  if (cat.images && cat.images.length > 0) {
+    const innerWrapper = document.createElement("div");
+    innerWrapper.className = "project-thumbnails-inner";
+
+    cat.images.forEach((src, index) => {
+      const img = document.createElement("img");
+      img.src = src;
+      if (index === 0) img.classList.add("active");
+      
+      img.addEventListener("click", () => {
+        projectMainImg.src = src;
+        projectThumbnails.querySelectorAll("img").forEach(t => t.classList.remove("active"));
+        img.classList.add("active");
+      });
+      
+      innerWrapper.appendChild(img);
+    });
+    
+    projectThumbnails.appendChild(innerWrapper);
+  }
 
   projectModal.hidden = false;
   document.body.style.overflow = "hidden";
@@ -682,7 +717,7 @@ document.getElementById("write-review-btn").addEventListener("click", async () =
       <img src="https://cdn.discordapp.com/avatars/${sessionUser.id}/${sessionUser.avatar}.png?size=64" onerror="this.onerror=null;this.src='https://cdn.discordapp.com/embed/avatars/0.png'" alt="">
       <strong>${escapeHtml(sessionUser.global_name || sessionUser.username)}</strong>`;
   } else {
-    signedOutBox.hidden = false;
+    signedOutBox.hidden = true;
     reviewForm.hidden = true;
   }
 });
