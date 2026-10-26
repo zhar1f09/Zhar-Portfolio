@@ -7,7 +7,7 @@
 <meta name="description" content="Zhar1f09 — designer and developer." />
 <meta name="theme-color" content="#000000" />
 <link rel="icon" href="assets/favicon.png" type="image/png" />
-<link rel="stylesheet" href="styles.css?v=32" />
+<link rel="stylesheet" href="styles.css?v=33" />
 </head>
 <body>
 
@@ -273,10 +273,50 @@
 
 <script>
 /* =========================================================
-   ANTI-THEFT
+   ANTI-THEFT (Right-click, Copy, Inspect, F12)
    ========================================================= */
+// Disable right-click
 document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('dragstart', e => { if (e.target.nodeName === 'IMG') e.preventDefault(); });
+
+// Disable copying and cutting
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+
+// Disable dragging images
+document.addEventListener('dragstart', e => e.preventDefault());
+
+// Disable keyboard shortcuts (F12, DevTools, View Source)
+document.addEventListener('keydown', function(e) {
+  // F12
+  if (e.key === "F12" || e.keyCode === 123) {
+    e.preventDefault();
+    return false;
+  }
+  // Ctrl+Shift+I / Cmd+Opt+I (Inspect)
+  if ((e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) || 
+      (e.metaKey && e.altKey && (e.key === 'I' || e.key === 'i'))) {
+    e.preventDefault();
+    return false;
+  }
+  // Ctrl+Shift+J / Cmd+Opt+J (Console)
+  if ((e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j')) || 
+      (e.metaKey && e.altKey && (e.key === 'J' || e.key === 'j'))) {
+    e.preventDefault();
+    return false;
+  }
+  // Ctrl+Shift+C / Cmd+Opt+C (Inspect Element)
+  if ((e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) || 
+      (e.metaKey && e.altKey && (e.key === 'C' || e.key === 'c'))) {
+    e.preventDefault();
+    return false;
+  }
+  // Ctrl+U / Cmd+Opt+U (View Source)
+  if ((e.ctrlKey && (e.key === 'U' || e.key === 'u')) || 
+      (e.metaKey && e.altKey && (e.key === 'U' || e.key === 'u'))) {
+    e.preventDefault();
+    return false;
+  }
+});
 
 /* =========================================================
    CONFIG
