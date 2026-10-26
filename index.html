@@ -12,8 +12,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#080808" />
 <link rel="icon" href="assets/favicon.png" type="image/png" />
-<!-- The ?v=4 forces the browser to load the new CSS -->
-<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -213,28 +212,29 @@
   <a class="backend-link" href="/backend.html">backend</a>
 </footer>
 
-<!-- WORK GALLERY MODAL -->
-<div class="modal gallery-modal" id="work-gallery" hidden>
-  <button class="modal-close" id="gallery-close" aria-label="Close">✕</button>
-  <div class="gallery-sheet">
-    <h3 id="gallery-title">Gallery</h3>
-    <div class="gallery-grid" id="gallery-grid"></div>
-  </div>
-</div>
+<!-- ============ NEW PROJECT MODAL ============ -->
+<div class="modal project-modal" id="project-modal" hidden>
+  <div class="project-modal-backdrop" id="project-backdrop"></div>
+  
+  <div class="project-content">
+    <button class="project-close" id="project-close" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" hidden>
-  <button class="lb-btn lb-close" id="lb-close" aria-label="Close">
-    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">
-    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-  </button>
-  <button class="lb-btn lb-next" id="lb-next" aria-label="Next">
-    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-  </button>
-  <img id="lb-img" src="" alt="" />
-  <div class="lb-count" id="lb-count">1 / 1</div>
+    <!-- Large Main Image -->
+    <div class="project-main-image-wrap">
+      <img id="project-main-img" src="" alt="Project Main Image" />
+    </div>
+
+    <!-- Thumbnail Scroller -->
+    <div class="project-thumbnails" id="project-thumbnails"></div>
+
+    <!-- Info Block -->
+    <div class="project-info">
+      <div class="project-tags" id="project-tags"></div>
+      <h2 class="project-title" id="project-title">Project Title</h2>
+    </div>
+  </div>
 </div>
 
 <!-- REVIEW MODAL -->
@@ -295,30 +295,40 @@ const CONFIG = {
   discordServerIcon: "assets/server-icon.png",
 
   tracks: [
-    {
-      title:  "Aku Dah Lupa",
-      artist: "Mikky, Zia",
-      cover:  "assets/music/cover1.jpg",
-      src:    "assets/music/song1.mp3"
-    },
-    {
-      title:  "Kasih Aba Aba",
-      artist: "Naykilla, Tenxi, Jemsii",
-      cover:  "assets/music/cover2.jpg",
-      src:    "assets/music/song2.mp3"
-    }
+    { title: "Aku Dah Lupa", artist: "Mikky, Zia", cover: "assets/music/cover1.jpg", src: "assets/music/song1.mp3" },
+    { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii", cover: "assets/music/cover2.jpg", src: "assets/music/song2.mp3" }
   ],
 
-  // I ONLY PUT THE IMAGES YOU MENTIONED SO YOU DON'T GET BROKEN ICONS
+  // ADDED "tags" ARRAY FOR THE MODAL UI
   work: [
-    { id: "graphics", title: "Graphics Design", cover: "assets/Graphics1.png",
-      images: ["assets/Graphics1.png", "assets/Graphics2.png", "assets/Graphics3.png"] },
-    { id: "clothing", title: "Clothing Design", cover: "assets/Clothings1.png",
-      images: ["assets/Clothings1.png", "assets/Clothings2.png", "assets/Clothings3.png"] },
-    { id: "development", title: "Development", cover: "assets/Development1.png",
-      images: ["assets/Development1.png"] },
-    { id: "modeling", title: "3D Modeling", cover: "assets/Modeling1.png",
-      images: ["assets/Modeling1.png"] }
+    { 
+      id: "graphics", 
+      title: "Graphics Design", 
+      tags: ["Photoshop", "Branding"],
+      cover: "assets/Graphics1.png",
+      images: ["assets/Graphics2.png", "assets/Graphics3.png"] 
+    },
+    { 
+      id: "clothing", 
+      title: "Clothing Design", 
+      tags: ["Apparel", "Roblox"],
+      cover: "assets/Clothings1.png",
+      images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"] 
+    },
+    { 
+      id: "development", 
+      title: "Development", 
+      tags: ["Web", "Bots"],
+      cover: "assets/Development1.png",
+      images: ["assets/Development2.png"] 
+    },
+    { 
+      id: "modeling", 
+      title: "3D Modeling", 
+      tags: ["Blender", "Game Assets"],
+      cover: "assets/Modeling1.png",
+      images: ["assets/Modeling2.png"] 
+    }
   ]
 };
 
@@ -345,8 +355,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const navToggle = document.getElementById("nav-toggle");
 const navMobile = document.getElementById("nav-mobile");
 navToggle.addEventListener("click", () => navMobile.classList.toggle("open"));
-navMobile.querySelectorAll("a").forEach(a =>
-  a.addEventListener("click", () => navMobile.classList.remove("open")));
+navMobile.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navMobile.classList.remove("open")));
 
 /* =========================================================
    MUSIC PLAYER
@@ -377,9 +386,7 @@ audio.addEventListener("timeupdate", () => {
   document.getElementById("progress-bar").style.width = p + "%";
   document.getElementById("time-now").textContent = fmt(audio.currentTime);
 });
-audio.addEventListener("loadedmetadata", () => {
-  document.getElementById("time-end").textContent = fmt(audio.duration);
-});
+audio.addEventListener("loadedmetadata", () => document.getElementById("time-end").textContent = fmt(audio.duration));
 audio.addEventListener("ended", () => loadTrack(trackIdx + 1, true));
 document.getElementById("track-prev").addEventListener("click", e => { e.stopPropagation(); loadTrack(trackIdx - 1, true); });
 document.getElementById("track-next").addEventListener("click", e => { e.stopPropagation(); loadTrack(trackIdx + 1, true); });
@@ -426,24 +433,21 @@ updateVolumeUI();
    DISCORD SERVER SYNC
    ========================================================= */
 async function syncServerCard() {
-  const iconEl = document.getElementById("server-icon");
-  const nameEl = document.getElementById("server-name");
-  const membersEl = document.getElementById("server-members");
   try {
     const inviteCode = CONFIG.discordInvite.split("/").pop();
     const res = await fetch(`https://discord.com/api/v10/invites/${inviteCode}?with_counts=true`, { cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
-      if (data.approximate_member_count != null) membersEl.textContent = data.approximate_member_count.toLocaleString() + " members";
+      if (data.approximate_member_count != null) document.getElementById("server-members").textContent = data.approximate_member_count.toLocaleString() + " members";
       if (data.guild) {
-        if (data.guild.name) nameEl.textContent = data.guild.name;
+        if (data.guild.name) document.getElementById("server-name").textContent = data.guild.name;
         if (data.guild.icon) {
           const ext = data.guild.icon.startsWith("a_") ? "gif" : "png";
-          iconEl.src = `https://cdn.discordapp.com/icons/${data.guild.id}/${data.guild.icon}.${ext}?size=128`;
+          document.getElementById("server-icon").src = `https://cdn.discordapp.com/icons/${data.guild.id}/${data.guild.icon}.${ext}?size=128`;
         }
       }
     }
-  } catch (err) { console.warn("Invite API failed:", err); }
+  } catch (err) {}
 }
 
 /* =========================================================
@@ -457,10 +461,9 @@ async function syncWithDiscord() {
     if (!data.success || !data.data) return;
     const user = data.data.discord_user;
     const status = data.data.discord_status;
-    const avatarImg = document.getElementById("avatar-img");
     if (user.avatar) {
       const ext = user.avatar.startsWith("a_") ? "gif" : "png";
-      avatarImg.src = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${user.avatar}.${ext}?size=256`;
+      document.getElementById("avatar-img").src = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${user.avatar}.${ext}?size=256`;
     }
     const heroName = document.getElementById("hero-name");
     if (user.global_name || user.username) {
@@ -474,25 +477,20 @@ async function syncWithDiscord() {
     else if (status === "idle") statusClass = "idle";
     else if (status === "dnd") statusClass = "dnd";
     statusDot.classList.add(statusClass);
-    statusDot.title = statusClass.charAt(0).toUpperCase() + statusClass.slice(1);
     const custom = data.data.activities?.find(a => a.type === 4);
     if (custom && custom.state) document.getElementById("hero-subtitle").textContent = custom.state;
     const guild = data.data.guilds?.find(g => g.id === CONFIG.discordServerId);
     if (guild) {
-      const iconEl = document.getElementById("server-icon");
-      const nameEl = document.getElementById("server-name");
-      if (guild.name) nameEl.textContent = guild.name;
+      if (guild.name) document.getElementById("server-name").textContent = guild.name;
       if (guild.icon) {
         const ext = guild.icon.startsWith("a_") ? "gif" : "png";
-        iconEl.src = `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.${ext}?size=128`;
+        document.getElementById("server-icon").src = `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.${ext}?size=128`;
       }
     }
-  } catch (err) { console.warn("Lanyard sync failed:", err); }
+  } catch (err) {}
 }
-syncWithDiscord();
-setInterval(syncWithDiscord, 30_000);
-syncServerCard();
-setInterval(syncServerCard, 60_000);
+syncWithDiscord(); setInterval(syncWithDiscord, 30000);
+syncServerCard(); setInterval(syncServerCard, 60000);
 
 /* =========================================================
    AVATAR RGB RING
@@ -514,10 +512,7 @@ function sampleRing(img) {
   } catch { return; }
   if (!swatches.length) return;
   swatches.sort((a, b) => a.l - b.l);
-  const pick = (i) => {
-    const c = swatches[Math.min(swatches.length - 1, Math.max(0, i))];
-    return `rgb(${c.r},${c.g},${c.b})`;
-  };
+  const pick = (i) => { const c = swatches[Math.min(swatches.length - 1, Math.max(0, i))]; return `rgb(${c.r},${c.g},${c.b})`; };
   const last = swatches.length - 1;
   const ring = `conic-gradient(from 200deg, ${pick(last)}, ${pick(Math.floor(last * 0.75))}, ${pick(Math.floor(last * 0.2))}, ${pick(last)}, ${pick(0)}, ${pick(Math.floor(last * 0.55))}, ${pick(last)})`;
   const avatar = document.querySelector(".avatar");
@@ -534,7 +529,7 @@ setTimeout(() => {
 }, 3000);
 
 /* =========================================================
-   WORK GRID
+   WORK GRID & NEW PROJECT MODAL
    ========================================================= */
 const workRoot = document.getElementById("work-root");
 workRoot.innerHTML = CONFIG.work.map(c => `
@@ -544,57 +539,73 @@ workRoot.innerHTML = CONFIG.work.map(c => `
   </button>
 `).join("");
 
-const galleryModal = document.getElementById("work-gallery");
-const galleryGrid = document.getElementById("gallery-grid");
-const galleryTitle = document.getElementById("gallery-title");
-let currentImages = [];
-let lbIdx = 0;
-function openGallery(catId) {
+const projectModal = document.getElementById("project-modal");
+const projectBackdrop = document.getElementById("project-backdrop");
+const projectClose = document.getElementById("project-close");
+const projectMainImg = document.getElementById("project-main-img");
+const projectThumbnails = document.getElementById("project-thumbnails");
+const projectTags = document.getElementById("project-tags");
+const projectTitle = document.getElementById("project-title");
+
+function openProject(catId) {
   const cat = CONFIG.work.find(c => c.id === catId);
   if (!cat) return;
-  galleryTitle.textContent = cat.title;
-  galleryGrid.innerHTML = cat.images.map((src, i) => `
-    <div class="gallery-item" data-idx="${i}"><img src="${src}" alt=""></div>
-  `).join("");
-  currentImages = cat.images;
-  galleryGrid.querySelectorAll(".gallery-item").forEach(el => {
-    el.addEventListener("click", () => openLightbox(Number(el.dataset.idx)));
-  });
-  galleryModal.hidden = false;
+
+  // Set Title
+  projectTitle.textContent = cat.title;
+
+  // Set Tags
+  projectTags.innerHTML = "";
+  if (cat.tags && cat.tags.length) {
+    cat.tags.forEach(tag => {
+      const span = document.createElement("span");
+      span.className = "project-tag";
+      span.textContent = tag;
+      projectTags.appendChild(span);
+    });
+  }
+
+  // Set Initial Main Image
+  if (cat.images && cat.images.length > 0) {
+    projectMainImg.src = cat.images[0];
+  }
+
+  // Build Thumbnails
+  projectThumbnails.innerHTML = "";
+  if (cat.images && cat.images.length > 1) {
+    cat.images.forEach((src, index) => {
+      const img = document.createElement("img");
+      img.src = src;
+      if (index === 0) img.classList.add("active");
+      
+      img.addEventListener("click", () => {
+        // Update Main Image
+        projectMainImg.src = src;
+        // Update Active Class
+        projectThumbnails.querySelectorAll("img").forEach(t => t.classList.remove("active"));
+        img.classList.add("active");
+      });
+      
+      projectThumbnails.appendChild(img);
+    });
+  }
+
+  projectModal.hidden = false;
   document.body.style.overflow = "hidden";
 }
-function closeGallery() { galleryModal.hidden = true; document.body.style.overflow = ""; }
-workRoot.querySelectorAll(".work-block").forEach(b => {
-  b.addEventListener("click", () => openGallery(b.dataset.cat));
-});
-document.getElementById("gallery-close").addEventListener("click", closeGallery);
-galleryModal.addEventListener("click", e => { if (e.target === galleryModal) closeGallery(); });
 
-/* LIGHTBOX */
-const lightbox = document.getElementById("lightbox");
-const lbImg = document.getElementById("lb-img");
-const lbCount = document.getElementById("lb-count");
-function openLightbox(i) {
-  lbIdx = (i + currentImages.length) % currentImages.length;
-  lbImg.src = currentImages[lbIdx];
-  lbCount.textContent = (lbIdx + 1) + " / " + currentImages.length;
-  lightbox.hidden = false;
+function closeProject() {
+  projectModal.hidden = true;
+  document.body.style.overflow = "";
 }
-function closeLightbox() {
-  lightbox.hidden = true;
-  if (galleryModal.hidden) document.body.style.overflow = "";
-}
-function lbPrev() { lbIdx = (lbIdx - 1 + currentImages.length) % currentImages.length; openLightbox(lbIdx); }
-function lbNext() { lbIdx = (lbIdx + 1) % currentImages.length; openLightbox(lbIdx); }
-document.getElementById("lb-close").addEventListener("click", closeLightbox);
-document.getElementById("lb-prev").addEventListener("click", e => { e.stopPropagation(); lbPrev(); });
-document.getElementById("lb-next").addEventListener("click", e => { e.stopPropagation(); lbNext(); });
-lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+
+workRoot.querySelectorAll(".work-block").forEach(b => {
+  b.addEventListener("click", () => openProject(b.dataset.cat));
+});
+projectClose.addEventListener("click", closeProject);
+projectBackdrop.addEventListener("click", closeProject);
 document.addEventListener("keydown", e => {
-  if (lightbox.hidden) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") lbPrev();
-  if (e.key === "ArrowRight") lbNext();
+  if (!projectModal.hidden && e.key === "Escape") closeProject();
 });
 
 /* =========================================================
@@ -651,7 +662,6 @@ async function loadReviews() {
     allReviews = d.reviews || [];
     renderReviews(allReviews);
   } catch (err) {
-    console.error("loadReviews failed:", err);
     reviewsGrid.innerHTML = '<div class="reviews-empty">Could not load reviews.</div>';
   }
 }
