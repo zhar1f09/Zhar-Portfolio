@@ -7,7 +7,9 @@
 <meta name="description" content="Zhar1f09 — designer and developer." />
 <meta name="theme-color" content="#000000" />
 <link rel="icon" href="assets/favicon.png" type="image/png" />
-<link rel="stylesheet" href="styles.css?v=33" />
+<!-- Satoshi Font -->
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=37" />
 </head>
 <body>
 
@@ -26,7 +28,6 @@
       <div class="hero-profile">
         <div class="avatar-wrap">
           <img id="avatar-img" src="assets/avatar.png" alt="Avatar" class="hero-avatar" />
-          <!-- Status dot moved to the avatar -->
           <div class="status-dot idle" id="status-dot"></div>
         </div>
         <div class="hero-details">
@@ -81,8 +82,8 @@
     <aside class="sidebar">
       <div class="card">
         <h3>About Me</h3>
-        <p class="bio-text">I'm a 14-year-old graphics designer who creates high-quality designs. I'm trusted, professional, and always focused on doing my best for every client.</p>
-        
+        <p class="bio-text">I'm a 16-year-old Developer and Designer. I create <strong>high-quality digital assets and tools</strong> that bring real value to users. I'm trusted, professional, and always focused on delivering top-tier results for every client.</p>
+                
         <div class="stats-row">
           <div class="stat">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -95,14 +96,57 @@
         </div>
       </div>
 
-      <div class="card">
+      <!-- SKILLS ACCORDION (Clean, No Icons) -->
+      <div class="card skills-card">
         <h3>Skills</h3>
-        <div class="skills-list">
-          <div class="skill-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg> Graphic Design</div>
-          <div class="skill-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/></svg> Clothing Design</div>
-          <div class="skill-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Development</div>
-          <div class="skill-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> 3D Modeling</div>
-        </div>
+        
+        <!-- Development -->
+        <details class="skill-group">
+          <summary class="skill-header">
+            <span>Development</span>
+            <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="skill-content">
+            <div class="skill-tags">
+              <div class="skill-tag">Building</div>
+              <div class="skill-tag">3D Modeling</div>
+              <div class="skill-tag">System Development</div>
+              <div class="skill-tag">Discord Development</div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Design -->
+        <details class="skill-group">
+          <summary class="skill-header">
+            <span>Design</span>
+            <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="skill-content">
+            <div class="skill-tags">
+              <div class="skill-tag">Graphic Design</div>
+              <div class="skill-tag">Clothing Design</div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Software Used -->
+        <details class="skill-group">
+          <summary class="skill-header">
+            <span>Software Used</span>
+            <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="skill-content">
+            <div class="skill-tags">
+              <div class="skill-tag">Visual Studio Code</div>
+              <div class="skill-tag">Roblox Studio</div>
+              <div class="skill-tag">Photopea</div>
+              <div class="skill-tag">Canva</div>
+              <div class="skill-tag">Blender</div>
+            </div>
+          </div>
+        </details>
+
       </div>
 
       <!-- Connections -->
@@ -143,8 +187,8 @@
       <div class="tabs-container">
         <div class="tabs-inner">
           <button class="tab-btn active" data-tab="projects">Projects</button>
-          <button class="tab-btn" data-tab="reviews">Reviews</button>
           <button class="tab-btn" data-tab="pricing">Pricing</button>
+          <button class="tab-btn" data-tab="reviews">Reviews</button>
         </div>
       </div>
 
@@ -275,47 +319,17 @@
 /* =========================================================
    ANTI-THEFT (Right-click, Copy, Inspect, F12)
    ========================================================= */
-// Disable right-click
 document.addEventListener('contextmenu', e => e.preventDefault());
-
-// Disable copying and cutting
 document.addEventListener('copy', e => e.preventDefault());
 document.addEventListener('cut', e => e.preventDefault());
-
-// Disable dragging images
 document.addEventListener('dragstart', e => e.preventDefault());
 
-// Disable keyboard shortcuts (F12, DevTools, View Source)
 document.addEventListener('keydown', function(e) {
-  // F12
-  if (e.key === "F12" || e.keyCode === 123) {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+Shift+I / Cmd+Opt+I (Inspect)
-  if ((e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) || 
-      (e.metaKey && e.altKey && (e.key === 'I' || e.key === 'i'))) {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+Shift+J / Cmd+Opt+J (Console)
-  if ((e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j')) || 
-      (e.metaKey && e.altKey && (e.key === 'J' || e.key === 'j'))) {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+Shift+C / Cmd+Opt+C (Inspect Element)
-  if ((e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) || 
-      (e.metaKey && e.altKey && (e.key === 'C' || e.key === 'c'))) {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+U / Cmd+Opt+U (View Source)
-  if ((e.ctrlKey && (e.key === 'U' || e.key === 'u')) || 
-      (e.metaKey && e.altKey && (e.key === 'U' || e.key === 'u'))) {
-    e.preventDefault();
-    return false;
-  }
+  if (e.key === "F12" || e.keyCode === 123) { e.preventDefault(); return false; }
+  if ((e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) || (e.metaKey && e.altKey && (e.key === 'I' || e.key === 'i'))) { e.preventDefault(); return false; }
+  if ((e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j')) || (e.metaKey && e.altKey && (e.key === 'J' || e.key === 'j'))) { e.preventDefault(); return false; }
+  if ((e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) || (e.metaKey && e.altKey && (e.key === 'C' || e.key === 'c'))) { e.preventDefault(); return false; }
+  if ((e.ctrlKey && (e.key === 'U' || e.key === 'u')) || (e.metaKey && e.altKey && (e.key === 'U' || e.key === 'u'))) { e.preventDefault(); return false; }
 });
 
 /* =========================================================
@@ -336,34 +350,10 @@ const CONFIG = {
   ],
 
   work: [
-    { 
-      id: "graphics", 
-      title: "Graphics Design", 
-      tags: ["Photoshop", "Branding"],
-      cover: "assets/Graphics1.png",
-      images: ["assets/Graphics2.png", "assets/Graphics3.png"] 
-    },
-    { 
-      id: "clothing", 
-      title: "Clothing Design", 
-      tags: ["Apparel", "Roblox"],
-      cover: "assets/Clothings1.png",
-      images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"] 
-    },
-    { 
-      id: "development", 
-      title: "Development", 
-      tags: ["Web", "Bots"],
-      cover: "assets/Development1.png",
-      images: ["assets/Development2.png"] 
-    },
-    { 
-      id: "modeling", 
-      title: "3D Modeling", 
-      tags: ["Blender", "Game Assets"],
-      cover: "assets/Modeling1.png",
-      images: ["assets/Modeling2.png"] 
-    }
+    { id: "graphics", title: "Graphics Design", tags: ["Photoshop", "Branding"], cover: "assets/Graphics1.png", images: ["assets/Graphics2.png", "assets/Graphics3.png"] },
+    { id: "clothing", title: "Clothing Design", tags: ["Apparel", "Roblox"], cover: "assets/Clothings1.png", images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"] },
+    { id: "development", title: "Development", tags: ["Web", "Bots"], cover: "assets/Development1.png", images: ["assets/Development2.png"] },
+    { id: "modeling", title: "3D Modeling", tags: ["Blender", "Game Assets"], cover: "assets/Modeling1.png", images: ["assets/Modeling2.png"] }
   ]
 };
 
@@ -378,13 +368,10 @@ document.getElementById("server-members").textContent = CONFIG.discordServerMemb
 document.getElementById("server-icon").src = CONFIG.discordServerIcon;
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Fetch View Count
 fetch("/api/views")
   .then(r => r.json())
   .then(data => {
-    if (data.count) {
-      document.getElementById("view-count").textContent = Number(data.count).toLocaleString();
-    }
+    if (data.count) document.getElementById("view-count").textContent = Number(data.count).toLocaleString();
   }).catch(() => {});
 
 /* =========================================================
@@ -397,7 +384,6 @@ tabs.forEach(tab => {
   tab.addEventListener("click", () => {
     tabs.forEach(t => t.classList.remove("active"));
     contents.forEach(c => c.classList.remove("active"));
-    
     tab.classList.add("active");
     document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
   });
@@ -463,7 +449,7 @@ async function syncServerCard() {
 syncServerCard(); setInterval(syncServerCard, 60000);
 
 /* =========================================================
-   LANYARD SYNC (Discord Avatar, Custom Status, Connection)
+   LANYARD SYNC (Discord)
    ========================================================= */
 const DISCORD_USER_ID = "1039160061689352294";
 async function syncWithDiscord() {
@@ -481,18 +467,15 @@ async function syncWithDiscord() {
       document.getElementById("conn-discord-img").src = avatarUrl.replace('size=256', 'size=64');
     }
     
-    // Set Display Name
     if (user.global_name || user.username) {
       document.getElementById("display-name").textContent = user.global_name || user.username;
       document.getElementById("conn-discord-name").textContent = user.global_name || user.username;
       document.getElementById("conn-discord-handle").textContent = "@" + user.username;
     }
 
-    // Set Online/Idle/DND Dot color
     const statusDot = document.getElementById("status-dot");
     statusDot.className = "status-dot " + status;
 
-    // Set Custom Status Text
     const custom = data.data.activities?.find(a => a.type === 4);
     if (custom && custom.state) {
       document.getElementById("status-text").textContent = custom.state;
@@ -500,7 +483,6 @@ async function syncWithDiscord() {
       document.getElementById("status-text").textContent = status.charAt(0).toUpperCase() + status.slice(1);
     }
 
-    // Update server widget if in guild
     const guild = data.data.guilds?.find(g => g.id === CONFIG.discordServerId);
     if (guild && guild.icon) {
       const ext = guild.icon.startsWith("a_") ? "gif" : "png";
@@ -511,25 +493,18 @@ async function syncWithDiscord() {
 syncWithDiscord(); setInterval(syncWithDiscord, 30000);
 
 /* =========================================================
-   ROBLOX SYNC (Avatar, Username, Status)
+   ROBLOX SYNC
    ========================================================= */
-const ROBLOX_USER_ID = "423486876"; // The ID from your link
-
+const ROBLOX_USER_ID = "423486876";
 async function syncWithRoblox() {
   try {
-    // 1. Fetch User Info (Username & Display Name)
     const userRes = await fetch(`https://users.roproxy.com/v1/users/${ROBLOX_USER_ID}`);
     if (userRes.ok) {
       const userData = await userRes.json();
-      if (userData.name) {
-        document.getElementById("roblox-username").textContent = `@${userData.name}`;
-      }
-      if (userData.displayName) {
-        document.getElementById("roblox-display-name").textContent = userData.displayName;
-      }
+      if (userData.name) document.getElementById("roblox-username").textContent = `@${userData.name}`;
+      if (userData.displayName) document.getElementById("roblox-display-name").textContent = userData.displayName;
     }
 
-    // 2. Fetch Avatar Headshot
     const avatarRes = await fetch(`https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${ROBLOX_USER_ID}&size=150x150&format=Png&isCircular=false`);
     if (avatarRes.ok) {
       const avatarData = await avatarRes.json();
@@ -538,7 +513,6 @@ async function syncWithRoblox() {
       }
     }
 
-    // 3. Fetch Presence/Status
     const presenceRes = await fetch("https://presence.roproxy.com/v1/presence/users", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -549,8 +523,6 @@ async function syncWithRoblox() {
       if (presenceData.userPresences && presenceData.userPresences.length > 0) {
         const presence = presenceData.userPresences[0];
         const statusDot = document.getElementById("roblox-status-dot");
-        
-        // UserPresenceType: 0 = Offline, 1 = Online, 2 = InGame, 3 = InStudio
         if (presence.userPresenceType === 1 || presence.userPresenceType === 2 || presence.userPresenceType === 3) {
           statusDot.className = "roblox-status-dot online";
         } else {
@@ -558,14 +530,9 @@ async function syncWithRoblox() {
         }
       }
     }
-  } catch (error) {
-    console.error("Error syncing Roblox data:", error);
-  }
+  } catch (error) {}
 }
-
-// Run the sync immediately and then every 60 seconds
-syncWithRoblox();
-setInterval(syncWithRoblox, 60000);
+syncWithRoblox(); setInterval(syncWithRoblox, 60000);
 
 /* =========================================================
    WORK GRID & PROJECT MODAL
@@ -592,15 +559,9 @@ const projectTitle = document.getElementById("project-title");
 function openProject(catId) {
   const cat = CONFIG.work.find(c => c.id === catId);
   if (!cat) return;
-
   projectTitle.textContent = cat.title;
   projectTags.innerHTML = cat.tags.map(t => `<span class="project-tag">${t}</span>`).join("");
-
-  if (cat.images && cat.images.length > 0) {
-    projectMainImg.src = cat.images[0];
-  } else {
-    projectMainImg.src = cat.cover;
-  }
+  projectMainImg.src = cat.images && cat.images.length > 0 ? cat.images[0] : cat.cover;
 
   projectThumbnails.innerHTML = "";
   if (cat.images && cat.images.length > 0) {
@@ -619,7 +580,6 @@ function openProject(catId) {
     });
     projectThumbnails.appendChild(innerWrapper);
   }
-
   projectModal.hidden = false;
   document.body.style.overflow = "hidden";
 }
@@ -693,7 +653,6 @@ async function loadReviews() {
 }
 loadReviews();
 
-/* REVIEW MODAL LOGIC */
 const reviewModal = document.getElementById("review-modal");
 const signedOutBox = document.getElementById("review-signed-out");
 const reviewForm = document.getElementById("review-form");
