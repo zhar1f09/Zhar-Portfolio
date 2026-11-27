@@ -47,10 +47,10 @@ button.ghost:hover{background:#232323}
 
   <!-- Login -->
   <div id="login-view" class="card login">
-    <h1>Backend</h1>
-    <p class="sub">Admin panel for managing reviews.</p>
-    <label for="token">Admin token</label>
-    <input type="password" id="token" placeholder="Paste your admin token" autocomplete="off" />
+    <h1>Portfolio Admin</h1>
+    <p class="sub">Manage reviews and music settings.</p>
+    <label for="token">Admin password</label>
+    <input type="password" id="token" placeholder="Enter your admin password" autocomplete="off" />
     <button id="login-btn">Enter</button>
     <p class="error" id="login-error"></p>
   </div>
@@ -67,13 +67,13 @@ button.ghost:hover{background:#232323}
       </div>
       <div style="display:flex;gap:.5rem">
         <button class="ghost" id="refresh-btn">Refresh</button>
-        <button class="ghost" id="logout-btn">Log out</button>
+        <button class="danger" id="logout-btn">Log out</button>
       </div>
     </div>
 
     <!-- MUSIC SETTINGS -->
     <div class="card">
-      <h1 style="font-size:1.1rem;margin-bottom:.75rem">Music Settings</h1>
+      <h1 style="font-size:1.1rem;margin-bottom:.75rem">🎵 Music Settings</h1>
       <label style="display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;text-transform:none;font-size:.9rem;color:#fff">
         <input type="checkbox" id="loop-music" style="width:auto;margin:0;" />
         Loop current song forever
@@ -88,6 +88,12 @@ button.ghost:hover{background:#232323}
 </div>
 
 <script>
+// ============================================
+// 🔒 CHANGE THIS TO YOUR SECRET PASSWORD
+// ============================================
+const ADMIN_PASSWORD = "nds123456"
+// ============================================
+
 const API = "/api/admin/reviews";
 const SETTINGS_API = "/api/admin/settings";
 let token = sessionStorage.getItem("adminToken") || "";
@@ -98,14 +104,34 @@ const tokenInput = document.getElementById("token");
 const loginError = document.getElementById("login-error");
 const reviewsList = document.getElementById("reviews-list");
 
-function showLogin() { loginView.style.display = ""; mainView.style.display = "none"; }
-function showMain() { loginView.style.display = "none"; mainView.style.display = ""; loadSettings(); }
-function escapeHtml(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function avatarUrl(r) { if (!r.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png"; return "https://cdn.discordapp.com/avatars/" + r.userId + "/" + r.avatar + ".png?size=64"; }
-function starsStr(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
+function showLogin() { 
+  loginView.style.display = ""; 
+  mainView.style.display = "none"; 
+}
+
+function showMain() { 
+  loginView.style.display = "none"; 
+  mainView.style.display = ""; 
+  loadSettings(); 
+}
+
+function escapeHtml(s) { 
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); 
+}
+
+function avatarUrl(r) { 
+  if (!r.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png"; 
+  return "https://cdn.discordapp.com/avatars/" + r.userId + "/" + r.avatar + ".png?size=64"; 
+}
+
+function starsStr(n) { 
+  return "★".repeat(n) + "☆".repeat(5 - n); 
+}
 
 async function fetchReviews() {
-  const r = await fetch(API, { headers: { "X-Admin-Token": token } });
+  const r = await fetch(API, { 
+    headers: { "X-Admin-Token": token } 
+  });
   if (r.status === 401) throw new Error("Unauthorized");
   const d = await r.json();
   return d.reviews || [];
@@ -121,6 +147,7 @@ function renderReviews(list) {
     reviewsList.innerHTML = '<div class="card" style="text-align:center;color:#777">No reviews yet.</div>';
     return;
   }
+  
   reviewsList.innerHTML = list.map((r, i) => `
     <div class="review" data-id="${escapeHtml(r.userId || r.id)}">
       <div class="review-main">
@@ -173,13 +200,22 @@ function startEdit(el) {
 async function saveEdit(el, id) {
   const text = el.querySelector('[data-role="edit-text"]').value.trim();
   const stars = Number(el.querySelector('[data-role="edit-stars"]').value);
-  if (text.length < 8) { alert("Review must be at least 8 characters."); return; }
+  if (text.length < 8) { 
+    alert("Review must be at least 8 characters."); 
+    return; 
+  }
   const r = await fetch(`${API}/${encodeURIComponent(id)}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json", "X-Admin-Token": token },
+    headers: { 
+      "Content-Type": "application/json", 
+      "X-Admin-Token": token 
+    },
     body: JSON.stringify({ text, stars }),
   });
-  if (!r.ok) { alert("Failed to save."); return; }
+  if (!r.ok) { 
+    alert("Failed to save."); 
+    return; 
+  }
   load();
 }
 
@@ -189,7 +225,10 @@ async function deleteReview(id, el) {
     method: "DELETE",
     headers: { "X-Admin-Token": token },
   });
-  if (!r.ok) { alert("Failed to delete."); return; }
+  if (!r.ok) { 
+    alert("Failed to delete."); 
+    return; 
+  }
   el.remove();
   load();
 }
@@ -213,7 +252,9 @@ async function load() {
 /* MUSIC SETTINGS */
 async function loadSettings() {
   try {
-    const r = await fetch(SETTINGS_API, { headers: { "X-Admin-Token": token } });
+    const r = await fetch(SETTINGS_API, { 
+      headers: { "X-Admin-Token": token } 
+    });
     if (!r.ok) return;
     const s = await r.json();
     document.getElementById("loop-music").checked = !!s.loopMusic;
@@ -226,47 +267,80 @@ document.getElementById("save-settings").addEventListener("click", async () => {
   try {
     const r = await fetch(SETTINGS_API, {
       method: "PUT",
-      headers: { "Content-Type": "application/json", "X-Admin-Token": token },
+      headers: { 
+        "Content-Type": "application/json", 
+        "X-Admin-Token": token 
+      },
       body: JSON.stringify({
         loopMusic: document.getElementById("loop-music").checked
       })
     });
     if (!r.ok) throw new Error();
-    status.textContent = "Saved.";
+    status.textContent = "✓ Saved successfully!";
     setTimeout(() => (status.textContent = ""), 2000);
   } catch {
-    status.textContent = "Could not save settings.";
+    status.textContent = "✗ Could not save settings.";
   }
 });
 
 /* LOGIN / LOGOUT */
 document.getElementById("login-btn").addEventListener("click", async () => {
-  token = tokenInput.value.trim();
-  if (!token) { loginError.textContent = "Enter a token."; return; }
+  const enteredPassword = tokenInput.value.trim();
+  
+  if (!enteredPassword) { 
+    loginError.textContent = "Enter your admin password."; 
+    return; 
+  }
+  
+  // Check against hardcoded password
+  if (enteredPassword !== ADMIN_PASSWORD) {
+    loginError.textContent = "Incorrect password.";
+    tokenInput.value = "";
+    return;
+  }
+  
+  // Set token to the password (or any value since we're using client-side check)
+  token = enteredPassword;
   sessionStorage.setItem("adminToken", token);
   loginError.textContent = "";
+  
   try {
     await load();
     showMain();
-  } catch {
-    loginError.textContent = "Invalid token.";
-    sessionStorage.removeItem("adminToken");
-    token = "";
+  } catch (e) {
+    loginError.textContent = "Failed to load data. Check your connection.";
   }
 });
 
 document.getElementById("logout-btn").addEventListener("click", () => {
   sessionStorage.removeItem("adminToken");
   token = "";
+  tokenInput.value = "";
   showLogin();
 });
+
 document.getElementById("refresh-btn").addEventListener("click", load);
 
+// Auto-login if session exists
 if (token) {
-  load().then(showMain).catch(() => showLogin());
+  // Verify it matches our password
+  if (token === ADMIN_PASSWORD) {
+    load().then(showMain).catch(() => showLogin());
+  } else {
+    sessionStorage.removeItem("adminToken");
+    token = "";
+    showLogin();
+  }
 } else {
   showLogin();
 }
+
+// Allow Enter key to submit
+tokenInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    document.getElementById("login-btn").click();
+  }
+});
 </script>
 </body>
 </html>
