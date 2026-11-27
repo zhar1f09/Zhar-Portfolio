@@ -11,56 +11,46 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=37" />
 <style>
-  /* Splash screen — click anywhere to enter + start music */
+  /* Splash screen */
   .splash-screen {
-    position: fixed;
-    inset: 0;
-    background: #0a0a0a;
-    z-index: 999999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 1;
-    transition: opacity 0.6s ease;
-    cursor: pointer;
+    position: fixed; inset: 0; background: #0a0a0a; z-index: 999999;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 1; transition: opacity 0.6s ease; cursor: pointer;
   }
-  .splash-screen.fade-out {
-    opacity: 0;
-    pointer-events: none;
-  }
+  .splash-screen.fade-out { opacity: 0; pointer-events: none; }
   .splash-text {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.35em;
+    text-transform: uppercase; color: rgba(255,255,255,0.6);
     animation: pulseText 2s ease-in-out infinite;
   }
   @keyframes pulseText {
     0%, 100% { opacity: 0.4; transform: scale(0.98); }
     50% { opacity: 1; transform: scale(1); }
   }
+  /* Public Volume Row */
+  .volume-row {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-top: 0.8rem; font-size: 10px; color: var(--text-muted, #9ca3af);
+  }
+  .volume-row input { flex: 1; height: 4px; accent-color: #fff; }
 </style>
 </head>
 <body>
 
-<!-- ============ SPLASH SCREEN ============ -->
+<!-- SPLASH SCREEN -->
 <div class="splash-screen" id="splashScreen">
   <div class="splash-text">Click anywhere to enter</div>
 </div>
 
 <div class="wrap main-wrap">
 
-  <!-- ============ HERO SECTION ============ -->
+  <!-- HERO SECTION -->
   <section class="hero">
     <div class="hero-banner">
       <img id="banner-img" src="assets/banner.png" alt="Banner" />
     </div>
 
-    <!-- Profile & Widgets Row (Overlapping Banner Bottom) -->
     <div class="hero-row">
-      
-      <!-- Left: Avatar & Text -->
       <div class="hero-profile">
         <div class="avatar-wrap">
           <img id="avatar-img" src="assets/avatar.png" alt="Avatar" class="hero-avatar" />
@@ -74,9 +64,8 @@
         </div>
       </div>
 
-      <!-- Right: Music & Discord Widgets -->
       <div class="hero-widgets">
-        <!-- Music Widget -->
+        <!-- MUSIC WIDGET -->
         <div class="music-widget" id="music-player">
           <div class="player-row">
             <div class="cover"><img id="track-cover" src="" alt="" /></div>
@@ -95,10 +84,17 @@
             <span id="time-now">0:00</span>
             <span id="time-end">0:00</span>
           </div>
+          
+          <!-- VOLUME SLIDER -->
+          <div class="volume-row">
+            <span>VOL</span>
+            <input type="range" id="volume-range" min="0" max="1" step="0.01" value="0.5" />
+          </div>
+          
           <audio id="audio-player"></audio>
         </div>
 
-        <!-- Discord Widget -->
+        <!-- DISCORD WIDGET -->
         <a class="discord-widget" id="discord-widget" href="#" target="_blank" rel="noreferrer">
           <img id="server-icon" src="" alt="" />
           <div class="discord-meta">
@@ -111,15 +107,12 @@
     </div>
   </section>
 
-  <!-- ============ MAIN LAYOUT ============ -->
+  <!-- MAIN LAYOUT -->
   <div class="layout-grid">
-    
-    <!-- SIDEBAR (Left) -->
     <aside class="sidebar">
       <div class="card">
         <h3>About Me</h3>
         <p class="bio-text">I'm a 16-year-old Developer and Designer. I create <strong>high-quality digital assets and tools</strong> that bring real value to users. I'm trusted, professional, and always focused on delivering top-tier results for every client.</p>
-                
         <div class="stats-row">
           <div class="stat">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -132,65 +125,39 @@
         </div>
       </div>
 
-      <!-- SKILLS ACCORDION (Clean, No Icons) -->
       <div class="card skills-card">
         <h3>Skills</h3>
-        
-        <!-- Development -->
         <details class="skill-group">
-          <summary class="skill-header">
-            <span>Development</span>
-            <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </summary>
-          <div class="skill-content">
-            <div class="skill-tags">
-              <div class="skill-tag">Building</div>
-              <div class="skill-tag">3D Modeling</div>
-              <div class="skill-tag">System Development</div>
-              <div class="skill-tag">Discord Development</div>
-            </div>
-          </div>
+          <summary class="skill-header"><span>Development</span><svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <div class="skill-content"><div class="skill-tags">
+            <div class="skill-tag">Building</div>
+            <div class="skill-tag">3D Modeling</div>
+            <div class="skill-tag">System Development</div>
+            <div class="skill-tag">Discord Development</div>
+          </div></div>
         </details>
-
-        <!-- Design -->
         <details class="skill-group">
-          <summary class="skill-header">
-            <span>Design</span>
-            <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </summary>
-          <div class="skill-content">
-            <div class="skill-tags">
-              <div class="skill-tag">Graphic Design</div>
-              <div class="skill-tag">Clothing Design</div>
-            </div>
-          </div>
+          <summary class="skill-header"><span>Design</span><svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <div class="skill-content"><div class="skill-tags">
+            <div class="skill-tag">Graphic Design</div>
+            <div class="skill-tag">Clothing Design</div>
+          </div></div>
         </details>
-
-        <!-- Software Used -->
         <details class="skill-group">
-          <summary class="skill-header">
-            <span>Software Used</span>
-            <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </summary>
-          <div class="skill-content">
-            <div class="skill-tags">
-              <div class="skill-tag">Visual Studio Code</div>
-              <div class="skill-tag">Roblox Studio</div>
-              <div class="skill-tag">Photopea</div>
-              <div class="skill-tag">Canva</div>
-              <div class="skill-tag">Blender</div>
-            </div>
-          </div>
+          <summary class="skill-header"><span>Software Used</span><svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <div class="skill-content"><div class="skill-tags">
+            <div class="skill-tag">Visual Studio Code</div>
+            <div class="skill-tag">Roblox Studio</div>
+            <div class="skill-tag">Photopea</div>
+            <div class="skill-tag">Canva</div>
+            <div class="skill-tag">Blender</div>
+          </div></div>
         </details>
-
       </div>
 
-      <!-- Connections -->
       <div class="card">
         <h3>Connections</h3>
         <div class="connections-list">
-          
-          <!-- Roblox Connection Item -->
           <a href="https://www.roblox.com/users/423486876/profile" target="_blank" class="connection-item" id="roblox-connection">
             <div class="roblox-avatar-wrapper">
               <img src="https://tr.rbxcdn.com/placeholder.png" class="conn-avatar" id="roblox-avatar" alt="Roblox" />
@@ -202,8 +169,6 @@
             </div>
             <svg class="conn-logo" viewBox="0 0 24 24"><path fill="currentColor" d="M18.926 23.998L0 18.892L5.075.002L24 5.108ZM15.348 10.09l-5.282-1.453l-1.414 5.273l5.282 1.453z"/></svg>
           </a>
-
-          <!-- Discord Connection Item -->
           <a href="https://discord.com/users/1039160061689352294" target="_blank" class="connection-item">
             <img src="https://cdn.discordapp.com/embed/avatars/0.png" class="conn-avatar" id="conn-discord-img" alt="Discord" />
             <div class="conn-info">
@@ -216,10 +181,7 @@
       </div>
     </aside>
 
-    <!-- MAIN CONTENT (Right) -->
     <main class="content-area">
-      
-      <!-- Tabs -->
       <div class="tabs-container">
         <div class="tabs-inner">
           <button class="tab-btn active" data-tab="projects">Projects</button>
@@ -228,12 +190,10 @@
         </div>
       </div>
 
-      <!-- PROJECTS TAB -->
       <div id="tab-projects" class="tab-content active">
         <div id="work-root" class="projects-grid"></div>
       </div>
 
-      <!-- REVIEWS TAB -->
       <div id="tab-reviews" class="tab-content">
         <div class="reviews-header">
           <div>
@@ -247,7 +207,6 @@
         </div>
       </div>
 
-      <!-- PRICING TAB -->
       <div id="tab-pricing" class="tab-content">
         <div class="price-grid">
           <article class="plan">
@@ -288,29 +247,21 @@
           </article>
         </div>
       </div>
-
     </main>
   </div>
 </div>
 
-<!-- FOOTER -->
 <footer class="footer">
   <p>© <span id="year"></span> Zhar1f09 — All rights reserved.</p>
   <a class="backend-link" href="/backend.html">backend</a>
 </footer>
 
-<!-- ============ NEW PROJECT MODAL ============ -->
 <div class="modal project-modal" id="project-modal" hidden>
   <div class="project-modal-backdrop" id="project-backdrop"></div>
   <div class="project-content">
     <button class="project-close" id="project-close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-
-    <div class="project-main-image-wrap">
-      <img id="project-main-img" src="" alt="" />
-    </div>
-
+    <div class="project-main-image-wrap"><img id="project-main-img" src="" alt="" /></div>
     <div class="project-thumbnails" id="project-thumbnails"></div>
-
     <div class="project-info">
       <div class="project-tags" id="project-tags"></div>
       <h2 class="project-title" id="project-title"></h2>
@@ -318,7 +269,6 @@
   </div>
 </div>
 
-<!-- ============ REVIEW MODAL ============ -->
 <div class="modal review-modal" id="review-modal" hidden>
   <button class="modal-close" id="review-close">✕</button>
   <div class="review-sheet">
@@ -352,14 +302,11 @@
 </div>
 
 <script>
-/* =========================================================
-   ANTI-THEFT (Right-click, Copy, Inspect, F12)
-   ========================================================= */
+/* ANTI-THEFT */
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('copy', e => e.preventDefault());
 document.addEventListener('cut', e => e.preventDefault());
 document.addEventListener('dragstart', e => e.preventDefault());
-
 document.addEventListener('keydown', function(e) {
   if (e.key === "F12" || e.keyCode === 123) { e.preventDefault(); return false; }
   if ((e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) || (e.metaKey && e.altKey && (e.key === 'I' || e.key === 'i'))) { e.preventDefault(); return false; }
@@ -368,9 +315,6 @@ document.addEventListener('keydown', function(e) {
   if ((e.ctrlKey && (e.key === 'U' || e.key === 'u')) || (e.metaKey && e.altKey && (e.key === 'U' || e.key === 'u'))) { e.preventDefault(); return false; }
 });
 
-/* =========================================================
-   CONFIG
-   ========================================================= */
 const CONFIG = {
   banner: "assets/banner.png",
   avatar: "assets/avatar.png",
@@ -379,13 +323,11 @@ const CONFIG = {
   discordServerName: "Nocturne Designs",
   discordServerMembers: "161",
   discordServerIcon: "assets/server-icon.png",
-
   tracks: [
     { title: "Clarity (VALORANT x BUNT. Remix)", artist: "Zedd, Foxes", cover: "assets/music/cover1.jpg", src: "assets/music/song1.mp3" },
     { title: "Aku Dah Lupa", artist: "Mikky, Zia", cover: "assets/music/cover2.jpg", src: "assets/music/song2.mp3" },
     { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii", cover: "assets/music/cover3.jpg", src: "assets/music/song3.mp3" }
   ],
-
   work: [
     { id: "graphics", title: "Graphics Design", tags: ["Photoshop", "Branding"], cover: "assets/Graphics1.png", images: ["assets/Graphics2.png", "assets/Graphics3.png", "assets/Graphics4.png", "assets/Graphics5.png", "assets/Graphics6.png"] },
     { id: "clothing", title: "Clothing Design", tags: ["Apparel", "Roblox"], cover: "assets/Clothings1.png", images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"] },
@@ -394,9 +336,6 @@ const CONFIG = {
   ]
 };
 
-/* =========================================================
-   APPLY CONFIG & VIEW COUNTER
-   ========================================================= */
 document.getElementById("banner-img").src = CONFIG.banner;
 document.getElementById("avatar-img").src = CONFIG.avatar;
 document.getElementById("discord-widget").href = CONFIG.discordInvite;
@@ -405,18 +344,13 @@ document.getElementById("server-members").textContent = CONFIG.discordServerMemb
 document.getElementById("server-icon").src = CONFIG.discordServerIcon;
 document.getElementById("year").textContent = new Date().getFullYear();
 
-fetch("/api/views")
-  .then(r => r.json())
-  .then(data => {
-    if (data.count) document.getElementById("view-count").textContent = Number(data.count).toLocaleString();
-  }).catch(() => {});
+fetch("/api/views").then(r => r.json()).then(data => {
+  if (data.count) document.getElementById("view-count").textContent = Number(data.count).toLocaleString();
+}).catch(() => {});
 
-/* =========================================================
-   TABS LOGIC
-   ========================================================= */
+/* TABS */
 const tabs = document.querySelectorAll(".tab-btn");
 const contents = document.querySelectorAll(".tab-content");
-
 tabs.forEach(tab => {
   tab.addEventListener("click", () => {
     tabs.forEach(t => t.classList.remove("active"));
@@ -426,12 +360,10 @@ tabs.forEach(tab => {
   });
 });
 
-/* =========================================================
-   MUSIC PLAYER
-   ========================================================= */
+/* MUSIC PLAYER */
 const audio = document.getElementById("audio-player");
-audio.volume = 0.5;
 let trackIdx = 0;
+
 function loadTrack(i, autoplay = false) {
   trackIdx = (i + CONFIG.tracks.length) % CONFIG.tracks.length;
   const t = CONFIG.tracks[trackIdx];
@@ -441,13 +373,18 @@ function loadTrack(i, autoplay = false) {
   document.getElementById("track-cover").src = t.cover;
   if (autoplay) audio.play().catch(() => {});
 }
+
 audio.addEventListener("timeupdate", () => {
   const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
   document.getElementById("progress-bar").style.width = p + "%";
   document.getElementById("time-now").textContent = fmt(audio.currentTime);
 });
 audio.addEventListener("loadedmetadata", () => document.getElementById("time-end").textContent = fmt(audio.duration));
-audio.addEventListener("ended", () => loadTrack(trackIdx + 1, true));
+audio.addEventListener("ended", () => {
+  // Only go to next track if NOT looping
+  if (!audio.loop) loadTrack(trackIdx + 1, true);
+});
+
 document.getElementById("track-prev").addEventListener("click", e => { e.stopPropagation(); loadTrack(trackIdx - 1, true); });
 document.getElementById("track-next").addEventListener("click", e => { e.stopPropagation(); loadTrack(trackIdx + 1, true); });
 document.querySelector(".player-row").addEventListener("click", () => {
@@ -459,18 +396,46 @@ document.getElementById("progress-seek").addEventListener("click", e => {
   if (!audio.duration) return;
   audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
 });
+
 function fmt(s) {
   if (!isFinite(s)) return "0:00";
   const m = Math.floor(s / 60), ss = Math.floor(s % 60);
   return m + ":" + String(ss).padStart(2, "0");
 }
 
-// Load first track but do NOT autoplay yet
-loadTrack(0, false);
+loadTrack(0, false); // Load but don't play yet
 
-/* =========================================================
-   SPLASH SCREEN → START MUSIC ON ENTER
-   ========================================================= */
+/* VOLUME SLIDER & LOOP SETTING */
+async function loadSettings() {
+  try {
+    const r = await fetch("/api/settings?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) {
+      const s = await r.json();
+      audio.loop = !!s.loopMusic;
+    }
+  } catch {}
+
+  // Get volume from local storage, or default to 50%
+  const saved = localStorage.getItem("musicVolume");
+  const vol = saved !== null ? parseFloat(saved) : 0.5;
+  audio.volume = isFinite(vol) ? Math.min(1, Math.max(0, vol)) : 0.5;
+
+  const slider = document.getElementById("volume-range");
+  if (slider) slider.value = audio.volume;
+}
+
+loadSettings();
+
+const volumeRange = document.getElementById("volume-range");
+if (volumeRange) {
+  volumeRange.addEventListener("input", (e) => {
+    const v = parseFloat(e.target.value);
+    audio.volume = v;
+    localStorage.setItem("musicVolume", v);
+  });
+}
+
+/* SPLASH SCREEN & ENTER */
 const splashScreen = document.getElementById("splashScreen");
 let hasEntered = false;
 
@@ -478,23 +443,16 @@ function enterSite() {
   if (hasEntered) return;
   hasEntered = true;
 
-  // This click counts as user interaction, so browsers allow audio to start
   audio.play().catch(err => console.log("Audio blocked:", err));
-
-  // Fade out splash
   splashScreen.classList.add("fade-out");
-  setTimeout(() => {
-    splashScreen.style.display = "none";
-  }, 600);
+  setTimeout(() => splashScreen.style.display = "none", 600);
 }
 
 splashScreen.addEventListener("click", enterSite);
 document.addEventListener("keydown", enterSite, { once: true });
 document.addEventListener("touchstart", enterSite, { once: true });
 
-/* =========================================================
-   DISCORD SERVER SYNC
-   ========================================================= */
+/* DISCORD SERVER SYNC */
 async function syncServerCard() {
   try {
     const inviteCode = CONFIG.discordInvite.split("/").pop();
@@ -511,9 +469,7 @@ async function syncServerCard() {
 }
 syncServerCard(); setInterval(syncServerCard, 60000);
 
-/* =========================================================
-   LANYARD SYNC (Discord)
-   ========================================================= */
+/* LANYARD SYNC */
 const DISCORD_USER_ID = "1039160061689352294";
 async function syncWithDiscord() {
   try {
@@ -555,9 +511,7 @@ async function syncWithDiscord() {
 }
 syncWithDiscord(); setInterval(syncWithDiscord, 30000);
 
-/* =========================================================
-   ROBLOX SYNC
-   ========================================================= */
+/* ROBLOX SYNC */
 const ROBLOX_USER_ID = "423486876";
 async function syncWithRoblox() {
   try {
@@ -597,19 +551,12 @@ async function syncWithRoblox() {
 }
 syncWithRoblox(); setInterval(syncWithRoblox, 60000);
 
-/* =========================================================
-   WORK GRID & PROJECT MODAL
-   ========================================================= */
+/* WORK GRID & MODAL */
 const workRoot = document.getElementById("work-root");
 workRoot.innerHTML = CONFIG.work.map(c => `
   <button class="project-card" data-cat="${c.id}">
-    <div class="project-cover-wrap">
-      <img src="${c.cover}" alt="${c.title}">
-    </div>
-    <div class="project-card-info">
-      <h3>${c.title}</h3>
-      <p>${c.tags.join(" · ")}</p>
-    </div>
+    <div class="project-cover-wrap"><img src="${c.cover}" alt="${c.title}"></div>
+    <div class="project-card-info"><h3>${c.title}</h3><p>${c.tags.join(" · ")}</p></div>
   </button>
 `).join("");
 
@@ -652,27 +599,19 @@ function closeProject() {
   document.body.style.overflow = "";
 }
 
-workRoot.querySelectorAll(".project-card").forEach(b => {
-  b.addEventListener("click", () => openProject(b.dataset.cat));
-});
+workRoot.querySelectorAll(".project-card").forEach(b => b.addEventListener("click", () => openProject(b.dataset.cat)));
 document.getElementById("project-close").addEventListener("click", closeProject);
 document.getElementById("project-backdrop").addEventListener("click", closeProject);
 
-/* =========================================================
-   REVIEWS SYSTEM
-   ========================================================= */
+/* REVIEWS SYSTEM */
 const reviewsGrid = document.getElementById("reviews-grid");
 let sessionUser = null;
 let allReviews = [];
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function stars(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
-function avatarUrl(r) {
-  if (!r.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png";
-  return "https://cdn.discordapp.com/avatars/" + r.userId + "/" + r.avatar + ".png?size=64";
-}
+function avatarUrl(r) { if (!r.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png"; return "https://cdn.discordapp.com/avatars/" + r.userId + "/" + r.avatar + ".png?size=64"; }
+
 function reviewCard(r) {
   return `
     <article class="review">
