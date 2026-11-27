@@ -345,8 +345,9 @@ const CONFIG = {
   discordServerIcon: "assets/server-icon.png",
 
   tracks: [
-    { title: "Aku Dah Lupa", artist: "Mikky, Zia", cover: "assets/music/cover1.jpg", src: "assets/music/song1.mp3" },
-    { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii", cover: "assets/music/cover2.jpg", src: "assets/music/song2.mp3" }
+    { title: "Aku Dah Lupa", artist: "Zedd, Foxes", cover: "assets/music/cover1.jpg", src: "assets/music/song1.mp3" },
+    { title: "Aku Dah Lupa", artist: "Mikky, Zia", cover: "assets/music/cover2.jpg", src: "assets/music/song2.mp3" },
+    { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii", cover: "assets/music/cover3.jpg", src: "assets/music/song3.mp3" }
   ],
 
   work: [
@@ -427,7 +428,18 @@ function fmt(s) {
   const m = Math.floor(s / 60), ss = Math.floor(s % 60);
   return m + ":" + String(ss).padStart(2, "0");
 }
-loadTrack(0, false);
+loadTrack(0, true); // try to autoplay immediately
+
+// Browser fallback: start music on first click/keypress
+function startMusic() {
+  if (audio.paused) audio.play().catch(() => {});
+  document.removeEventListener('click', startMusic);
+  document.removeEventListener('keydown', startMusic);
+  document.removeEventListener('touchstart', startMusic);
+}
+document.addEventListener('click', startMusic);
+document.addEventListener('keydown', startMusic);
+document.addEventListener('touchstart', startMusic);
 
 /* =========================================================
    DISCORD SERVER SYNC
