@@ -10,8 +10,44 @@
 <!-- Satoshi Font -->
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=37" />
+<style>
+  /* Splash screen — click anywhere to enter + start music */
+  .splash-screen {
+    position: fixed;
+    inset: 0;
+    background: #0a0a0a;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.6s ease;
+    cursor: pointer;
+  }
+  .splash-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .splash-text {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    animation: pulseText 2s ease-in-out infinite;
+  }
+  @keyframes pulseText {
+    0%, 100% { opacity: 0.4; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+</style>
 </head>
 <body>
+
+<!-- ============ SPLASH SCREEN ============ -->
+<div class="splash-screen" id="splashScreen">
+  <div class="splash-text">Click anywhere to enter</div>
+</div>
 
 <div class="wrap main-wrap">
 
@@ -345,7 +381,7 @@ const CONFIG = {
   discordServerIcon: "assets/server-icon.png",
 
   tracks: [
-    { title: "Aku Dah Lupa", artist: "Zedd, Foxes", cover: "assets/music/cover1.jpg", src: "assets/music/song1.mp3" },
+    { title: "Clarity (VALORANT x BUNT. Remix)", artist: "Zedd, Foxes", cover: "assets/music/cover1.jpg", src: "assets/music/song1.mp3" },
     { title: "Aku Dah Lupa", artist: "Mikky, Zia", cover: "assets/music/cover2.jpg", src: "assets/music/song2.mp3" },
     { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii", cover: "assets/music/cover3.jpg", src: "assets/music/song3.mp3" }
   ],
@@ -428,18 +464,33 @@ function fmt(s) {
   const m = Math.floor(s / 60), ss = Math.floor(s % 60);
   return m + ":" + String(ss).padStart(2, "0");
 }
-loadTrack(0, true); // try to autoplay immediately
 
-// Browser fallback: start music on first click/keypress
-function startMusic() {
-  if (audio.paused) audio.play().catch(() => {});
-  document.removeEventListener('click', startMusic);
-  document.removeEventListener('keydown', startMusic);
-  document.removeEventListener('touchstart', startMusic);
+// Load first track but do NOT autoplay yet
+loadTrack(0, false);
+
+/* =========================================================
+   SPLASH SCREEN → START MUSIC ON ENTER
+   ========================================================= */
+const splashScreen = document.getElementById("splashScreen");
+let hasEntered = false;
+
+function enterSite() {
+  if (hasEntered) return;
+  hasEntered = true;
+
+  // This click counts as user interaction, so browsers allow audio to start
+  audio.play().catch(err => console.log("Audio blocked:", err));
+
+  // Fade out splash
+  splashScreen.classList.add("fade-out");
+  setTimeout(() => {
+    splashScreen.style.display = "none";
+  }, 600);
 }
-document.addEventListener('click', startMusic);
-document.addEventListener('keydown', startMusic);
-document.addEventListener('touchstart', startMusic);
+
+splashScreen.addEventListener("click", enterSite);
+document.addEventListener("keydown", enterSite, { once: true });
+document.addEventListener("touchstart", enterSite, { once: true });
 
 /* =========================================================
    DISCORD SERVER SYNC
