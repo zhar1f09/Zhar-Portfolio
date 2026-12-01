@@ -88,12 +88,7 @@ button.ghost:hover{background:#232323}
 </div>
 
 <script>
-// ============================================
-// 🔒 CHANGE THIS TO YOUR SECRET PASSWORD
-// ============================================
-const ADMIN_PASSWORD = "nds123456"
-// ============================================
-
+// NO HARDCODED PASSWORDS HERE!
 const API = "/api/admin/reviews";
 const SETTINGS_API = "/api/admin/settings";
 let token = sessionStorage.getItem("adminToken") || "";
@@ -292,23 +287,18 @@ document.getElementById("login-btn").addEventListener("click", async () => {
     return; 
   }
   
-  // Check against hardcoded password
-  if (enteredPassword !== ADMIN_PASSWORD) {
-    loginError.textContent = "Incorrect password.";
-    tokenInput.value = "";
-    return;
-  }
-  
-  // Set token to the password (or any value since we're using client-side check)
+  // Set token, and let the API verify it via fetchReviews()
   token = enteredPassword;
-  sessionStorage.setItem("adminToken", token);
   loginError.textContent = "";
   
   try {
-    await load();
+    await load(); // This will throw "Unauthorized" if the API rejects the token
+    sessionStorage.setItem("adminToken", token); // Save only if it works
     showMain();
   } catch (e) {
-    loginError.textContent = "Failed to load data. Check your connection.";
+    loginError.textContent = "Incorrect password or API error.";
+    token = "";
+    tokenInput.value = "";
   }
 });
 
@@ -323,14 +313,11 @@ document.getElementById("refresh-btn").addEventListener("click", load);
 
 // Auto-login if session exists
 if (token) {
-  // Verify it matches our password
-  if (token === ADMIN_PASSWORD) {
-    load().then(showMain).catch(() => showLogin());
-  } else {
+  load().then(showMain).catch(() => {
     sessionStorage.removeItem("adminToken");
     token = "";
     showLogin();
-  }
+  });
 } else {
   showLogin();
 }
