@@ -8,6 +8,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0a0a0a;color:#e8e8e8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh;padding:2rem 1.25rem}
 .wrap{max-width:1100px;margin:0 auto}
+
+/* Top Nav */
+.top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.btn-back { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.05); color: #fff; padding: 0.6rem 1.2rem; border-radius: 99px; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); transition: 0.2s; }
+.btn-back:hover { background: rgba(255,255,255,0.1); }
+.mini-music { display: flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 99px; padding: 0.4rem 1rem; }
+.mini-music button { background: none; border: none; color: #fff; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; }
+
 h1{font-size:1.5rem;margin-bottom:.35rem;font-weight:700}
 .sub{color:#777;font-size:.9rem;margin-bottom:2rem}
 .card{background:#141414;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.25rem 1.4rem;margin-bottom:1rem}
@@ -47,6 +55,18 @@ button.ghost:hover{background:#232323}
 <body>
 <div class="wrap">
 
+  <!-- TOP NAV -->
+  <div class="top-nav">
+    <a href="/" class="btn-back">← Back to Site</a>
+    <div class="mini-music">
+      <span style="font-size:0.8rem; color:#999; margin-right:0.5rem;">Music</span>
+      <button id="mini-play">⏸</button>
+    </div>
+  </div>
+
+  <!-- Hidden Audio for Follow Feature -->
+  <audio id="bg-audio" loop></audio>
+
   <!-- Login -->
   <div id="login-view" class="card login">
     <h1>Backend</h1>
@@ -59,7 +79,6 @@ button.ghost:hover{background:#232323}
 
   <!-- Main View -->
   <div id="main-view" style="display:none">
-    
     <div class="toolbar">
       <div>
         <h1>Reviews</h1>
@@ -80,6 +99,60 @@ button.ghost:hover{background:#232323}
 </div>
 
 <script>
+// --- MUSIC FOLLOW LOGIC ---
+const audio = document.getElementById("bg-audio");
+const playBtn = document.getElementById("mini-play");
+
+// Load track from sessionStorage
+const savedTrack = sessionStorage.getItem("musicTrack");
+const savedTime = sessionStorage.getItem("musicTime");
+const savedLoop = sessionStorage.getItem("loopMusic") === "true";
+const savedVolume = localStorage.getItem("musicVolume");
+
+if (savedTrack !== null && savedTime !== null) {
+  // We need the track list to get the correct src
+  const tracks = [
+    { src: "music/song1.mp3" },
+    { src: "music/song2.mp3" },
+    { src: "music/song3.mp3" }
+  ];
+  const tIdx = parseInt(savedTrack);
+  if (tracks[tIdx]) {
+    audio.src = tracks[tIdx].src;
+    audio.currentTime = parseFloat(savedTime);
+    audio.loop = savedLoop;
+    if (savedVolume !== null) audio.volume = parseFloat(savedVolume);
+    
+    // Try to play if it was playing on the other page
+    if (sessionStorage.getItem("isPlaying") === "true") {
+      audio.play().catch(()=>{});
+      playBtn.textContent = "⏸";
+    } else {
+      playBtn.textContent = "▶";
+    }
+  }
+}
+
+// Update time in sessionStorage so it keeps syncing
+setInterval(() => {
+  if (!audio.paused) {
+    sessionStorage.setItem("musicTime", audio.currentTime);
+  }
+}, 1000);
+
+playBtn.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play().catch(()=>{});
+    playBtn.textContent = "⏸";
+    sessionStorage.setItem("isPlaying", "true");
+  } else {
+    audio.pause();
+    playBtn.textContent = "▶";
+    sessionStorage.setItem("isPlaying", "false");
+  }
+});
+// --------------------------
+
 const API = "/api/admin/reviews";
 let token = sessionStorage.getItem("adminToken") || "";
 
@@ -145,7 +218,6 @@ function startEdit(el) {
   const currentText = textEl.textContent;
   const currentStars = (starsEl.textContent.match(/★/g) || []).length;
   
-  // Get current data
   const metaText = el.querySelector(".meta").textContent;
   const currentClient = metaText.split(" · ")[0] || "Client - Nocturne Designs";
   const currentDate = new Date(el.querySelector(".meta").textContent.replace("Posted ", "").split(" · ")[0]);

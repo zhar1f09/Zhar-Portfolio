@@ -472,6 +472,11 @@ function loadTrack(i, autoplay = false) {
 audio.addEventListener("timeupdate", () => {
   const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
   mpFill.style.width = p + "%";
+  
+  // SAVE FOR MUSIC FOLLOW
+  sessionStorage.setItem("musicTime", audio.currentTime);
+  sessionStorage.setItem("musicTrack", trackIdx);
+  sessionStorage.setItem("isPlaying", !audio.paused);
 });
 
 audio.addEventListener("ended", () => {
@@ -552,8 +557,29 @@ async function loadSettings() {
   volSlider.value = audio.volume;
 }
 
-loadTrack(0, false);
+// Resume from sessionStorage if it exists
+const savedTrack = sessionStorage.getItem("musicTrack");
+const savedTime = sessionStorage.getItem("musicTime");
+
+if (savedTrack !== null) {
+  trackIdx = parseInt(savedTrack);
+  loadTrack(trackIdx, false);
+  
+  if (savedTime) {
+    // Wait for audio to load before skipping to the time
+    audio.addEventListener('loadedmetadata', () => {
+      audio.currentTime = parseFloat(savedTime);
+    }, { once: true });
+  }
+} else {
+  loadTrack(0, false);
+}
+
 loadSettings();
+
+// Update isPlaying state on the fly
+audio.addEventListener('play', () => sessionStorage.setItem("isPlaying", "true"));
+audio.addEventListener('pause', () => sessionStorage.setItem("isPlaying", "false"));
 
 /* SPLASH SCREEN & ENTER */
 const splashScreen = document.getElementById("splashScreen");
