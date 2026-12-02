@@ -28,52 +28,78 @@
     50% { opacity: 1; transform: scale(1); }
   }
 
-  /* NEW BOTTOM-RIGHT MUSIC PLAYER (Aerii Style) */
+  /* --- NEW COMPACT MUSIC PLAYER --- */
   .mp {
     position: fixed; bottom: 24px; right: 24px;
-    display: flex; align-items: center; gap: 16px;
-    background: rgba(18, 18, 18, 0.75);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px; padding: 12px 20px;
-    z-index: 1000; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(25, 25, 25, 0.85);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px; padding: 8px 16px 8px 12px;
+    z-index: 1000; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     font-family: 'Satoshi', sans-serif;
   }
-  .mp__controls { display: flex; gap: 8px; align-items: center; }
+
+  .mp__controls { display: flex; gap: 4px; align-items: center; }
+  
   .mp__btn {
-    width: 36px; height: 36px; border-radius: 50%;
+    width: 32px; height: 32px; border-radius: 50%;
     display: grid; place-items: center;
-    background: rgba(255, 255, 255, 0.05); color: #fff;
-    border: none; cursor: pointer; transition: background 0.2s, transform 0.1s;
+    background: transparent; color: rgba(255, 255, 255, 0.7);
+    border: none; cursor: pointer; transition: color 0.2s, transform 0.1s;
   }
-  .mp__btn:hover { background: rgba(255, 255, 255, 0.15); }
-  .mp__btn:active { transform: scale(0.95); }
-  .mp__btn svg { width: 16px; height: 16px; fill: currentColor; }
-  .mp__btn--play { width: 44px; height: 44px; background: #fff; color: #000; }
-  .mp__btn--play:hover { background: #e0e0e0; }
-  .mp__btn--play svg { width: 20px; height: 20px; }
-  .mp__now { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
-  .mp__cover { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: #1a1a1a; }
-  .mp__meta { display: flex; flex-direction: column; min-width: 100px; }
-  .mp__title { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mp__artist { font-size: 11px; color: #9ca3af; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mp__eq { display: flex; align-items: flex-end; gap: 3px; height: 16px; margin: 0 8px; }
-  .mp__eq span { width: 3px; background: #41a7f5; border-radius: 2px; animation: eq 1s ease-in-out infinite alternate; }
-  .mp__eq span:nth-child(1) { height: 40%; animation-delay: 0s; }
+  .mp__btn:hover { color: #fff; transform: scale(1.05); }
+  .mp__btn svg { width: 18px; height: 18px; fill: currentColor; }
+  
+  .mp__btn--play { width: 36px; height: 36px; }
+  .mp__btn--play svg { width: 22px; height: 22px; margin-left: 2px; }
+  
+  /* Now Playing Card */
+  .mp__now {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px; padding: 6px 14px;
+    position: relative; overflow: hidden;
+    min-width: 170px; max-width: 220px;
+    margin: 0 8px; border: 1px solid rgba(255,255,255,0.03);
+  }
+  
+  .mp__cover { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+  .mp__meta { display: flex; flex-direction: column; flex: 1; min-width: 0; padding-bottom: 2px; }
+  .mp__title { font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp__artist { font-size: 10px; color: rgba(255, 255, 255, 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  
+  /* Equalizer */
+  .mp__eq { display: flex; align-items: center; gap: 2px; height: 12px; margin-left: auto; padding-left: 8px; }
+  .mp__eq span { width: 2px; background: #fff; border-radius: 1px; animation: eq 1s ease-in-out infinite alternate; opacity: 0.8; }
+  .mp__eq span:nth-child(1) { height: 30%; animation-delay: 0s; }
   .mp__eq span:nth-child(2) { height: 100%; animation-delay: 0.2s; }
-  .mp__eq span:nth-child(3) { height: 60%; animation-delay: 0.4s; }
+  .mp__eq span:nth-child(3) { height: 50%; animation-delay: 0.4s; }
   .mp__eq span:nth-child(4) { height: 80%; animation-delay: 0.6s; }
   @keyframes eq { 0% { height: 20%; } 100% { height: 100%; } }
-  .mp.paused .mp__eq span { animation-play-state: paused; height: 20%; }
-  .mp__progress { width: 120px; height: 4px; background: rgba(255, 255, 255, 0.15); border-radius: 4px; cursor: pointer; overflow: hidden; }
-  .mp__progress-fill { width: 0%; height: 100%; background: #fff; border-radius: 4px; transition: width 0.1s linear; }
-  .mp__volume-wrap { display: flex; align-items: center; gap: 8px; }
-  .mp__vol-slider { width: 60px; height: 4px; accent-color: #fff; cursor: pointer; }
-  
+  .mp.paused .mp__eq span { animation-play-state: paused; height: 20%; opacity: 0.3; }
+
+  /* Progress Bar inside card */
+  .mp__progress {
+    position: absolute; bottom: 0; left: 12px; right: 12px; height: 2px;
+    background: rgba(255, 255, 255, 0.1); cursor: pointer;
+  }
+  .mp__progress-fill { width: 0%; height: 100%; background: #fff; border-radius: 2px; transition: width 0.1s linear; }
+
+  /* Hover Volume Slider */
+  .mp__volume-wrap { display: flex; align-items: center; }
+  .mp__vol-slider {
+    width: 0; opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    accent-color: #fff; cursor: pointer; height: 4px; margin-left: 0;
+  }
+  .mp__volume-wrap:hover .mp__vol-slider {
+    width: 60px; opacity: 1; margin-left: 8px;
+  }
+
   @media (max-width: 768px) {
-    .mp { bottom: 12px; right: 12px; left: 12px; padding: 10px 14px; gap: 10px; }
-    .mp__progress { width: 60px; }
-    .mp__vol-slider { display: none; }
+    .mp { bottom: 12px; right: 12px; left: 12px; padding: 8px; gap: 4px; justify-content: space-between; }
+    .mp__now { flex: 1; min-width: 0; margin: 0 4px; }
+    .mp__vol-slider { display: none; } /* Keep mobile clean, use mute button */
   }
 </style>
 </head>
@@ -106,7 +132,7 @@
         </div>
       </div>
 
-      <!-- Discord Widget Only (Music moved to bottom right) -->
+      <!-- Discord Widget Only -->
       <div class="hero-widgets">
         <a class="discord-widget" id="discord-widget" href="#" target="_blank" rel="noreferrer">
           <img id="server-icon" src="" alt="" />
@@ -269,7 +295,7 @@
   <a class="backend-link" href="/backend.html">backend</a>
 </footer>
 
-<!-- NEW BOTTOM RIGHT MUSIC PLAYER -->
+<!-- NEW COMPACT MUSIC PLAYER -->
 <div class="mp paused" id="music-player">
   <audio id="mp-audio" preload="metadata"></audio>
   
@@ -376,11 +402,14 @@ const CONFIG = {
   discordServerName: "Nocturne Designs",
   discordServerMembers: "161",
   discordServerIcon: "assets/server-icon.png",
+  
+  // UPDATED FILE TREE FOR MUSIC
   tracks: [
-    { title: "Clarity (VALORANT x BUNT. Remix)", artist: "Zedd, Foxes", cover: "assets/music/cover1.jpg", src: "assets/music/song1.mp3" },
-    { title: "Aku Dah Lupa", artist: "Mikky, Zia", cover: "assets/music/cover2.jpg", src: "assets/music/song2.mp3" },
-    { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii", cover: "assets/music/cover3.jpg", src: "assets/music/song3.mp3" }
+    { title: "Clarity (VALORANT x BUNT. Remix)", artist: "Zedd, Foxes", cover: "music/cover1.jpg", src: "music/song1.mp3" },
+    { title: "Aku Dah Lupa", artist: "Mikky, Zia", cover: "music/cover2.jpg", src: "music/song2.mp3" },
+    { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii", cover: "music/cover3.jpg", src: "music/song3.mp3" }
   ],
+  
   work: [
     { id: "graphics", title: "Graphics Design", tags: ["Photoshop", "Branding"], cover: "assets/Graphics1.png", images: ["assets/Graphics2.png", "assets/Graphics3.png", "assets/Graphics4.png", "assets/Graphics5.png", "assets/Graphics6.png"] },
     { id: "clothing", title: "Clothing Design", tags: ["Apparel", "Roblox"], cover: "assets/Clothings1.png", images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"] },
@@ -418,7 +447,6 @@ const audio = document.getElementById("mp-audio");
 const mpPlay = document.getElementById("mp-play");
 const iconPlay = mpPlay.querySelector('.mp__icon-play');
 const iconPause = mpPlay.querySelector('.mp__icon-pause');
-const mpEq = document.querySelector('.mp__eq');
 const mpProgress = document.getElementById("mp-progress");
 const mpFill = document.getElementById("mp-fill");
 const mpVolumeBtn = document.getElementById("mp-volume");
