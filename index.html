@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.png" type="image/png" />
 <!-- Satoshi Font -->
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=37" />
+<link rel="stylesheet" href="styles.css?v=38" />
 <style>
   /* Splash screen */
   .splash-screen {
@@ -403,7 +403,6 @@ const CONFIG = {
   discordServerMembers: "161",
   discordServerIcon: "assets/server-icon.png",
   
-  // UPDATED FILE TREE FOR MUSIC
   tracks: [
     { title: "Clarity (VALORANT x BUNT. Remix)", artist: "Zedd, Foxes", cover: "music/cover1.jpg", src: "music/song1.mp3" },
     { title: "Aku Dah Lupa", artist: "Mikky, Zia", cover: "music/cover2.jpg", src: "music/song2.mp3" },
@@ -675,8 +674,14 @@ syncWithRoblox(); setInterval(syncWithRoblox, 60000);
 const workRoot = document.getElementById("work-root");
 workRoot.innerHTML = CONFIG.work.map(c => `
   <button class="project-card" data-cat="${c.id}">
-    <div class="project-cover-wrap"><img src="${c.cover}" alt="${c.title}"></div>
-    <div class="project-card-info"><h3>${c.title}</h3><p>${c.tags.join(" · ")}</p></div>
+    <div class="project-cover-wrap">
+      <img src="${c.cover}" alt="${c.title}">
+      <div class="project-gradient-overlay"></div>
+      <div class="project-count-badge">${c.images.length} Items</div>
+    </div>
+    <div class="project-card-info">
+      <h3>${c.title}</h3>
+    </div>
   </button>
 `).join("");
 
