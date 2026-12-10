@@ -1,8 +1,7 @@
 // ── CONFIG ──
 const DISCORD_ID = "1039160061689352294";
 
-// 1. ALL images for the 3-box randomizer on the home page.
-// ONLY put the actual work images here (remove the *1.png title cards)
+// ONLY put the actual work images here (no title cards)
 const ALL_IMAGES = [
   "assets/Clothings2.png", 
   "assets/Clothings3.png",
@@ -15,44 +14,35 @@ const ALL_IMAGES = [
   "assets/Modeling2.png"
 ];
 
-// 2. The categories for work.html (These KEEP the *1.png files as covers)
+// Categories for work.html
 const WORK_DATA = [
   {
     id: "clothing",
     name: "Clothing",
-    cover: "assets/Clothings1.png", // This is the title card for the category
-    images: [
-      "assets/Clothings2.png", 
-      "assets/Clothings3.png", 
-      "assets/Clothings4.png"
-    ]
+    desc: "Custom uniforms, shirts and full clothing sets.",
+    cover: "assets/Clothings1.png", 
+    images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"]
   },
   {
     id: "graphics",
     name: "Graphics",
-    cover: "assets/Graphics1.png", // Title card
-    images: [
-      "assets/Graphics2.png", 
-      "assets/Graphics3.png", 
-      "assets/Graphics4.png", 
-      "assets/Graphics5.png"
-    ]
+    desc: "Banners, logos, and brand kits.",
+    cover: "assets/Graphics1.png", 
+    images: ["assets/Graphics2.png", "assets/Graphics3.png", "assets/Graphics4.png", "assets/Graphics5.png"]
   },
   {
     id: "development",
     name: "Development",
-    cover: "assets/Development1.png", // Title card
-    images: [
-      "assets/Development2.png"
-    ]
+    desc: "Custom bots, websites, and scripts.",
+    cover: "assets/Development1.png", 
+    images: ["assets/Development2.png"]
   },
   {
     id: "modeling",
     name: "3D Modeling",
-    cover: "assets/Modeling1.png", // Title card
-    images: [
-      "assets/Modeling2.png"
-    ]
+    desc: "Props, characters, and game assets.",
+    cover: "assets/Modeling1.png", 
+    images: ["assets/Modeling2.png"]
   }
 ];
 
@@ -101,7 +91,6 @@ setInterval(fetchLanyard, 30000);
 // ── HOME PAGE: 3-BOX GIF RANDOMIZER ──
 const boxes = document.querySelectorAll('.featured-box');
 if (boxes.length > 0) {
-  // Initialize all boxes with a random image
   boxes.forEach(box => {
     const cur = box.querySelector('.img-current');
     const nxt = box.querySelector('.img-next');
@@ -112,26 +101,19 @@ if (boxes.length > 0) {
     nxt.style.opacity = 0;
   });
 
-  // Function to change one random box at a time
   function changeRandomBox() {
     const box = boxes[Math.floor(Math.random() * boxes.length)];
     const cur = box.querySelector('.img-current');
     const nxt = box.querySelector('.img-next');
     
-    // Pick a new image that isn't the current one
     let newSrc = ALL_IMAGES[Math.floor(Math.random() * ALL_IMAGES.length)];
     while (newSrc === cur.src && ALL_IMAGES.length > 1) {
       newSrc = ALL_IMAGES[Math.floor(Math.random() * ALL_IMAGES.length)];
     }
 
-    // Set the hidden top image to the new picture
     nxt.src = newSrc;
-    
-    // Trigger the fade effect
     setTimeout(() => {
-      nxt.style.opacity = 1; // Fade in the new image over 1.5s
-      
-      // After fade completes, swap the base image and hide the top one again
+      nxt.style.opacity = 1; 
       setTimeout(() => {
         cur.src = newSrc;
         nxt.style.opacity = 0;
@@ -139,11 +121,10 @@ if (boxes.length > 0) {
     }, 50);
   }
 
-  // Change a random box every 2.5 seconds
   setInterval(changeRandomBox, 2500); 
 }
 
-// ── WORK PAGE: CATEGORY SYSTEM & LIGHTBOX ──
+// ── WORK PAGE: CATEGORY SYSTEM ──
 const categoryGrid = document.getElementById('categoryGrid');
 let activeProject = null;
 let activeIndex = 0;
@@ -153,10 +134,11 @@ if (categoryGrid) {
     <div class="category-card" data-id="${cat.id}">
       <div class="category-visual">
         <img src="${cat.cover}" alt="${cat.name}">
+        <div class="category-arrow">→</div>
       </div>
       <div class="category-info">
         <h3>${cat.name}</h3>
-        <span class="work-arrow">→</span>
+        <p class="category-desc">${cat.desc}</p>
       </div>
     </div>
   `).join("");
