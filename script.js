@@ -1,25 +1,27 @@
 // ── CONFIG ──
 const DISCORD_ID = "1039160061689352294";
 
-// 1. ALL images for the 3-box randomizer on the home page
-// Make sure all these files actually exist in your assets folder!
+// 1. ALL images for the 3-box randomizer on the home page.
+// ONLY put the actual work images here (remove the *1.png title cards)
 const ALL_IMAGES = [
-  "assets/Clothings1.png",
-  "assets/Graphics1.png",
-  "assets/Development1.png",
-  "assets/Modeling1.png",
   "assets/Clothings2.png", 
-  "assets/Graphics2.png"
+  "assets/Clothings3.png",
+  "assets/Clothings4.png",
+  "assets/Graphics2.png",
+  "assets/Graphics3.png",
+  "assets/Graphics4.png",
+  "assets/Graphics5.png",
+  "assets/Development2.png",
+  "assets/Modeling2.png"
 ];
 
-// 2. The categories for work.html
+// 2. The categories for work.html (These KEEP the *1.png files as covers)
 const WORK_DATA = [
   {
     id: "clothing",
     name: "Clothing",
-    cover: "assets/Clothings1.png", // Main image shown on the category card
+    cover: "assets/Clothings1.png", // This is the title card for the category
     images: [
-      "assets/Clothings1.png", 
       "assets/Clothings2.png", 
       "assets/Clothings3.png", 
       "assets/Clothings4.png"
@@ -28,9 +30,8 @@ const WORK_DATA = [
   {
     id: "graphics",
     name: "Graphics",
-    cover: "assets/Graphics1.png",
+    cover: "assets/Graphics1.png", // Title card
     images: [
-      "assets/Graphics1.png",
       "assets/Graphics2.png", 
       "assets/Graphics3.png", 
       "assets/Graphics4.png", 
@@ -40,18 +41,16 @@ const WORK_DATA = [
   {
     id: "development",
     name: "Development",
-    cover: "assets/Development1.png",
+    cover: "assets/Development1.png", // Title card
     images: [
-      "assets/Development1.png",
       "assets/Development2.png"
     ]
   },
   {
     id: "modeling",
     name: "3D Modeling",
-    cover: "assets/Modeling1.png",
+    cover: "assets/Modeling1.png", // Title card
     images: [
-      "assets/Modeling1.png",
       "assets/Modeling2.png"
     ]
   }
