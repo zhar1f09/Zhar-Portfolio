@@ -166,14 +166,16 @@ h1, h2, h3 { line-height: 1.2; }
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
 }
-/* Image Crossfade logic */
+/* Image Crossfade logic for GIF effect */
 .featured-box img {
   position: absolute; inset: 0;
   width: 100%; height: 100%; object-fit: cover;
-  transition: opacity 1.5s ease-in-out; /* Smooth GIF effect */
+  transition: opacity 1.5s ease-in-out; 
 }
-.featured-box .img-next { opacity: 0; z-index: 1; }
+.featured-box .img-current { z-index: 0; opacity: 1; }
+.featured-box .img-next { z-index: 1; opacity: 0; }
 
 /* ── WORK PAGE (Category Cards) ── */
 .work-grid {
@@ -194,7 +196,7 @@ h1, h2, h3 { line-height: 1.2; }
 .category-card:hover .category-visual img { transform: scale(1.05); }
 .category-info { padding: 16px; display: flex; justify-content: space-between; align-items: center; }
 .category-info h3 { font-size: 18px; color: var(--text); }
-.work-arrow { color: var(--accent); font-weight: 700; }
+.work-arrow { color: var(--accent); font-weight: 700; font-size: 20px; }
 
 /* ── LIGHTBOX MODAL ── */
 .modal {
@@ -226,7 +228,7 @@ h1, h2, h3 { line-height: 1.2; }
   position: absolute; top: -50px; right: 0;
   width: 44px; height: 44px; border-radius: 50%;
   background: var(--surface); border: 1px solid var(--border);
-  color: var(--text); font-size: 18px;
+  color: var(--text); font-size: 18px; cursor: pointer;
 }
 
 /* ── MUSIC PLAYER ── */
@@ -281,11 +283,11 @@ h1, h2, h3 { line-height: 1.2; }
 }
 
 @media (max-width: 768px) {
-  .navbar { flex-wrap: wrap; justify-content: center; }
-  .nav-links { display: none; } /* You can add a mobile menu later if needed */
+  .navbar { flex-wrap: wrap; justify-content: center; padding: 12px; }
+  .nav-links { display: none; } 
   .hero-avatar { left: 16px; width: 90px; opacity: .8; }
   .profile { flex-direction: column; align-items: flex-start; }
-  .mp { bottom: 12px; right: 12px; left: 12px; }
+  .mp { bottom: 12px; right: 12px; left: 12px; justify-content: space-between; }
 }
 
 @media (max-width: 600px) {

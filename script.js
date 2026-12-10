@@ -1,31 +1,59 @@
 // ── CONFIG ──
 const DISCORD_ID = "1039160061689352294";
 
-// All images for the 3-box randomizer on the home page
+// 1. ALL images for the 3-box randomizer on the home page
+// Make sure all these files actually exist in your assets folder!
 const ALL_IMAGES = [
-  "assets/Graphics2.png", "assets/Graphics3.png", "assets/Graphics4.png",
-  "assets/Clothings2.png", "assets/Clothings3.png", "assets/Development2.png"
+  "assets/Clothings1.png",
+  "assets/Graphics1.png",
+  "assets/Development1.png",
+  "assets/Modeling1.png",
+  "assets/Clothings2.png", 
+  "assets/Graphics2.png"
 ];
 
-// The categories for work.html
+// 2. The categories for work.html
 const WORK_DATA = [
   {
     id: "clothing",
     name: "Clothing",
-    cover: "assets/Clothings2.png", // The main image shown on the category card
-    images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"]
+    cover: "assets/Clothings1.png", // Main image shown on the category card
+    images: [
+      "assets/Clothings1.png", 
+      "assets/Clothings2.png", 
+      "assets/Clothings3.png", 
+      "assets/Clothings4.png"
+    ]
   },
   {
     id: "graphics",
     name: "Graphics",
-    cover: "assets/Graphics2.png",
-    images: ["assets/Graphics2.png", "assets/Graphics3.png", "assets/Graphics4.png", "assets/Graphics5.png"]
+    cover: "assets/Graphics1.png",
+    images: [
+      "assets/Graphics1.png",
+      "assets/Graphics2.png", 
+      "assets/Graphics3.png", 
+      "assets/Graphics4.png", 
+      "assets/Graphics5.png"
+    ]
   },
   {
     id: "development",
     name: "Development",
-    cover: "assets/Development2.png",
-    images: ["assets/Development2.png"]
+    cover: "assets/Development1.png",
+    images: [
+      "assets/Development1.png",
+      "assets/Development2.png"
+    ]
+  },
+  {
+    id: "modeling",
+    name: "3D Modeling",
+    cover: "assets/Modeling1.png",
+    images: [
+      "assets/Modeling1.png",
+      "assets/Modeling2.png"
+    ]
   }
 ];
 
@@ -74,12 +102,14 @@ setInterval(fetchLanyard, 30000);
 // ── HOME PAGE: 3-BOX GIF RANDOMIZER ──
 const boxes = document.querySelectorAll('.featured-box');
 if (boxes.length > 0) {
-  // Initialize all boxes
+  // Initialize all boxes with a random image
   boxes.forEach(box => {
     const cur = box.querySelector('.img-current');
     const nxt = box.querySelector('.img-next');
-    cur.src = ALL_IMAGES[Math.floor(Math.random() * ALL_IMAGES.length)];
-    nxt.src = cur.src;
+    const randomImg = ALL_IMAGES[Math.floor(Math.random() * ALL_IMAGES.length)];
+    
+    cur.src = randomImg;
+    nxt.src = randomImg;
     nxt.style.opacity = 0;
   });
 
@@ -89,28 +119,29 @@ if (boxes.length > 0) {
     const cur = box.querySelector('.img-current');
     const nxt = box.querySelector('.img-next');
     
-    // Pick a new image
+    // Pick a new image that isn't the current one
     let newSrc = ALL_IMAGES[Math.floor(Math.random() * ALL_IMAGES.length)];
     while (newSrc === cur.src && ALL_IMAGES.length > 1) {
       newSrc = ALL_IMAGES[Math.floor(Math.random() * ALL_IMAGES.length)];
     }
 
-    // Load into the hidden img-next
+    // Set the hidden top image to the new picture
     nxt.src = newSrc;
     
-    // Wait a tiny bit for browser to load, then crossfade
+    // Trigger the fade effect
     setTimeout(() => {
-      nxt.style.opacity = 1; // Fade in new image
+      nxt.style.opacity = 1; // Fade in the new image over 1.5s
       
-      // After fade is done (1.5s), swap them back
+      // After fade completes, swap the base image and hide the top one again
       setTimeout(() => {
         cur.src = newSrc;
-        nxt.style.opacity = 0; // Hide the next image so it's ready for next time
+        nxt.style.opacity = 0;
       }, 1500); 
     }, 50);
   }
 
-  setInterval(changeRandomBox, 2000); // Change a box every 2 seconds
+  // Change a random box every 2.5 seconds
+  setInterval(changeRandomBox, 2500); 
 }
 
 // ── WORK PAGE: CATEGORY SYSTEM & LIGHTBOX ──
