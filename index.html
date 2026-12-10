@@ -12,13 +12,12 @@
 </head>
 <body>
 
-  <!-- Background (optional, can be removed if you don't use fibers.js) -->
   <div id="bg-fibers" aria-hidden="true"></div>
 
-  <!-- 1. KADYN-STYLE GLASS NAVBAR -->
+  <!-- NAVBAR -->
   <nav class="navbar liquid-glass">
     <a href="#" class="nav-brand">
-      <img src="assets/avatar.png" alt="Zhar1f09">
+      <img id="nav-avatar" src="assets/avatar.png" alt="Zhar1f09">
       <span>zhar</span>
     </a>
 
@@ -35,7 +34,6 @@
       </a>
     </div>
 
-    <!-- Theme Toggle (Kadyn style) -->
     <div class="toggle-switch">
       <label class="switch-label">
         <input type="checkbox" class="checkbox" id="themeToggle">
@@ -44,22 +42,25 @@
     </div>
   </nav>
 
-  <!-- 2. OFFICIALWYATT-STYLE HERO BANNER -->
+  <!-- HERO -->
   <header class="hero">
     <div class="wrap hero-inner">
-      <!-- Banner image -->
       <div class="hero-art">
         <img class="hero-banner-img" src="assets/banner.png" alt="Banner">
-        <!-- Avatar moved to the LEFT -->
-        <img class="hero-avatar" src="assets/avatar.png" alt="Zhar1f09">
+        <!-- Avatar moved to the left -->
+        <img id="hero-avatar" class="hero-avatar" src="assets/avatar.png" alt="Zhar1f09">
       </div>
 
-      <!-- Profile block below banner -->
       <div class="profile">
         <div class="profile-main">
-          <img class="profile-avatar" src="assets/avatar.png" alt="Zhar1f09">
+          <!-- Lanyard will update this avatar and status dot -->
+          <div class="avatar-wrapper">
+            <img id="profile-avatar" class="profile-avatar" src="assets/avatar.png" alt="Zhar1f09">
+            <div class="status-dot" id="status-dot"></div>
+          </div>
           <div>
-            <h1>Zhar <span>1f09</span></h1>
+            <!-- CHANGED: All white, no span -->
+            <h1>Zhar1f09</h1>
             <p class="profile-copy">Custom designs for your next project.</p>
           </div>
         </div>
@@ -71,9 +72,23 @@
     </div>
   </header>
 
-  <!-- (Rest of your content: work, reviews, pricing, contact – add as needed) -->
+  <!-- WORK SECTION -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2>Projects I've built and shipped.</h2>
+        </div>
+      </div>
+      <div class="work-filters reveal delay-1" id="workFilters"></div>
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
 
-  <!-- 3. BOTTOM-RIGHT MUSIC PLAYER (cycles through tracks, no loop) -->
+  <!-- (Add reviews & contact sections later if you want) -->
+
+  <!-- MUSIC PLAYER -->
   <div class="mp" id="music-player">
     <audio id="mp-audio" preload="metadata"></audio>
     <div class="mp__controls">
@@ -94,6 +109,27 @@
     <div class="mp__volume-wrap">
       <button class="mp__btn" id="mp-volume" aria-label="Mute">🔊</button>
       <input type="range" id="mp-vol-slider" min="0" max="1" step="0.01" value="0.5" class="mp__vol-slider">
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL (for Work) -->
+  <div class="modal" id="lightbox">
+    <div class="modal-frame">
+      <div class="modal-body">
+        <button class="modal-close" id="modalClose">✕</button>
+        <img id="modalImage" alt="">
+      </div>
+      <div class="modal-caption">
+        <div>
+          <strong id="modalTitle">Project</strong>
+          <small id="modalSub" style="display:block; margin-top:4px;"></small>
+        </div>
+        <div class="modal-nav">
+          <button id="modalPrev">←</button>
+          <button id="modalNext">→</button>
+        </div>
+      </div>
+      <div class="thumbs" id="modalThumbs"></div>
     </div>
   </div>
 
