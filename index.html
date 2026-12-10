@@ -1,224 +1,245 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zhar1f09 — Portfolio</title>
-  <meta name="description" content="Self-made business owner and developer building impactful systems, meaningful brands, and ideas that inspire.">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhar1f09 — Custom Work</title>
+  <meta name="description" content="Zhar1f09 — custom liveries, clothing, and graphics for your server.">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
-  <!-- Styles -->
-  <link rel="stylesheet" href="styles.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Animated Background -->
+  <!-- Background Animation -->
   <div id="bg-fibers" aria-hidden="true"></div>
 
-  <!-- Promotional Banner -->
-  <div class="promo-banner" id="promoBanner">
-    <p>🔥 Summer Sale: 20% off all Graphic Design commissions this week! <a href="https://discord.gg/GHYsrwvaN7" target="_blank">Claim Now →</a></p>
-    <button class="promo-close" id="closePromo">✕</button>
-  </div>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="assets/avatar.webp" alt="Zhar1f09">
+        <span>Zhar1f09</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <label class="toggle-switch" aria-label="Toggle theme">
+          <span class="switch-label">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+          </span>
+        </label>
+        <a class="button" href="#contact">Get started ↗</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <!-- Glassy Navbar -->
-  <nav class="navbar liquid-glass">
-    <a href="#" class="nav-brand">
-      <img src="assets/avatar.png" alt="Zhar">
-      <span>zhar</span>
-    </a>
+  <main id="top">
 
-    <div class="nav-links">
-      <!-- Dropdown: Shop -->
-      <div class="dropdown">
-        <a href="#" class="nav-item">Shop ▾</a>
-        <div class="dropdown-menu">
-          <a href="#pricing">Products</a>
-          <a href="#promotion">Promotion Ads</a>
+    <!-- Hero Section -->
+    <div class="wrap hero">
+      <div class="hero-art">
+        <img class="hero-avatar" src="assets/avatar.webp" alt="Zhar1f09">
+        <div>
+          <p class="eyebrow">Custom work. Made with care.</p>
+          <h2>Zhar<span>Designs</span></h2>
+          <p class="hero-note"><span class="status-dot"></span> Available for commissions</p>
         </div>
       </div>
 
-      <!-- Tools -->
-      <a href="/tools/showcase" class="nav-item">Tools</a>
-
-      <!-- Dropdown: Services -->
-      <div class="dropdown">
-        <a href="#" class="nav-item">Services ▾</a>
-        <div class="dropdown-menu">
-          <a href="#reviews">Reviews</a>
-          <a href="https://discord.gg/GHYsrwvaN7" target="_blank">Discord</a>
-        </div>
-      </div>
-    </div>
-
-    <a href="https://discord.com/users/1039160061689352294" class="nav-contact-btn" target="_blank">
-      Contact
-    </a>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="header-text reveal">
-      <div class="small-header-text">
-        <p>Front-end developer & designer</p>
-      </div>
-      <h1 class="hero-title">Building brands<br>that stand out.</h1>
-      <p class="hero-desc">Self-made business owner and developer driven by dedication, vision, and consistency. Built everything from the ground up, turning ideas into reality.</p>
-      <div class="my-stack">
-        <p>My stack: HTML, CSS, JavaScript, Node.js, Figma, Blender, Roblox Studio.</p>
-      </div>
-      <div class="header-button">
-        <a href="#work" class="hero-btn">View My Work</a>
-        <a href="https://discord.com/users/1039160061689352294" class="hero-btn secondary" target="_blank">Get in Touch</a>
-      </div>
-    </div>
-
-    <!-- Terminal Animation -->
-    <div class="terminal-left-header reveal delay-2">
-      <div class="top-side">
-        <div class="red-circle"></div>
-        <div class="yellow-circle"></div>
-        <div class="green-circle"></div>
-        <p class="terminal-title">terminal</p>
-      </div>
-      <div class="main-side">
-        <div class="line"><span class="dollar">$</span>npm create zhar-portfolio</div>
-        <div class="green-line line-1">✓ index.html created...</div>
-        <div class="green-line line-1">✓ styles.css created...</div>
-        <div class="green-line line-1">✓ script.js created...</div>
-        <div class="green-line line-1">✓ Installing dependencies...</div>
-        <div class="green-line line-2">✓ Project ready!</div>
-        <div class="line"><span class="dollar">$</span>npm run deploy</div>
-        <div class="line"><span class="dollar">$</span>deploying to vercel...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quick Grid (Music, Discord, Stats) -->
-  <section class="quick-grid-section reveal delay-3">
-    <div class="quick-grid">
-      <!-- Music Player -->
-      <article class="music-card">
-        <div class="album-art"><img id="albumArt" alt="Album Art"></div>
-        <div class="music-content">
-          <div class="music-heading"><p class="quick-label">Now Playing</p></div>
-          <p class="music-track" id="musicTrack">Loading...</p>
-          <p class="music-artist" id="musicArtist">Please wait...</p>
-          <div class="music-controls">
-            <button class="music-button" id="musicPlay">▶</button>
-            <button class="music-button stop" id="musicStop">■</button>
-            <input class="volume-range" id="musicVolume" type="range" min="0" max="100" value="50">
+      <div class="profile">
+        <div class="profile-main">
+          <img class="profile-avatar" src="assets/avatar.webp" alt="Zhar1f09">
+          <div>
+            <h1>Zhar <span>1f09</span></h1>
+            <p>Custom liveries, clothing, and graphics for your server.</p>
           </div>
         </div>
-      </article>
-
-      <!-- Discord Card -->
-      <a href="https://discord.gg/GHYsrwvaN7" target="_blank" class="quick-card">
-        <div class="quick-icon">💬</div>
-        <div>
-          <p class="quick-label">Discord Server</p>
-          <strong>Nocturne Designs</strong>
-          <small>160+ Members</small>
-        </div>
-      </a>
-
-      <!-- Views Card -->
-      <div class="quick-card">
-        <div class="quick-icon">👁️</div>
-        <div>
-          <p class="quick-label">Portfolio Views</p>
-          <strong id="viewCount">0</strong>
-          <small>Total visits</small>
+        <div class="profile-actions">
+          <a class="button" href="#work">View work</a>
+          <a class="button secondary" href="#contact">Contact</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Projects / Work Section -->
-  <section id="work" class="work reveal">
-    <div class="selected-work">
-      <p>Selected Work</p>
-      <div class="small-text-selected-work">
-        <p>Click a category to view the gallery.</p>
-      </div>
-    </div>
-    
-    <div class="projects" id="projectGrid">
-      <!-- Generated by JS -->
-    </div>
-  </section>
+      <!-- Quick Grid (Music & Links) -->
+      <div class="quick-grid">
+        <!-- Music Card -->
+        <article class="music-card">
+          <div class="album-art"><img id="albumArt" alt="Album art"></div>
+          <div class="music-content">
+            <div class="music-head">
+              <p class="quick-label">Now playing</p>
+              <span class="status-dot"></span>
+            </div>
+            <p class="music-track" id="musicTrack">Loading...</p>
+            <p class="music-artist" id="musicArtist">Please wait...</p>
+            <input class="track-progress" id="musicProgress" type="range" min="0" max="0" value="0" disabled>
+            <div class="music-controls">
+              <button class="music-btn" id="musicPlay" aria-label="Play" disabled>▶</button>
+              <button class="music-btn stop" id="musicStop" aria-label="Stop" disabled>■</button>
+              <button class="music-btn stop" id="musicLoop" title="Loop: OFF">🔁</button>
+              <input class="volume-range" id="musicVolume" type="range" min="0" max="100" value="50" disabled>
+              <span class="volume-value" id="volumeValue">50</span>
+            </div>
+            <p class="music-status" id="musicStatus">Click play to start music.</p>
+          </div>
+        </article>
 
-  <!-- Reviews Section -->
-  <section id="reviews" class="about reveal">
-    <h1>Client Reviews</h1>
-    <div class="about-me-text">
-      <h2>What people say about working with me.</h2>
-    </div>
-    <div class="review-grid" id="reviewGrid">
-      <!-- Generated by JS -->
-    </div>
-  </section>
+        <!-- Link Card 1 -->
+        <a href="https://discord.gg/GHYsrwvaN7" target="_blank" class="quick-card">
+          <div class="quick-icon">↗</div>
+          <div>
+            <p class="quick-label">Have a project?</p>
+            <strong>Custom Orders</strong>
+            <small>Click here to start your order on Discord.</small>
+          </div>
+        </a>
 
-  <!-- Pricing Section -->
-  <section id="pricing" class="work reveal">
-    <div class="selected-work">
-      <p>Pricing</p>
-      <div class="small-text-selected-work">
-        <p>Simple, transparent rates for high-quality work.</p>
+        <!-- Link Card 2 -->
+        <a href="https://discord.gg/GHYsrwvaN7" target="_blank" class="quick-card">
+          <div class="quick-icon"><img src="assets/discord.webp" alt="Discord"></div>
+          <div>
+            <p class="quick-label">discord.gg/GHYsrwvaN7</p>
+            <strong>Nocturne Designs</strong>
+            <small>Join our Discord server</small>
+          </div>
+        </a>
       </div>
     </div>
-    <div class="price-grid">
-      <div class="price-card">
-        <h3>Graphics Design</h3>
-        <p>Logos, banners, thumbnails, and brand kits.</p>
-        <div class="price">100 R$</div>
-        <ul>
-          <li>Logo / Banner</li>
-          <li>Full brand kit (250 R$)</li>
-        </ul>
-        <a href="https://discord.com/users/1039160061689352294" class="hero-btn" target="_blank">Order Now</a>
+
+    <!-- Work Section -->
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Projects I've built and shipped.</h2>
+          </div>
+        </div>
+        <div class="work-filters reveal delay-1" id="workFilters"></div>
+        <div class="work-grid" id="workGrid"></div>
       </div>
-      <div class="price-card">
-        <h3>Clothing Design</h3>
-        <p>Full sets or single pieces for Roblox.</p>
-        <div class="price">75 R$</div>
-        <ul>
-          <li>Half Set (Pants OR Shirt)</li>
-          <li>Full Set (Pants + Shirt) - 135 R$</li>
-        </ul>
-        <a href="https://discord.com/users/1039160061689352294" class="hero-btn" target="_blank">Order Now</a>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="alt-section">
+      <div class="wrap">
+        <p class="eyebrow reveal">Pricing</p>
+        <h2 class="reveal delay-1">Simple, transparent pricing.</h2>
+        <p class="section-intro reveal delay-2">Pick a package or contact me for a fully custom quote. Prices shown in Robux.</p>
+        <div class="price-grid" style="margin-top:32px">
+          <div class="price-card reveal delay-1">
+            <span class="price-label">Single</span>
+            <div class="price-value">100 <small>R$</small></div>
+            <p>One logo, banner, or clothing piece.</p>
+            <ul>
+              <li>1 custom design</li>
+              <li>1 revision round</li>
+              <li>Delivered in 48h</li>
+            </ul>
+            <a class="button secondary" href="#contact">Order</a>
+          </div>
+          <div class="price-card featured reveal delay-2">
+            <span class="price-label">Bundle</span>
+            <div class="price-value">250 <small>R$</small></div>
+            <p>Full brand kit or clothing set.</p>
+            <ul>
+              <li>3 custom designs</li>
+              <li>2 revision rounds</li>
+              <li>Priority queue</li>
+              <li>Delivered in 3–5 days</li>
+            </ul>
+            <a class="button" href="#contact">Order bundle</a>
+          </div>
+          <div class="price-card reveal delay-3">
+            <span class="price-label">Custom</span>
+            <div class="price-value">Custom</div>
+            <p>Fully tailored to your server's needs.</p>
+            <ul>
+              <li>Any scope</li>
+              <li>Unlimited revisions</li>
+              <li>Direct line to the designer</li>
+            </ul>
+            <a class="button secondary" href="#contact">Get quote</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+      <div class="wrap">
+        <p class="eyebrow reveal">Client feedback</p>
+        <h2 class="reveal delay-1">Good work speaks for itself.</h2>
+        <p class="section-intro reveal delay-2">Reviews from real commissions I've completed.</p>
+        <div class="review-grid reveal delay-3" id="reviewGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta-panel reveal">
+          <div class="cta-panel-inner">
+            <p class="eyebrow">Your idea starts here</p>
+            <h2>Got something in mind?</h2>
+            <p>Reach out to discuss your project, check availability, and get a quote.</p>
+            <a class="button" href="https://discord.gg/GHYsrwvaN7" target="_blank" rel="noopener noreferrer">Contact me on Discord ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- Footer -->
-  <footer class="site-footer reveal">
+  <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© <span id="year"></span> Zhar1f09. All rights reserved.</span>
-      <a href="/backend.html" class="backend-link">Admin Login</a>
+      <div>
+        <a href="/backend.html" class="admin-link">Admin</a> &nbsp;·&nbsp;
+        <a href="#top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Project Gallery Modal -->
-  <div id="galleryModal" class="modal">
-    <div class="modal-backdrop" id="galleryBackdrop"></div>
-    <div class="modal-content gallery-content">
-      <button class="modal-close" id="galleryClose">✕</button>
-      <div class="gallery-header">
-        <h2 id="galleryTitle">Category</h2>
-        <span id="galleryCounter">1 / 6</span>
+  <!-- View Counter -->
+  <div class="view-counter" title="Total portfolio views">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span id="viewCount">0</span>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Project viewer">
+    <div class="modal-frame">
+      <div class="modal-body">
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+        <img id="modalImage" alt="">
       </div>
-      <div class="gallery-main">
-        <button class="gallery-nav prev" id="galleryPrev">❮</button>
-        <img id="galleryImage" src="" alt="Project Image">
-        <button class="gallery-nav next" id="galleryNext">❯</button>
+      <div class="modal-caption">
+        <div>
+          <strong id="modalTitle">Project</strong>
+          <small id="modalSub" style="display:block; margin-top:4px;"></small>
+        </div>
+        <div class="modal-nav">
+          <button id="modalPrev" aria-label="Previous">←</button>
+          <button id="modalNext" aria-label="Next">→</button>
+        </div>
       </div>
-      <div class="gallery-thumbs" id="galleryThumbs"></div>
+      <div class="thumbs" id="modalThumbs"></div>
     </div>
   </div>
 
