@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Zhar1f09</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="bg-fibers" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar liquid-glass">
+    <a href="index.html" class="nav-brand">
+      <img id="nav-avatar" src="assets/avatar.png" alt="Zhar1f09">
+      <span>zhar</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="work.html" class="nav-item">
+        <img src="assets/work.png" alt="Work" class="nav-icon">
+        <span>Work</span>
+      </a>
+      <a href="index.html#reviews" class="nav-item">
+        <span>Reviews</span>
+      </a>
+      <a href="index.html#contact" class="nav-contact-btn">
+        <span>Contact</span>
+      </a>
+    </div>
+
+    <div class="toggle-switch">
+      <label class="switch-label">
+        <input type="checkbox" class="checkbox" id="themeToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </nav>
+
+  <!-- FULL WORK GRID -->
+  <section id="work" style="padding-top: 60px;">
+    <div class="wrap">
+      <h2 class="featured-title" style="margin-bottom: 40px;">All Work</h2>
+      
+      <div class="work-grid" id="allWorkGrid">
+        <!-- JavaScript will inject all images here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC PLAYER -->
+  <div class="mp" id="music-player">
+    <audio id="mp-audio" preload="metadata"></audio>
+    <div class="mp__controls">
+      <button class="mp__btn" id="mp-prev" aria-label="Previous">⏮</button>
+      <button class="mp__btn mp__btn--play" id="mp-play" aria-label="Play">▶</button>
+      <button class="mp__btn" id="mp-next" aria-label="Next">⏭</button>
+    </div>
+    <div class="mp__now">
+      <img class="mp__cover" id="mp-cover" alt="">
+      <div class="mp__meta">
+        <span class="mp__title" id="mp-title">—</span>
+        <span class="mp__artist" id="mp-artist">—</span>
+      </div>
+      <div class="mp__progress" id="mp-progress">
+        <div class="mp__progress-fill" id="mp-fill"></div>
+      </div>
+    </div>
+    <div class="mp__volume-wrap">
+      <button class="mp__btn" id="mp-volume" aria-label="Mute">🔊</button>
+      <input type="range" id="mp-vol-slider" min="0" max="1" step="0.01" value="0.5" class="mp__vol-slider">
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal" id="lightbox">
+    <div class="modal-frame">
+      <div class="modal-body">
+        <button class="modal-close" id="modalClose">✕</button>
+        <img id="modalImage" alt="">
+      </div>
+      <div class="modal-caption">
+        <strong id="modalTitle">Project</strong>
+        <div class="modal-nav">
+          <button id="modalPrev">←</button>
+          <button id="modalNext">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

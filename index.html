@@ -16,13 +16,14 @@
 
   <!-- NAVBAR -->
   <nav class="navbar liquid-glass">
-    <a href="#" class="nav-brand">
+    <a href="index.html" class="nav-brand">
       <img id="nav-avatar" src="assets/avatar.png" alt="Zhar1f09">
       <span>zhar</span>
     </a>
 
     <div class="nav-links">
-      <a href="#work" class="nav-item">
+      <!-- Links to work.html now -->
+      <a href="work.html" class="nav-item">
         <img src="assets/work.png" alt="Work" class="nav-icon">
         <span>Work</span>
       </a>
@@ -47,46 +48,45 @@
     <div class="wrap hero-inner">
       <div class="hero-art">
         <img class="hero-banner-img" src="assets/banner.png" alt="Banner">
-        <!-- Avatar moved to the left -->
         <img id="hero-avatar" class="hero-avatar" src="assets/avatar.png" alt="Zhar1f09">
       </div>
 
       <div class="profile">
         <div class="profile-main">
-          <!-- Lanyard will update this avatar and status dot -->
           <div class="avatar-wrapper">
             <img id="profile-avatar" class="profile-avatar" src="assets/avatar.png" alt="Zhar1f09">
             <div class="status-dot" id="status-dot"></div>
           </div>
           <div>
-            <!-- CHANGED: All white, no span -->
             <h1>Zhar1f09</h1>
             <p class="profile-copy">Custom designs for your next project.</p>
           </div>
         </div>
         <div class="profile-actions">
-          <a href="#work" class="button">View work</a>
+          <a href="work.html" class="button">View work</a>
           <a href="#contact" class="button secondary">Contact</a>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- WORK SECTION -->
+  <!-- WORK SECTION (Random GIF Slideshow) -->
   <section id="work">
     <div class="wrap">
       <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2>Projects I've built and shipped.</h2>
+        <h2 class="featured-title">Featured work</h2>
+        <p class="featured-subtitle">Projects I've built and shipped.</p>
+      </div>
+      
+      <!-- The random slideshow container -->
+      <div class="slideshow-container reveal delay-1" onclick="window.location.href='work.html'">
+        <img id="random-image" src="" alt="Featured Work">
+        <div class="slideshow-overlay">
+          <span>Click to view full gallery →</span>
         </div>
       </div>
-      <div class="work-filters reveal delay-1" id="workFilters"></div>
-      <div class="work-grid" id="workGrid"></div>
     </div>
   </section>
-
-  <!-- (Add reviews & contact sections later if you want) -->
 
   <!-- MUSIC PLAYER -->
   <div class="mp" id="music-player">
@@ -109,27 +109,6 @@
     <div class="mp__volume-wrap">
       <button class="mp__btn" id="mp-volume" aria-label="Mute">🔊</button>
       <input type="range" id="mp-vol-slider" min="0" max="1" step="0.01" value="0.5" class="mp__vol-slider">
-    </div>
-  </div>
-
-  <!-- LIGHTBOX MODAL (for Work) -->
-  <div class="modal" id="lightbox">
-    <div class="modal-frame">
-      <div class="modal-body">
-        <button class="modal-close" id="modalClose">✕</button>
-        <img id="modalImage" alt="">
-      </div>
-      <div class="modal-caption">
-        <div>
-          <strong id="modalTitle">Project</strong>
-          <small id="modalSub" style="display:block; margin-top:4px;"></small>
-        </div>
-        <div class="modal-nav">
-          <button id="modalPrev">←</button>
-          <button id="modalNext">→</button>
-        </div>
-      </div>
-      <div class="thumbs" id="modalThumbs"></div>
     </div>
   </div>
 
