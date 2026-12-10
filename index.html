@@ -1,892 +1,229 @@
 <!DOCTYPE html>
-<html lang="en" prefix="og: https://ogp.me/ns#">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Zhar1f09</title>
-<meta name="description" content="Zhar1f09 — designer and developer." />
-<meta name="theme-color" content="#000000" />
-<link rel="icon" href="assets/favicon.png" type="image/png" />
-<!-- Satoshi Font -->
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=38" />
-<style>
-  /* Splash screen */
-  .splash-screen {
-    position: fixed; inset: 0; background: #0a0a0a; z-index: 999999;
-    display: flex; align-items: center; justify-content: center;
-    opacity: 1; transition: opacity 0.6s ease; cursor: pointer;
-  }
-  .splash-screen.fade-out { opacity: 0; pointer-events: none; }
-  .splash-text {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.35em;
-    text-transform: uppercase; color: rgba(255,255,255,0.6);
-    animation: pulseText 2s ease-in-out infinite;
-  }
-  @keyframes pulseText {
-    0%, 100% { opacity: 0.4; transform: scale(0.98); }
-    50% { opacity: 1; transform: scale(1); }
-  }
-
-  /* --- NEW COMPACT MUSIC PLAYER --- */
-  .mp {
-    position: fixed; bottom: 24px; right: 24px;
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(25, 25, 25, 0.85);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 999px; padding: 8px 16px 8px 12px;
-    z-index: 1000; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-    font-family: 'Satoshi', sans-serif;
-  }
-
-  .mp__controls { display: flex; gap: 4px; align-items: center; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zhar1f09 — Portfolio</title>
+  <meta name="description" content="Self-made business owner and developer building impactful systems, meaningful brands, and ideas that inspire.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   
-  .mp__btn {
-    width: 32px; height: 32px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: transparent; color: rgba(255, 255, 255, 0.7);
-    border: none; cursor: pointer; transition: color 0.2s, transform 0.1s;
-  }
-  .mp__btn:hover { color: #fff; transform: scale(1.05); }
-  .mp__btn svg { width: 18px; height: 18px; fill: currentColor; }
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
-  .mp__btn--play { width: 36px; height: 36px; }
-  .mp__btn--play svg { width: 22px; height: 22px; margin-left: 2px; }
-  
-  /* Now Playing Card */
-  .mp__now {
-    display: flex; align-items: center; gap: 12px;
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 14px; padding: 6px 14px;
-    position: relative; overflow: hidden;
-    min-width: 170px; max-width: 220px;
-    margin: 0 8px; border: 1px solid rgba(255,255,255,0.03);
-  }
-  
-  .mp__cover { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
-  .mp__meta { display: flex; flex-direction: column; flex: 1; min-width: 0; padding-bottom: 2px; }
-  .mp__title { font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mp__artist { font-size: 10px; color: rgba(255, 255, 255, 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  
-  /* Equalizer */
-  .mp__eq { display: flex; align-items: center; gap: 2px; height: 12px; margin-left: auto; padding-left: 8px; }
-  .mp__eq span { width: 2px; background: #fff; border-radius: 1px; animation: eq 1s ease-in-out infinite alternate; opacity: 0.8; }
-  .mp__eq span:nth-child(1) { height: 30%; animation-delay: 0s; }
-  .mp__eq span:nth-child(2) { height: 100%; animation-delay: 0.2s; }
-  .mp__eq span:nth-child(3) { height: 50%; animation-delay: 0.4s; }
-  .mp__eq span:nth-child(4) { height: 80%; animation-delay: 0.6s; }
-  @keyframes eq { 0% { height: 20%; } 100% { height: 100%; } }
-  .mp.paused .mp__eq span { animation-play-state: paused; height: 20%; opacity: 0.3; }
-
-  /* Progress Bar inside card */
-  .mp__progress {
-    position: absolute; bottom: 0; left: 12px; right: 12px; height: 2px;
-    background: rgba(255, 255, 255, 0.1); cursor: pointer;
-  }
-  .mp__progress-fill { width: 0%; height: 100%; background: #fff; border-radius: 2px; transition: width 0.1s linear; }
-
-  /* Hover Volume Slider */
-  .mp__volume-wrap { display: flex; align-items: center; }
-  .mp__vol-slider {
-    width: 0; opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    accent-color: #fff; cursor: pointer; height: 4px; margin-left: 0;
-  }
-  .mp__volume-wrap:hover .mp__vol-slider {
-    width: 60px; opacity: 1; margin-left: 8px;
-  }
-
-  @media (max-width: 768px) {
-    .mp { bottom: 12px; right: 12px; left: 12px; padding: 8px; gap: 4px; justify-content: space-between; }
-    .mp__now { flex: 1; min-width: 0; margin: 0 4px; }
-    .mp__vol-slider { display: none; } /* Keep mobile clean, use mute button */
-  }
-</style>
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- SPLASH SCREEN -->
-<div class="splash-screen" id="splashScreen">
-  <div class="splash-text">Click anywhere to enter</div>
-</div>
+  <!-- Animated Background -->
+  <div id="bg-fibers" aria-hidden="true"></div>
 
-<div class="wrap main-wrap">
+  <!-- Promotional Banner -->
+  <div class="promo-banner" id="promoBanner">
+    <p>🔥 Summer Sale: 20% off all Graphic Design commissions this week! <a href="https://discord.gg/GHYsrwvaN7" target="_blank">Claim Now →</a></p>
+    <button class="promo-close" id="closePromo">✕</button>
+  </div>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="hero-banner">
-      <img id="banner-img" src="assets/banner.png" alt="Banner" />
-    </div>
+  <!-- Glassy Navbar -->
+  <nav class="navbar liquid-glass">
+    <a href="#" class="nav-brand">
+      <img src="assets/avatar.png" alt="Zhar">
+      <span>zhar</span>
+    </a>
 
-    <div class="hero-row">
-      <div class="hero-profile">
-        <div class="avatar-wrap">
-          <img id="avatar-img" src="assets/avatar.png" alt="Avatar" class="hero-avatar" />
-          <div class="status-dot idle" id="status-dot"></div>
-        </div>
-        <div class="hero-details">
-          <h2 class="hero-username" id="display-name">Zhar</h2>
-          <div class="hero-status">
-            <span id="status-text">Doing something...</span>
-          </div>
+    <div class="nav-links">
+      <!-- Dropdown: Shop -->
+      <div class="dropdown">
+        <a href="#" class="nav-item">Shop ▾</a>
+        <div class="dropdown-menu">
+          <a href="#pricing">Products</a>
+          <a href="#promotion">Promotion Ads</a>
         </div>
       </div>
 
-      <!-- Discord Widget Only -->
-      <div class="hero-widgets">
-        <a class="discord-widget" id="discord-widget" href="#" target="_blank" rel="noreferrer">
-          <img id="server-icon" src="" alt="" />
-          <div class="discord-meta">
-            <strong id="server-name">Nocturne Designs</strong>
-            <span id="server-members">160 members</span>
-          </div>
-          <em>Join</em>
-        </a>
+      <!-- Tools -->
+      <a href="/tools/showcase" class="nav-item">Tools</a>
+
+      <!-- Dropdown: Services -->
+      <div class="dropdown">
+        <a href="#" class="nav-item">Services ▾</a>
+        <div class="dropdown-menu">
+          <a href="#reviews">Reviews</a>
+          <a href="https://discord.gg/GHYsrwvaN7" target="_blank">Discord</a>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://discord.com/users/1039160061689352294" class="nav-contact-btn" target="_blank">
+      Contact
+    </a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="header-text reveal">
+      <div class="small-header-text">
+        <p>Front-end developer & designer</p>
+      </div>
+      <h1 class="hero-title">Building brands<br>that stand out.</h1>
+      <p class="hero-desc">Self-made business owner and developer driven by dedication, vision, and consistency. Built everything from the ground up, turning ideas into reality.</p>
+      <div class="my-stack">
+        <p>My stack: HTML, CSS, JavaScript, Node.js, Figma, Blender, Roblox Studio.</p>
+      </div>
+      <div class="header-button">
+        <a href="#work" class="hero-btn">View My Work</a>
+        <a href="https://discord.com/users/1039160061689352294" class="hero-btn secondary" target="_blank">Get in Touch</a>
+      </div>
+    </div>
+
+    <!-- Terminal Animation -->
+    <div class="terminal-left-header reveal delay-2">
+      <div class="top-side">
+        <div class="red-circle"></div>
+        <div class="yellow-circle"></div>
+        <div class="green-circle"></div>
+        <p class="terminal-title">terminal</p>
+      </div>
+      <div class="main-side">
+        <div class="line"><span class="dollar">$</span>npm create zhar-portfolio</div>
+        <div class="green-line line-1">✓ index.html created...</div>
+        <div class="green-line line-1">✓ styles.css created...</div>
+        <div class="green-line line-1">✓ script.js created...</div>
+        <div class="green-line line-1">✓ Installing dependencies...</div>
+        <div class="green-line line-2">✓ Project ready!</div>
+        <div class="line"><span class="dollar">$</span>npm run deploy</div>
+        <div class="line"><span class="dollar">$</span>deploying to vercel...</div>
       </div>
     </div>
   </section>
 
-  <!-- MAIN LAYOUT -->
-  <div class="layout-grid">
-    <aside class="sidebar">
-      <div class="card">
-        <h3>About Me</h3>
-        <p class="bio-text">I'm a 16-year-old Developer and Designer. I create <strong>high-quality digital assets and tools</strong> that bring real value to users. I'm trusted, professional, and always focused on delivering top-tier results for every client.</p>
-        <div class="stats-row">
-          <div class="stat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-            <span id="view-count">0</span> views
+  <!-- Quick Grid (Music, Discord, Stats) -->
+  <section class="quick-grid-section reveal delay-3">
+    <div class="quick-grid">
+      <!-- Music Player -->
+      <article class="music-card">
+        <div class="album-art"><img id="albumArt" alt="Album Art"></div>
+        <div class="music-content">
+          <div class="music-heading"><p class="quick-label">Now Playing</p></div>
+          <p class="music-track" id="musicTrack">Loading...</p>
+          <p class="music-artist" id="musicArtist">Please wait...</p>
+          <div class="music-controls">
+            <button class="music-button" id="musicPlay">▶</button>
+            <button class="music-button stop" id="musicStop">■</button>
+            <input class="volume-range" id="musicVolume" type="range" min="0" max="100" value="50">
           </div>
-          <div class="stat">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-            <span id="rating-stat">0.0</span> rating
-          </div>
         </div>
-      </div>
+      </article>
 
-      <div class="card skills-card">
-        <h3>Skills</h3>
-        <details class="skill-group">
-          <summary class="skill-header"><span>Development</span><svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
-          <div class="skill-content"><div class="skill-tags">
-            <div class="skill-tag">Building</div>
-            <div class="skill-tag">3D Modeling</div>
-            <div class="skill-tag">System Development</div>
-            <div class="skill-tag">Discord Development</div>
-          </div></div>
-        </details>
-        <details class="skill-group">
-          <summary class="skill-header"><span>Design</span><svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
-          <div class="skill-content"><div class="skill-tags">
-            <div class="skill-tag">Graphic Design</div>
-            <div class="skill-tag">Clothing Design</div>
-          </div></div>
-        </details>
-        <details class="skill-group">
-          <summary class="skill-header"><span>Software Used</span><svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
-          <div class="skill-content"><div class="skill-tags">
-            <div class="skill-tag">Visual Studio Code</div>
-            <div class="skill-tag">Roblox Studio</div>
-            <div class="skill-tag">Photopea</div>
-            <div class="skill-tag">Canva</div>
-            <div class="skill-tag">Blender</div>
-          </div></div>
-        </details>
-      </div>
-
-      <div class="card">
-        <h3>Connections</h3>
-        <div class="connections-list">
-          <a href="https://www.roblox.com/users/423486876/profile" target="_blank" class="connection-item" id="roblox-connection">
-            <div class="roblox-avatar-wrapper">
-              <img src="https://tr.rbxcdn.com/placeholder.png" class="conn-avatar" id="roblox-avatar" alt="Roblox" />
-              <div class="roblox-status-dot offline" id="roblox-status-dot"></div>
-            </div>
-            <div class="conn-info">
-              <span class="conn-name" id="roblox-display-name">Zhar</span>
-              <span class="conn-handle" id="roblox-username">@Zhar1f09</span>
-            </div>
-            <svg class="conn-logo" viewBox="0 0 24 24"><path fill="currentColor" d="M18.926 23.998L0 18.892L5.075.002L24 5.108ZM15.348 10.09l-5.282-1.453l-1.414 5.273l5.282 1.453z"/></svg>
-          </a>
-          <a href="https://discord.com/users/1039160061689352294" target="_blank" class="connection-item">
-            <img src="https://cdn.discordapp.com/embed/avatars/0.png" class="conn-avatar" id="conn-discord-img" alt="Discord" />
-            <div class="conn-info">
-              <span class="conn-name" id="conn-discord-name">Zhar</span>
-              <span class="conn-handle" id="conn-discord-handle">@zhar1f09</span>
-            </div>
-            <svg class="conn-logo" viewBox="0 0 127.14 96.36"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.2,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
-          </a>
+      <!-- Discord Card -->
+      <a href="https://discord.gg/GHYsrwvaN7" target="_blank" class="quick-card">
+        <div class="quick-icon">💬</div>
+        <div>
+          <p class="quick-label">Discord Server</p>
+          <strong>Nocturne Designs</strong>
+          <small>160+ Members</small>
         </div>
-      </div>
-    </aside>
-
-    <main class="content-area">
-      <div class="tabs-container">
-        <div class="tabs-inner">
-          <button class="tab-btn active" data-tab="projects">Projects</button>
-          <button class="tab-btn" data-tab="pricing">Pricing</button>
-          <button class="tab-btn" data-tab="reviews">Reviews</button>
-        </div>
-      </div>
-
-      <div id="tab-projects" class="tab-content active">
-        <div id="work-root" class="projects-grid"></div>
-      </div>
-
-      <div id="tab-reviews" class="tab-content">
-        <div class="reviews-header">
-          <div>
-            <h2>Client Reviews</h2>
-            <p>What our clients say about working with us</p>
-          </div>
-          <button class="btn btn-primary" id="write-review-btn">Write Review</button>
-        </div>
-        <div class="review-grid" id="reviews-grid">
-          <div class="reviews-empty">Loading reviews…</div>
-        </div>
-      </div>
-
-      <div id="tab-pricing" class="tab-content">
-        <div class="price-grid">
-          <article class="plan">
-            <h3>Graphics Design</h3>
-            <p>Logos, banners, thumbnails, and brand kits — priced by complexity and revisions.</p>
-            <ul class="price-list">
-              <li><span>Logo / Banner</span><strong>100 <em>R$</em></strong></li>
-              <li><span>Full brand kit</span><strong>250 <em>R$</em></strong></li>
-            </ul>
-            <a class="btn btn-primary full" href="https://discord.com/users/1039160061689352294" target="_blank">Get Started</a>
-          </article>
-          <article class="plan">
-            <h3>Clothing Design</h3>
-            <p>Full sets or single pieces — pricing based on detail and quantity.</p>
-            <ul class="price-list">
-              <li><span>Half Set (Pants OR Shirt)</span><strong>75 <em>R$</em></strong></li>
-              <li><span>Full Set (Pants + Shirt)</span><strong>135 <em>R$</em></strong></li>
-            </ul>
-            <a class="btn btn-primary full" href="https://discord.com/users/1039160061689352294" target="_blank">Get Started</a>
-          </article>
-          <article class="plan">
-            <h3>Development</h3>
-            <p>Custom bots, websites, and scripts — priced by scope and deadline.</p>
-            <ul class="price-list">
-              <li><span>Small script / bot</span><strong>200 <em>R$</em></strong></li>
-              <li><span>Full project</span><strong>500 <em>R$</em></strong></li>
-            </ul>
-            <a class="btn btn-primary full" href="https://discord.com/users/1039160061689352294" target="_blank">Get Started</a>
-          </article>
-          <article class="plan">
-            <h3>3D Modeling</h3>
-            <p>Props, characters, and game-ready assets — priced by complexity.</p>
-            <ul class="price-list">
-              <li><span>Simple prop</span><strong>150 <em>R$</em></strong></li>
-              <li><span>Full scene / character</span><strong>400 <em>R$</em></strong></li>
-            </ul>
-            <a class="btn btn-primary full" href="https://discord.com/users/1039160061689352294" target="_blank">Get Started</a>
-          </article>
-        </div>
-      </div>
-    </main>
-  </div>
-</div>
-
-<footer class="footer">
-  <p>© <span id="year"></span> Zhar1f09 — All rights reserved.</p>
-  <a class="backend-link" href="/backend.html">backend</a>
-</footer>
-
-<!-- NEW COMPACT MUSIC PLAYER -->
-<div class="mp paused" id="music-player">
-  <audio id="mp-audio" preload="metadata"></audio>
-  
-  <div class="mp__controls">
-    <button class="mp__btn" id="mp-prev" type="button" aria-label="Previous song">
-      <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6V6zm3.5 6L18 18V6L9.5 12z"/></svg>
-    </button>
-    <button class="mp__btn mp__btn--play" id="mp-play" type="button" aria-label="Play">
-      <svg class="mp__icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-      <svg class="mp__icon-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-    </button>
-    <button class="mp__btn" id="mp-next" type="button" aria-label="Next song">
-      <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2V6zM6 18l8.5-6L6 6v12z"/></svg>
-    </button>
-  </div>
-
-  <div class="mp__now">
-    <img class="mp__cover" id="mp-cover" alt=""/>
-    <div class="mp__meta">
-      <span class="mp__title" id="mp-title">-</span>
-      <span class="mp__artist" id="mp-artist">-</span>
-    </div>
-    <div class="mp__eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="mp__progress" id="mp-progress">
-      <div class="mp__progress-fill" id="mp-fill"></div>
-    </div>
-  </div>
-
-  <div class="mp__volume-wrap">
-    <button class="mp__btn" id="mp-volume" type="button" aria-label="Mute">
-      <svg class="mp__icon-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-      <svg class="mp__icon-muted" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
-    </button>
-    <input type="range" id="mp-vol-slider" min="0" max="1" step="0.01" value="0.5" class="mp__vol-slider"/>
-  </div>
-</div>
-
-<!-- PROJECT MODAL -->
-<div class="modal project-modal" id="project-modal" hidden>
-  <div class="project-modal-backdrop" id="project-backdrop"></div>
-  <div class="project-content">
-    <button class="project-close" id="project-close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="project-main-image-wrap"><img id="project-main-img" src="" alt="" /></div>
-    <div class="project-thumbnails" id="project-thumbnails"></div>
-    <div class="project-info">
-      <div class="project-tags" id="project-tags"></div>
-      <h2 class="project-title" id="project-title"></h2>
-    </div>
-  </div>
-</div>
-
-<!-- REVIEW MODAL -->
-<div class="modal review-modal" id="review-modal" hidden>
-  <button class="modal-close" id="review-close">✕</button>
-  <div class="review-sheet">
-    <h3>Write a review</h3>
-    <p class="review-sheet-copy">Sign in with Discord so the review is tied to a real account.</p>
-    <div id="review-signed-out">
-      <a class="btn btn-discord" href="/api/auth/discord">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.317 4.369A19.791 19.791 0 0 0 16.558 3.1a.074.074 0 0 0-.079.037c-.34.607-.719 1.397-.984 2.02a18.26 18.26 0 0 0-5.487 0 12.64 12.64 0 0 0-.997-2.02.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-        Sign in with Discord
       </a>
-    </div>
-    <form id="review-form" hidden>
-      <div class="review-user" id="review-user-chip"></div>
-      <label class="star-label">Rating</label>
-      <div class="star-picker" id="star-picker" role="radiogroup">
-        <button type="button" data-stars="1">★</button>
-        <button type="button" data-stars="2">★</button>
-        <button type="button" data-stars="3">★</button>
-        <button type="button" data-stars="4">★</button>
-        <button type="button" data-stars="5">★</button>
-      </div>
-      <label class="review-text-label" for="review-text">Your review</label>
-      <textarea id="review-text" maxlength="400" minlength="8" required placeholder="How was it working with Zhar1f09?"></textarea>
-      <div class="review-form-row">
-        <span id="review-count">0/400</span>
-        <button type="submit" class="btn btn-primary" id="review-submit">Post review</button>
-      </div>
-    </form>
-    <p class="review-error" id="review-error" hidden></p>
-  </div>
-</div>
 
-<script>
-/* ANTI-THEFT */
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('copy', e => e.preventDefault());
-document.addEventListener('cut', e => e.preventDefault());
-document.addEventListener('dragstart', e => e.preventDefault());
-document.addEventListener('keydown', function(e) {
-  if (e.key === "F12" || e.keyCode === 123) { e.preventDefault(); return false; }
-  if ((e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) || (e.metaKey && e.altKey && (e.key === 'I' || e.key === 'i'))) { e.preventDefault(); return false; }
-  if ((e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j')) || (e.metaKey && e.altKey && (e.key === 'J' || e.key === 'j'))) { e.preventDefault(); return false; }
-  if ((e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) || (e.metaKey && e.altKey && (e.key === 'C' || e.key === 'c'))) { e.preventDefault(); return false; }
-  if ((e.ctrlKey && (e.key === 'U' || e.key === 'u')) || (e.metaKey && e.altKey && (e.key === 'U' || e.key === 'u'))) { e.preventDefault(); return false; }
-});
-
-const CONFIG = {
-  banner: "assets/banner.png",
-  avatar: "assets/avatar.png",
-  discordInvite: "https://discord.gg/GHYsrwvaN7",
-  discordServerId: "1367766174414405713",
-  discordServerName: "Nocturne Designs",
-  discordServerMembers: "161",
-  discordServerIcon: "assets/server-icon.png",
-  
-  tracks: [
-    { title: "Clarity (VALORANT x BUNT. Remix)", artist: "Zedd, Foxes", cover: "music/cover1.jpg", src: "music/song1.mp3" },
-    { title: "Aku Dah Lupa", artist: "Mikky, Zia", cover: "music/cover2.jpg", src: "music/song2.mp3" },
-    { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii", cover: "music/cover3.jpg", src: "music/song3.mp3" }
-  ],
-  
-  work: [
-    { id: "graphics", title: "Graphics Design", tags: ["Photoshop", "Branding"], cover: "assets/Graphics1.png", images: ["assets/Graphics2.png", "assets/Graphics3.png", "assets/Graphics4.png", "assets/Graphics5.png", "assets/Graphics6.png"] },
-    { id: "clothing", title: "Clothing Design", tags: ["Apparel", "Roblox"], cover: "assets/Clothings1.png", images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"] },
-    { id: "development", title: "Development", tags: ["Web", "Bots"], cover: "assets/Development1.png", images: ["assets/Development2.png"] },
-    { id: "modeling", title: "3D Modeling", tags: ["Blender", "Game Assets"], cover: "assets/Modeling1.png", images: ["assets/Modeling2.png"] }
-  ]
-};
-
-document.getElementById("banner-img").src = CONFIG.banner;
-document.getElementById("avatar-img").src = CONFIG.avatar;
-document.getElementById("discord-widget").href = CONFIG.discordInvite;
-document.getElementById("server-name").textContent = CONFIG.discordServerName;
-document.getElementById("server-members").textContent = CONFIG.discordServerMembers + " members";
-document.getElementById("server-icon").src = CONFIG.discordServerIcon;
-document.getElementById("year").textContent = new Date().getFullYear();
-
-fetch("/api/views").then(r => r.json()).then(data => {
-  if (data.count) document.getElementById("view-count").textContent = Number(data.count).toLocaleString();
-}).catch(() => {});
-
-/* TABS */
-const tabs = document.querySelectorAll(".tab-btn");
-const contents = document.querySelectorAll(".tab-content");
-tabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    tabs.forEach(t => t.classList.remove("active"));
-    contents.forEach(c => c.classList.remove("active"));
-    tab.classList.add("active");
-    document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
-  });
-});
-
-/* NEW MUSIC PLAYER LOGIC */
-const audio = document.getElementById("mp-audio");
-const mpPlay = document.getElementById("mp-play");
-const iconPlay = mpPlay.querySelector('.mp__icon-play');
-const iconPause = mpPlay.querySelector('.mp__icon-pause');
-const mpProgress = document.getElementById("mp-progress");
-const mpFill = document.getElementById("mp-fill");
-const mpVolumeBtn = document.getElementById("mp-volume");
-const volSlider = document.getElementById("mp-vol-slider");
-const iconVol = mpVolumeBtn.querySelector('.mp__icon-vol');
-const iconMuted = mpVolumeBtn.querySelector('.mp__icon-muted');
-
-let trackIdx = 0;
-let isPlaying = false;
-
-function loadTrack(i, autoplay = false) {
-  trackIdx = (i + CONFIG.tracks.length) % CONFIG.tracks.length;
-  const t = CONFIG.tracks[trackIdx];
-  audio.src = t.src;
-  document.getElementById("mp-title").textContent = t.title;
-  document.getElementById("mp-artist").textContent = t.artist;
-  document.getElementById("mp-cover").src = t.cover;
-  
-  if (autoplay) {
-    audio.play().catch(() => {});
-  }
-}
-
-audio.addEventListener("timeupdate", () => {
-  const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-  mpFill.style.width = p + "%";
-  
-  // SAVE FOR MUSIC FOLLOW
-  sessionStorage.setItem("musicTime", audio.currentTime);
-  sessionStorage.setItem("musicTrack", trackIdx);
-  sessionStorage.setItem("isPlaying", !audio.paused);
-});
-
-audio.addEventListener("ended", () => {
-  if (!audio.loop) loadTrack(trackIdx + 1, true);
-});
-
-function updatePlayState() {
-  isPlaying = !audio.paused;
-  if (isPlaying) {
-    iconPlay.style.display = 'none';
-    iconPause.style.display = 'block';
-    mpPlay.closest('.mp').classList.remove('paused');
-  } else {
-    iconPlay.style.display = 'block';
-    iconPause.style.display = 'none';
-    mpPlay.closest('.mp').classList.add('paused');
-  }
-}
-
-audio.addEventListener('play', updatePlayState);
-audio.addEventListener('pause', updatePlayState);
-
-mpPlay.addEventListener("click", () => {
-  if (audio.paused) audio.play().catch(() => {}); 
-  else audio.pause();
-});
-
-document.getElementById("mp-prev").addEventListener("click", () => { loadTrack(trackIdx - 1, true); });
-document.getElementById("mp-next").addEventListener("click", () => { loadTrack(trackIdx + 1, true); });
-
-mpProgress.addEventListener("click", (e) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  if (!audio.duration) return;
-  audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
-});
-
-/* VOLUME & MUTE */
-mpVolumeBtn.addEventListener("click", () => {
-  audio.muted = !audio.muted;
-  if (audio.muted) {
-    iconVol.style.display = 'none';
-    iconMuted.style.display = 'block';
-    volSlider.value = 0;
-  } else {
-    iconVol.style.display = 'block';
-    iconMuted.style.display = 'none';
-    volSlider.value = audio.volume;
-  }
-});
-
-volSlider.addEventListener("input", (e) => {
-  const v = parseFloat(e.target.value);
-  audio.volume = v;
-  audio.muted = v === 0;
-  if (audio.muted) {
-    iconVol.style.display = 'none';
-    iconMuted.style.display = 'block';
-  } else {
-    iconVol.style.display = 'block';
-    iconMuted.style.display = 'none';
-  }
-  localStorage.setItem("musicVolume", v);
-});
-
-/* LOOP SETTINGS & INIT */
-async function loadSettings() {
-  try {
-    const r = await fetch("/api/settings?t=" + Date.now(), { cache: "no-store" });
-    if (r.ok) {
-      const s = await r.json();
-      audio.loop = !!s.loopMusic;
-    }
-  } catch {}
-
-  const saved = localStorage.getItem("musicVolume");
-  const vol = saved !== null ? parseFloat(saved) : 0.5;
-  audio.volume = isFinite(vol) ? Math.min(1, Math.max(0, vol)) : 0.5;
-  volSlider.value = audio.volume;
-}
-
-// Resume from sessionStorage if it exists
-const savedTrack = sessionStorage.getItem("musicTrack");
-const savedTime = sessionStorage.getItem("musicTime");
-
-if (savedTrack !== null) {
-  trackIdx = parseInt(savedTrack);
-  loadTrack(trackIdx, false);
-  
-  if (savedTime) {
-    // Wait for audio to load before skipping to the time
-    audio.addEventListener('loadedmetadata', () => {
-      audio.currentTime = parseFloat(savedTime);
-    }, { once: true });
-  }
-} else {
-  loadTrack(0, false);
-}
-
-loadSettings();
-
-// Update isPlaying state on the fly
-audio.addEventListener('play', () => sessionStorage.setItem("isPlaying", "true"));
-audio.addEventListener('pause', () => sessionStorage.setItem("isPlaying", "false"));
-
-/* SPLASH SCREEN & ENTER */
-const splashScreen = document.getElementById("splashScreen");
-let hasEntered = false;
-
-function enterSite() {
-  if (hasEntered) return;
-  hasEntered = true;
-  audio.play().catch(err => console.log("Audio blocked:", err));
-  splashScreen.classList.add("fade-out");
-  setTimeout(() => splashScreen.style.display = "none", 600);
-}
-
-splashScreen.addEventListener("click", enterSite);
-document.addEventListener("keydown", enterSite, { once: true });
-document.addEventListener("touchstart", enterSite, { once: true });
-
-/* DISCORD SERVER SYNC */
-async function syncServerCard() {
-  try {
-    const inviteCode = CONFIG.discordInvite.split("/").pop();
-    const res = await fetch(`https://discord.com/api/v10/invites/${inviteCode}?with_counts=true`, { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.approximate_member_count != null) document.getElementById("server-members").textContent = data.approximate_member_count.toLocaleString() + " members";
-      if (data.guild && data.guild.icon) {
-        const ext = data.guild.icon.startsWith("a_") ? "gif" : "png";
-        document.getElementById("server-icon").src = `https://cdn.discordapp.com/icons/${data.guild.id}/${data.guild.icon}.${ext}?size=128`;
-      }
-    }
-  } catch (err) {}
-}
-syncServerCard(); setInterval(syncServerCard, 60000);
-
-/* LANYARD SYNC */
-const DISCORD_USER_ID = "1039160061689352294";
-async function syncWithDiscord() {
-  try {
-    const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`, { cache: "no-store" });
-    const data = await res.json();
-    if (!data.success || !data.data) return;
-    const user = data.data.discord_user;
-    const status = data.data.discord_status;
-    
-    if (user.avatar) {
-      const ext = user.avatar.startsWith("a_") ? "gif" : "png";
-      const avatarUrl = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${user.avatar}.${ext}?size=256`;
-      document.getElementById("avatar-img").src = avatarUrl;
-      document.getElementById("conn-discord-img").src = avatarUrl.replace('size=256', 'size=64');
-    }
-    
-    if (user.global_name || user.username) {
-      document.getElementById("display-name").textContent = user.global_name || user.username;
-      document.getElementById("conn-discord-name").textContent = user.global_name || user.username;
-      document.getElementById("conn-discord-handle").textContent = "@" + user.username;
-    }
-
-    const statusDot = document.getElementById("status-dot");
-    statusDot.className = "status-dot " + status;
-
-    const custom = data.data.activities?.find(a => a.type === 4);
-    if (custom && custom.state) {
-      document.getElementById("status-text").textContent = custom.state;
-    } else {
-      document.getElementById("status-text").textContent = status.charAt(0).toUpperCase() + status.slice(1);
-    }
-
-    const guild = data.data.guilds?.find(g => g.id === CONFIG.discordServerId);
-    if (guild && guild.icon) {
-      const ext = guild.icon.startsWith("a_") ? "gif" : "png";
-      document.getElementById("server-icon").src = `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.${ext}?size=128`;
-    }
-  } catch (err) {}
-}
-syncWithDiscord(); setInterval(syncWithDiscord, 30000);
-
-/* ROBLOX SYNC */
-const ROBLOX_USER_ID = "423486876";
-async function syncWithRoblox() {
-  try {
-    const userRes = await fetch(`https://users.roproxy.com/v1/users/${ROBLOX_USER_ID}`);
-    if (userRes.ok) {
-      const userData = await userRes.json();
-      if (userData.name) document.getElementById("roblox-username").textContent = `@${userData.name}`;
-      if (userData.displayName) document.getElementById("roblox-display-name").textContent = userData.displayName;
-    }
-
-    const avatarRes = await fetch(`https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${ROBLOX_USER_ID}&size=150x150&format=Png&isCircular=false`);
-    if (avatarRes.ok) {
-      const avatarData = await avatarRes.json();
-      if (avatarData.data && avatarData.data.length > 0 && avatarData.data[0].imageUrl) {
-        document.getElementById("roblox-avatar").src = avatarData.data[0].imageUrl;
-      }
-    }
-
-    const presenceRes = await fetch("https://presence.roproxy.com/v1/presence/users", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userIds: [Number(ROBLOX_USER_ID)] })
-    });
-    if (presenceRes.ok) {
-      const presenceData = await presenceRes.json();
-      if (presenceData.userPresences && presenceData.userPresences.length > 0) {
-        const presence = presenceData.userPresences[0];
-        const statusDot = document.getElementById("roblox-status-dot");
-        if (presence.userPresenceType === 1 || presence.userPresenceType === 2 || presence.userPresenceType === 3) {
-          statusDot.className = "roblox-status-dot online";
-        } else {
-          statusDot.className = "roblox-status-dot offline";
-        }
-      }
-    }
-  } catch (error) {}
-}
-syncWithRoblox(); setInterval(syncWithRoblox, 60000);
-
-/* WORK GRID & MODAL */
-const workRoot = document.getElementById("work-root");
-workRoot.innerHTML = CONFIG.work.map(c => `
-  <button class="project-card" data-cat="${c.id}">
-    <div class="project-cover-wrap">
-      <img src="${c.cover}" alt="${c.title}">
-      <div class="project-gradient-overlay"></div>
-      <div class="project-count-badge">${c.images.length} Items</div>
-    </div>
-    <div class="project-card-info">
-      <h3>${c.title}</h3>
-    </div>
-  </button>
-`).join("");
-
-const projectModal = document.getElementById("project-modal");
-const projectMainImg = document.getElementById("project-main-img");
-const projectThumbnails = document.getElementById("project-thumbnails");
-const projectTags = document.getElementById("project-tags");
-const projectTitle = document.getElementById("project-title");
-
-function openProject(catId) {
-  const cat = CONFIG.work.find(c => c.id === catId);
-  if (!cat) return;
-  projectTitle.textContent = cat.title;
-  projectTags.innerHTML = cat.tags.map(t => `<span class="project-tag">${t}</span>`).join("");
-  projectMainImg.src = cat.images && cat.images.length > 0 ? cat.images[0] : cat.cover;
-
-  projectThumbnails.innerHTML = "";
-  if (cat.images && cat.images.length > 0) {
-    const innerWrapper = document.createElement("div");
-    innerWrapper.className = "project-thumbnails-inner";
-    cat.images.forEach((src, index) => {
-      const img = document.createElement("img");
-      img.src = src;
-      if (index === 0) img.classList.add("active");
-      img.addEventListener("click", () => {
-        projectMainImg.src = src;
-        projectThumbnails.querySelectorAll("img").forEach(t => t.classList.remove("active"));
-        img.classList.add("active");
-      });
-      innerWrapper.appendChild(img);
-    });
-    projectThumbnails.appendChild(innerWrapper);
-  }
-  projectModal.hidden = false;
-  document.body.style.overflow = "hidden";
-}
-
-function closeProject() {
-  projectModal.hidden = true;
-  document.body.style.overflow = "";
-}
-
-workRoot.querySelectorAll(".project-card").forEach(b => b.addEventListener("click", () => openProject(b.dataset.cat)));
-document.getElementById("project-close").addEventListener("click", closeProject);
-document.getElementById("project-backdrop").addEventListener("click", closeProject);
-
-/* REVIEWS SYSTEM */
-const reviewsGrid = document.getElementById("reviews-grid");
-let sessionUser = null;
-let allReviews = [];
-
-function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function stars(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
-function avatarUrl(r) { if (!r.avatar) return "https://cdn.discordapp.com/embed/avatars/0.png"; return "https://cdn.discordapp.com/avatars/" + r.userId + "/" + r.avatar + ".png?size=64"; }
-
-function reviewCard(r) {
-  const clientRole = r.clientHandle || "Client - Nocturne Designs";
-  const dateStr = new Date(r.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase();
-  
-  return `
-    <article class="review">
-      <div class="review-top">
-        <div class="review-user-wrap">
-          <div class="review-avatar-wrap">
-            <img src="${avatarUrl(r)}" alt="" onerror="this.onerror=null;this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
-            <span class="review-dot"></span>
-          </div>
-          <div class="review-user-info">
-            <h4>${escapeHtml(r.name || r.username)}</h4>
-            <span>${escapeHtml(clientRole)}</span>
-          </div>
+      <!-- Views Card -->
+      <div class="quick-card">
+        <div class="quick-icon">👁️</div>
+        <div>
+          <p class="quick-label">Portfolio Views</p>
+          <strong id="viewCount">0</strong>
+          <small>Total visits</small>
         </div>
-        <div class="review-stars">${stars(r.stars)}</div>
       </div>
-      <blockquote>"${escapeHtml(r.text)}"</blockquote>
-      <div class="review-date">${dateStr}</div>
-    </article>
-  `;
-}
+    </div>
+  </section>
 
-function renderReviews(list) {
-  const sorted = [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
-  if (!sorted.length) {
-    reviewsGrid.innerHTML = '<div class="reviews-empty">No reviews yet — be the first!</div>';
-    document.getElementById("rating-stat").textContent = "0.0";
-    return;
-  }
-  reviewsGrid.innerHTML = sorted.map(reviewCard).join("");
-  const avg = (sorted.reduce((a, v) => a + v.stars, 0) / sorted.length).toFixed(1);
-  document.getElementById("rating-stat").textContent = avg;
-}
+  <!-- Projects / Work Section -->
+  <section id="work" class="work reveal">
+    <div class="selected-work">
+      <p>Selected Work</p>
+      <div class="small-text-selected-work">
+        <p>Click a category to view the gallery.</p>
+      </div>
+    </div>
+    
+    <div class="projects" id="projectGrid">
+      <!-- Generated by JS -->
+    </div>
+  </section>
 
-async function loadReviews() {
-  try {
-    const r = await fetch("/api/reviews?t=" + Date.now(), { cache: "no-store" });
-    const d = await r.json();
-    allReviews = d.reviews || [];
-    renderReviews(allReviews);
-  } catch (err) {
-    reviewsGrid.innerHTML = '<div class="reviews-empty">Could not load reviews.</div>';
-  }
-}
-loadReviews();
+  <!-- Reviews Section -->
+  <section id="reviews" class="about reveal">
+    <h1>Client Reviews</h1>
+    <div class="about-me-text">
+      <h2>What people say about working with me.</h2>
+    </div>
+    <div class="review-grid" id="reviewGrid">
+      <!-- Generated by JS -->
+    </div>
+  </section>
 
-const reviewModal = document.getElementById("review-modal");
-const signedOutBox = document.getElementById("review-signed-out");
-const reviewForm = document.getElementById("review-form");
-const reviewUserChip = document.getElementById("review-user-chip");
-const reviewError = document.getElementById("review-error");
-let pickedStars = 5;
+  <!-- Pricing Section -->
+  <section id="pricing" class="work reveal">
+    <div class="selected-work">
+      <p>Pricing</p>
+      <div class="small-text-selected-work">
+        <p>Simple, transparent rates for high-quality work.</p>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Graphics Design</h3>
+        <p>Logos, banners, thumbnails, and brand kits.</p>
+        <div class="price">100 R$</div>
+        <ul>
+          <li>Logo / Banner</li>
+          <li>Full brand kit (250 R$)</li>
+        </ul>
+        <a href="https://discord.com/users/1039160061689352294" class="hero-btn" target="_blank">Order Now</a>
+      </div>
+      <div class="price-card">
+        <h3>Clothing Design</h3>
+        <p>Full sets or single pieces for Roblox.</p>
+        <div class="price">75 R$</div>
+        <ul>
+          <li>Half Set (Pants OR Shirt)</li>
+          <li>Full Set (Pants + Shirt) - 135 R$</li>
+        </ul>
+        <a href="https://discord.com/users/1039160061689352294" class="hero-btn" target="_blank">Order Now</a>
+      </div>
+    </div>
+  </section>
 
-document.getElementById("write-review-btn").addEventListener("click", async () => {
-  reviewModal.hidden = false;
-  document.body.style.overflow = "hidden";
-  reviewError.hidden = true;
-  await refreshSession();
-  if (sessionUser) {
-    signedOutBox.hidden = true;
-    reviewForm.hidden = false;
-    reviewUserChip.innerHTML = `
-      <img src="https://cdn.discordapp.com/avatars/${sessionUser.id}/${sessionUser.avatar}.png?size=64" onerror="this.onerror=null;this.src='https://cdn.discordapp.com/embed/avatars/0.png'" alt="">
-      <strong>${escapeHtml(sessionUser.global_name || sessionUser.username)}</strong>`;
-  } else {
-    signedOutBox.hidden = false;
-    reviewForm.hidden = true;
-  }
-});
-document.getElementById("review-close").addEventListener("click", () => {
-  reviewModal.hidden = true;
-  document.body.style.overflow = "";
-});
-reviewModal.addEventListener("click", e => {
-  if (e.target === reviewModal) { reviewModal.hidden = true; document.body.style.overflow = ""; }
-});
-document.querySelectorAll("#star-picker button").forEach(b => {
-  b.addEventListener("click", () => {
-    pickedStars = Number(b.dataset.stars);
-    document.querySelectorAll("#star-picker button").forEach(x => x.classList.toggle("on", Number(x.dataset.stars) <= pickedStars));
-  });
-});
-document.querySelectorAll("#star-picker button").forEach(x => x.classList.toggle("on", Number(x.dataset.stars) <= pickedStars));
-document.getElementById("review-text").addEventListener("input", e => {
-  document.getElementById("review-count").textContent = e.target.value.length + "/400";
-});
-reviewForm.addEventListener("submit", async e => {
-  e.preventDefault();
-  reviewError.hidden = true;
-  const text = document.getElementById("review-text").value.trim();
-  if (text.length < 8) { reviewError.textContent = "Review is too short."; reviewError.hidden = false; return; }
-  const btn = document.getElementById("review-submit");
-  btn.disabled = true; btn.textContent = "Posting…";
-  try {
-    const r = await fetch("/api/reviews", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ stars: pickedStars, text })
-    });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || "Failed to post review");
-    reviewModal.hidden = true;
-    document.body.style.overflow = "";
-    document.getElementById("review-text").value = "";
-    document.getElementById("review-count").textContent = "0/400";
-    await loadReviews();
-  } catch (err) {
-    reviewError.textContent = err.message; reviewError.hidden = false;
-  } finally {
-    btn.disabled = false; btn.textContent = "Post review";
-  }
-});
+  <!-- Footer -->
+  <footer class="site-footer reveal">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Zhar1f09. All rights reserved.</span>
+      <a href="/backend.html" class="backend-link">Admin Login</a>
+    </div>
+  </footer>
 
-async function refreshSession() {
-  try {
-    const r = await fetch("/api/auth/me?t=" + Date.now(), { cache: "no-store" });
-    const d = await r.json();
-    sessionUser = d.user || null;
-  } catch { sessionUser = null; }
-}
-refreshSession();
-</script>
+  <!-- Project Gallery Modal -->
+  <div id="galleryModal" class="modal">
+    <div class="modal-backdrop" id="galleryBackdrop"></div>
+    <div class="modal-content gallery-content">
+      <button class="modal-close" id="galleryClose">✕</button>
+      <div class="gallery-header">
+        <h2 id="galleryTitle">Category</h2>
+        <span id="galleryCounter">1 / 6</span>
+      </div>
+      <div class="gallery-main">
+        <button class="gallery-nav prev" id="galleryPrev">❮</button>
+        <img id="galleryImage" src="" alt="Project Image">
+        <button class="gallery-nav next" id="galleryNext">❯</button>
+      </div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="fibers.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
