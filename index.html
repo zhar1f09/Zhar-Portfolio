@@ -14,15 +14,12 @@
 
   <div id="bg-fibers" aria-hidden="true"></div>
 
-  <!-- NAVBAR -->
   <nav class="navbar liquid-glass">
     <a href="index.html" class="nav-brand">
       <img id="nav-avatar" src="assets/avatar.png" alt="Zhar1f09">
       <span>zhar</span>
     </a>
-
     <div class="nav-links">
-      <!-- Links to work.html now -->
       <a href="work.html" class="nav-item">
         <img src="assets/work.png" alt="Work" class="nav-icon">
         <span>Work</span>
@@ -34,7 +31,6 @@
         <span>Contact</span>
       </a>
     </div>
-
     <div class="toggle-switch">
       <label class="switch-label">
         <input type="checkbox" class="checkbox" id="themeToggle">
@@ -43,7 +39,6 @@
     </div>
   </nav>
 
-  <!-- HERO -->
   <header class="hero">
     <div class="wrap hero-inner">
       <div class="hero-art">
@@ -70,7 +65,7 @@
     </div>
   </header>
 
-  <!-- WORK SECTION (Random GIF Slideshow) -->
+  <!-- FEATURED WORK SECTION -->
   <section id="work">
     <div class="wrap">
       <div class="section-head reveal">
@@ -78,11 +73,19 @@
         <p class="featured-subtitle">Projects I've built and shipped.</p>
       </div>
       
-      <!-- The random slideshow container -->
-      <div class="slideshow-container reveal delay-1" onclick="window.location.href='work.html'">
-        <img id="random-image" src="" alt="Featured Work">
-        <div class="slideshow-overlay">
-          <span>Click to view full gallery →</span>
+      <!-- 3 Boxes in 1 Line -->
+      <div class="featured-grid reveal delay-1" onclick="window.location.href='work.html'">
+        <div class="featured-box" id="box-1">
+          <img class="img-current" src="" alt="Work">
+          <img class="img-next" src="" alt="Work">
+        </div>
+        <div class="featured-box" id="box-2">
+          <img class="img-current" src="" alt="Work">
+          <img class="img-next" src="" alt="Work">
+        </div>
+        <div class="featured-box" id="box-3">
+          <img class="img-current" src="" alt="Work">
+          <img class="img-next" src="" alt="Work">
         </div>
       </div>
     </div>

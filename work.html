@@ -13,13 +13,11 @@
 
   <div id="bg-fibers" aria-hidden="true"></div>
 
-  <!-- NAVBAR -->
   <nav class="navbar liquid-glass">
     <a href="index.html" class="nav-brand">
       <img id="nav-avatar" src="assets/avatar.png" alt="Zhar1f09">
       <span>zhar</span>
     </a>
-
     <div class="nav-links">
       <a href="work.html" class="nav-item">
         <img src="assets/work.png" alt="Work" class="nav-icon">
@@ -32,7 +30,6 @@
         <span>Contact</span>
       </a>
     </div>
-
     <div class="toggle-switch">
       <label class="switch-label">
         <input type="checkbox" class="checkbox" id="themeToggle">
@@ -41,13 +38,13 @@
     </div>
   </nav>
 
-  <!-- FULL WORK GRID -->
   <section id="work" style="padding-top: 60px;">
     <div class="wrap">
       <h2 class="featured-title" style="margin-bottom: 40px;">All Work</h2>
       
-      <div class="work-grid" id="allWorkGrid">
-        <!-- JavaScript will inject all images here -->
+      <!-- Categories Grid -->
+      <div class="work-grid" id="categoryGrid">
+        <!-- JavaScript will inject category cards here -->
       </div>
     </div>
   </section>
@@ -84,7 +81,10 @@
         <img id="modalImage" alt="">
       </div>
       <div class="modal-caption">
-        <strong id="modalTitle">Project</strong>
+        <div>
+          <strong id="modalTitle">Category</strong>
+          <small id="modalSub" style="display:block; margin-top:4px;"></small>
+        </div>
         <div class="modal-nav">
           <button id="modalPrev">←</button>
           <button id="modalNext">→</button>

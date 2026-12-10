@@ -1,14 +1,32 @@
 // ── CONFIG ──
 const DISCORD_ID = "1039160061689352294";
 
-// Put ALL your image paths here. Both the GIF effect and the Gallery will use this.
+// All images for the 3-box randomizer on the home page
 const ALL_IMAGES = [
-  "assets/Graphics2.png",
-  "assets/Graphics3.png",
-  "assets/Graphics4.png",
-  "assets/Clothings2.png",
-  "assets/Clothings3.png",
-  "assets/Development2.png"
+  "assets/Graphics2.png", "assets/Graphics3.png", "assets/Graphics4.png",
+  "assets/Clothings2.png", "assets/Clothings3.png", "assets/Development2.png"
+];
+
+// The categories for work.html
+const WORK_DATA = [
+  {
+    id: "clothing",
+    name: "Clothing",
+    cover: "assets/Clothings2.png", // The main image shown on the category card
+    images: ["assets/Clothings2.png", "assets/Clothings3.png", "assets/Clothings4.png"]
+  },
+  {
+    id: "graphics",
+    name: "Graphics",
+    cover: "assets/Graphics2.png",
+    images: ["assets/Graphics2.png", "assets/Graphics3.png", "assets/Graphics4.png", "assets/Graphics5.png"]
+  },
+  {
+    id: "development",
+    name: "Development",
+    cover: "assets/Development2.png",
+    images: ["assets/Development2.png"]
+  }
 ];
 
 const TRACKS = [
@@ -17,7 +35,7 @@ const TRACKS = [
   { title: "Kasih Aba Aba", artist: "Naykilla, Tenxi, Jemsii", cover: "assets/cover3.jpg", src: "music/song3.mp3" }
 ];
 
-// ── THEME TOGGLE ──
+// ── THEME & LANYARD ──
 const themeToggle = document.getElementById('themeToggle');
 const root = document.documentElement;
 const savedTheme = localStorage.getItem('theme');
@@ -29,26 +47,19 @@ themeToggle?.addEventListener('change', () => {
   localStorage.setItem('theme', next);
 });
 
-// ── LANYARD INTEGRATION ──
 async function fetchLanyard() {
   try {
     const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
     const { data } = await res.json();
     if (!data) return;
-
     const avatarHash = data.discord_user.avatar;
     const ext = avatarHash?.startsWith('a_') ? 'gif' : 'png';
-    const avatarUrl = avatarHash
-      ? `https://cdn.discordapp.com/avatars/${DISCORD_ID}/${avatarHash}.${ext}?size=256`
-      : `https://cdn.discordapp.com/embed/avatars/0.png`;
-
-    const navAv = document.getElementById('nav-avatar');
-    const heroAv = document.getElementById('hero-avatar');
-    const profAv = document.getElementById('profile-avatar');
+    const avatarUrl = avatarHash ? `https://cdn.discordapp.com/avatars/${DISCORD_ID}/${avatarHash}.${ext}?size=256` : `https://cdn.discordapp.com/embed/avatars/0.png`;
     
-    if (navAv) navAv.src = avatarUrl;
-    if (heroAv) heroAv.src = avatarUrl;
-    if (profAv) profAv.src = avatarUrl;
+    ['nav-avatar', 'hero-avatar', 'profile-avatar'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.src = avatarUrl;
+    });
 
     const statusDot = document.getElementById('status-dot');
     if (statusDot) {
@@ -60,48 +71,70 @@ async function fetchLanyard() {
 fetchLanyard();
 setInterval(fetchLanyard, 30000);
 
-// ── HOME PAGE: RANDOM SLIDESHOW ──
-const randomImg = document.getElementById('random-image');
-if (randomImg && ALL_IMAGES.length > 0) {
-  let currentIdx = 0;
-  
-  // Set initial image
-  randomImg.src = ALL_IMAGES[0];
+// ── HOME PAGE: 3-BOX GIF RANDOMIZER ──
+const boxes = document.querySelectorAll('.featured-box');
+if (boxes.length > 0) {
+  // Initialize all boxes
+  boxes.forEach(box => {
+    const cur = box.querySelector('.img-current');
+    const nxt = box.querySelector('.img-next');
+    cur.src = ALL_IMAGES[Math.floor(Math.random() * ALL_IMAGES.length)];
+    nxt.src = cur.src;
+    nxt.style.opacity = 0;
+  });
 
-  setInterval(() => {
-    // Pick a random image
-    let nextIdx = Math.floor(Math.random() * ALL_IMAGES.length);
-    // Make sure it's not the same as the current one
-    while (nextIdx === currentIdx && ALL_IMAGES.length > 1) {
-      nextIdx = Math.floor(Math.random() * ALL_IMAGES.length);
-    }
-    currentIdx = nextIdx;
+  // Function to change one random box at a time
+  function changeRandomBox() {
+    const box = boxes[Math.floor(Math.random() * boxes.length)];
+    const cur = box.querySelector('.img-current');
+    const nxt = box.querySelector('.img-next');
     
-    // Fade effect
-    randomImg.style.opacity = 0;
+    // Pick a new image
+    let newSrc = ALL_IMAGES[Math.floor(Math.random() * ALL_IMAGES.length)];
+    while (newSrc === cur.src && ALL_IMAGES.length > 1) {
+      newSrc = ALL_IMAGES[Math.floor(Math.random() * ALL_IMAGES.length)];
+    }
+
+    // Load into the hidden img-next
+    nxt.src = newSrc;
+    
+    // Wait a tiny bit for browser to load, then crossfade
     setTimeout(() => {
-      randomImg.src = ALL_IMAGES[currentIdx];
-      randomImg.style.opacity = 1;
-    }, 500);
-  }, 3000); // Changes image every 3 seconds
+      nxt.style.opacity = 1; // Fade in new image
+      
+      // After fade is done (1.5s), swap them back
+      setTimeout(() => {
+        cur.src = newSrc;
+        nxt.style.opacity = 0; // Hide the next image so it's ready for next time
+      }, 1500); 
+    }, 50);
+  }
+
+  setInterval(changeRandomBox, 2000); // Change a box every 2 seconds
 }
 
-// ── WORK PAGE: GRID + LIGHTBOX ──
-const allWorkGrid = document.getElementById('allWorkGrid');
+// ── WORK PAGE: CATEGORY SYSTEM & LIGHTBOX ──
+const categoryGrid = document.getElementById('categoryGrid');
+let activeProject = null;
 let activeIndex = 0;
 
-if (allWorkGrid) {
-  // Populate the grid
-  allWorkGrid.innerHTML = ALL_IMAGES.map((src, i) => `
-    <div class="work-card" data-index="${i}">
-      <img src="${src}" loading="lazy" alt="Work">
+if (categoryGrid) {
+  categoryGrid.innerHTML = WORK_DATA.map(cat => `
+    <div class="category-card" data-id="${cat.id}">
+      <div class="category-visual">
+        <img src="${cat.cover}" alt="${cat.name}">
+      </div>
+      <div class="category-info">
+        <h3>${cat.name}</h3>
+        <span class="work-arrow">→</span>
+      </div>
     </div>
   `).join("");
 
-  // Click to open lightbox
-  document.querySelectorAll('.work-card').forEach(card => {
+  document.querySelectorAll('.category-card').forEach(card => {
     card.addEventListener('click', () => {
-      activeIndex = Number(card.dataset.index);
+      activeProject = WORK_DATA.find(w => w.id === card.dataset.id);
+      activeIndex = 0;
       openLightbox();
     });
   });
@@ -109,13 +142,25 @@ if (allWorkGrid) {
 
 function openLightbox() {
   const lb = document.getElementById('lightbox');
-  const img = document.getElementById('modalImage');
-  if (!lb || !img) return;
-  
-  img.src = ALL_IMAGES[activeIndex];
-  document.getElementById('modalTitle').textContent = `Work ${activeIndex + 1} of ${ALL_IMAGES.length}`;
+  if (!lb) return;
   lb.classList.add('open');
   document.body.style.overflow = 'hidden';
+  updateModal();
+}
+
+function updateModal() {
+  const img = document.getElementById('modalImage');
+  const title = document.getElementById('modalTitle');
+  const sub = document.getElementById('modalSub');
+  
+  if (!activeProject || !img) return;
+  
+  img.src = activeProject.images[activeIndex];
+  title.textContent = activeProject.name;
+  sub.textContent = `${activeIndex + 1} / ${activeProject.images.length}`;
+  
+  document.getElementById('modalPrev').disabled = activeIndex === 0;
+  document.getElementById('modalNext').disabled = activeIndex === activeProject.images.length - 1;
 }
 
 function closeModal() {
@@ -123,35 +168,27 @@ function closeModal() {
   if (!lb) return;
   lb.classList.remove('open');
   document.body.style.overflow = '';
-}
-
-function nextImage() {
-  activeIndex = (activeIndex + 1) % ALL_IMAGES.length;
-  openLightbox();
-}
-
-function prevImage() {
-  activeIndex = (activeIndex - 1 + ALL_IMAGES.length) % ALL_IMAGES.length;
-  openLightbox();
+  activeProject = null;
 }
 
 document.getElementById('modalClose')?.addEventListener('click', closeModal);
 document.getElementById('lightbox')?.addEventListener('click', e => {
   if (e.target.id === 'lightbox') closeModal();
 });
-document.getElementById('modalNext')?.addEventListener('click', nextImage);
-document.getElementById('modalPrev')?.addEventListener('click', prevImage);
-document.addEventListener('keydown', e => {
-  if (!document.getElementById('lightbox')?.classList.contains('open')) return;
-  if (e.key === 'Escape') closeModal();
-  if (e.key === 'ArrowLeft') prevImage();
-  if (e.key === 'ArrowRight') nextImage();
+document.getElementById('modalNext')?.addEventListener('click', () => {
+  if (activeProject && activeIndex < activeProject.images.length - 1) {
+    activeIndex++; updateModal();
+  }
+});
+document.getElementById('modalPrev')?.addEventListener('click', () => {
+  if (activeProject && activeIndex > 0) {
+    activeIndex--; updateModal();
+  }
 });
 
 // ── MUSIC PLAYER ──
 const audio = document.getElementById('mp-audio');
 const playBtn = document.getElementById('mp-play');
-
 if (audio && playBtn) {
   const prevBtn = document.getElementById('mp-prev');
   const nextBtn = document.getElementById('mp-next');
